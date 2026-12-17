@@ -16,7 +16,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 echo "== 1. Source scan =="
 "$PY" - <<'PYEOF'
-import pathlib, re, sys
+import json, pathlib, re, sys
 root = pathlib.Path(".")
 files = sorted(p for p in root.rglob("*.lean") if ".lake" not in p.parts and ".git" not in p.parts)
 if not files:
@@ -31,7 +31,8 @@ patterns = {
     "extern": r"@\[\s*extern\b",
     "debug.skipKernelTC": r"skipKernelTC",
 }
-CHALLENGE_SORRIES = 5  # one deliberate hole per declaration in comparator.json
+configs = [json.loads(path.read_text()) for path in root.glob("comparator*.json")]
+holes = {c["challenge_module"] + ".lean": len(c["theorem_names"]) for c in configs}
 bad = []
 for f in files:
     if f.is_symlink():
@@ -40,7 +41,7 @@ for f in files:
     nlines = len(raw.splitlines())
     if nlines > 10000:
         bad.append(f"{f}: {nlines} lines, more than 10,000")
-    if f.name == "Challenge.lean" and (nlines > 1000 or len(raw.encode("utf-8")) > 100 * 1024):
+    if f.as_posix() in holes and (nlines > 1000 or len(raw.encode("utf-8")) > 100 * 1024):
         bad.append(f"{f}: Challenge exceeds 1,000 lines or 100 KiB")
     head = raw
     while True:  # ordinary comments may precede `module`, module docs may not
@@ -60,16 +61,16 @@ for f in files:
     code = re.sub(r"--[^\n]*", "", code)              # line comments
     for name, pat in patterns.items():
         hits = len(re.findall(pat, code, re.M))
-        if name == "sorry" and f.as_posix() == "Challenge.lean":
-            if hits != CHALLENGE_SORRIES:
-                bad.append(f"{f}: expected {CHALLENGE_SORRIES} deliberate Challenge holes, found {hits}")
+        if name == "sorry" and f.as_posix() in holes:
+            if hits != holes[f.as_posix()]:
+                bad.append(f"{f}: expected {holes[f.as_posix()]} deliberate Challenge holes, found {hits}")
         elif hits:
             bad.append(f"{f}: {name}")
 if bad:
     print("\n".join(sorted(set(bad))))
     sys.exit(1)
 print(f"source scan OK ({len(files)} files; all use `module`, at most 10,000 lines; "
-      f"no sorry outside the {CHALLENGE_SORRIES} Challenge holes; no admit, native_decide, unsafe, axiom)")
+      f"no sorry outside the {sum(holes.values())} Challenge holes; no admit, native_decide, unsafe, axiom)")
 PYEOF
 
 echo "== 2. lake build =="
@@ -78,11 +79,11 @@ if [ ! -d .lake/packages/mathlib ]; then
   lake exe cache get
 fi
 BUILD_LOG="$(mktemp)"
-lake build Erdos719 Solution Audit 2>&1 | tee "$BUILD_LOG"
+lake build Erdos719 Solution SolutionV2 Audit 2>&1 | tee "$BUILD_LOG"
 if grep -Eq "(^|[^A-Za-z])(error|warning):" "$BUILD_LOG"; then
   rm -f "$BUILD_LOG"; fail "lake build reported errors or warnings"
 fi
-lake build Challenge 2>&1 | tee "$BUILD_LOG"
+lake build Challenge ChallengeV2 2>&1 | tee "$BUILD_LOG"
 if grep -Eq "(^|[^A-Za-z])error:" "$BUILD_LOG"; then
   rm -f "$BUILD_LOG"; fail "lake build Challenge reported errors"
 fi
@@ -96,18 +97,12 @@ lake env lean --stdin <<'LEANEOF' || fail "Challenge/Solution comparison failed"
 import Lean
 open Lean
 
-#eval show IO Unit from do
+def compareEntry (challenge solution : Name) (theorems defs : List Name) : IO Unit := do
   initSearchPath (← findSysroot)
-  let cEnv ← importModules #[{ module := `Challenge }] {}
-  let sEnv ← importModules #[{ module := `Solution }] {}
-  let theorems : List Name := [`Erdos719.erdos_719.variants.le_two_r,
-    `Erdos719.erdos_719.variants.le_two_r_add_one, `Erdos719.erdos_719.variants.linear_127_40,
-    `Erdos719.erdos_719.variants.quadratic, `Erdos719.erdos_719.variants.three_r]
-  let defs : List Name := [`Finset.IsUniform, `Finset.ContainsCompleteHypergraph,
-    `Finset.IsCompleteHypergraphDecomposition, `Hypergraph.extremalNumber,
-    `Hypergraph.cliqueExtremalNumber]
+  let cEnv ← importModules #[{ module := challenge }] {}
+  let sEnv ← importModules #[{ module := solution }] {}
   -- every constant the Challenge module adds must be one of these, or generated from them
-  let some cIdx := cEnv.getModuleIdx? `Challenge | throw <| IO.userError "module Challenge not found"
+  let some cIdx := cEnv.getModuleIdx? challenge | throw <| IO.userError "module Challenge not found"
   for (n, _) in cEnv.constants.toList do
     if cEnv.getModuleIdxFor? n == some cIdx && !n.isInternal &&
         !(theorems.contains n || defs.contains n) then
@@ -119,6 +114,20 @@ open Lean
     if c.type != t.type then throw <| IO.userError s!"types differ: {n}"
     if defs.contains n && c.value? != t.value? then throw <| IO.userError s!"definition bodies differ: {n}"
   IO.println s!"Challenge/Solution check OK: {theorems.length} theorems with identical types, {defs.length} definitions with identical types and bodies"
+
+def theoremNames (config : System.FilePath) : IO (List Name) := do
+  let data ← IO.ofExcept (Json.parse (← IO.FS.readFile config))
+  let names : List String ← IO.ofExcept (data.getObjValAs? (List String) "theorem_names")
+  return names.map String.toName
+
+#eval show IO Unit from do
+  let defs : List Name := [`Finset.IsUniform, `Finset.ContainsCompleteHypergraph,
+    `Finset.IsCompleteHypergraphDecomposition, `Hypergraph.extremalNumber,
+    `Hypergraph.cliqueExtremalNumber]
+  compareEntry `Challenge `Solution (← theoremNames "comparator.json") defs
+  compareEntry `ChallengeV2 `SolutionV2 (← theoremNames "comparator-v2.json")
+    (defs ++ [`Erdos719.Coverage.S719, `Erdos719.superPolyThreshold,
+      `Erdos719.erdos_719_universal_d0_three_cone_stmt])
 LEANEOF
 
 echo "== 3. Axiom audit (lake env lean Audit.lean) =="

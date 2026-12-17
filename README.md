@@ -165,6 +165,8 @@ Only `erdos_719_codim_le_two` and `erdos_719_two` have counterparts among the up
 
 ## Registry entry: Challenge and Solution
 
+A second Palomar submission covering the version 2 theorems in `comparator-v2.json` is in review.
+
 Five of the unconditional ranges above are set up for the [Palomar registry](https://palomar-registry.org) of machine-checked proofs, through the files `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml`.
 
 `Challenge.lean` imports only Mathlib. It restates the five definitions word for word (see above) and states the following five theorems, each with a deliberate `sorry`. Each keeps the conclusion of upstream `Erdos719.erdos_719` and only restricts $r$ and $n$, with the hypotheses written as binders in the style of formal-conjectures variants.

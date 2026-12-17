@@ -1,0 +1,257 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #719 for n ≤ 3r and in quadratic, cubic, quartic and fixed-degree polynomial ranges"
+  description: >-
+    These partial results concern the Erdős–Sauer clique decomposition problem.
+    Every r-uniform hypergraph on n vertices has an edge partition into at most
+    ex_r(n; K_{r+1}^r) single edges or complete (r+1)-vertex hypergraphs when
+    r ≥ 2 and n ≤ 3r, or when r ≥ 4 and 2n + 3r ≤ r² + 10.
+    Four explicit cubic bounds begin at rank 150 and four quartic bounds begin
+    at 2500, reaching 8n ≤ r⁴ at rank one million. For m ≥ 3 and
+    r ≥ (128m²)^m the bound holds up to n ≤ ⌊r/4⌋^(m+1). For each fixed
+    natural degree d it holds for n ≤ r^d at all sufficiently large ranks.
+    The full problem is open.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C70", "05C35"]
+
+sources:
+  - title: "Version 2 range theorems for the Erdős–Sauer clique decomposition problem"
+    type: "original-proof"
+    relationship: "other"
+    location: "Erdos719/Coverage.lean, Erdos719/SuperPoly.lean, Erdos719/SharperCubic.lean, Erdos719/MainTheorem.lean"
+    note: >-
+      The general ranges are new as far as we know, not an exhaustive literature search.
+      Earlier results overlap at individual ranks and orders. See README.md for details.
+  - title: "Erdős Problem #719"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Norbert Sauer"
+        role: "problem-proposer"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/719"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Statement of the problem."
+  - title: "The representation of a graph by set intersections"
+    authors:
+      - "Paul Erdős"
+      - "A. W. Goodman"
+      - "Lajos Pósa"
+    type: "paper"
+    location: "Canadian Journal of Mathematics 18 (1966), 106–112"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "The graph case r = 2, which the problem generalizes."
+  - title: "On complete subgraphs of different orders"
+    authors:
+      - "Béla Bollobás"
+    type: "paper"
+    location: "Mathematical Proceedings of the Cambridge Philosophical Society 79 (1976), 19–24"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background on the graph case r = 2."
+  - title: "Erdős Problem 719 Holds When Each Edge Lies in ≤ 1 + ⌊r/2⌋ Copies of K_{r+1}^r"
+    authors:
+      - "Yi Yu"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24766617"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier informal proof (Zenodo, 3 December 2026, no Lean) under a bound
+      on edge multiplicity, which implies the problem for
+      n ≤ r + 1 + ⌊r/2⌋. This lies inside the compared range n ≤ 3r.
+  - title: "The Erdős–Sauer Clique Decomposition Problem for 3-Graphs: Verification through Nine Vertices and Local Packing Reductions"
+    authors:
+      - "Rafik Zeraoulia"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.22568303"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier informal proof (Zenodo, 7 September 2026, no Lean) for r = 3 and
+      n ≤ 9. These cases lie inside the compared range n ≤ 3r.
+  - title: "Erdős–Sauer multiplicity partial theorem (issue #72 and MULTIPLICITY.md)"
+    contributors:
+      - name: "1337isnot1337/solved-conjectures contributors"
+        role: "authors of the informal claim"
+    type: "web discussion"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier informal claim (issue #72, opened 20 November 2026; partial
+      theorem dated 12 December 2026; no Lean). For r ≥ 3 it claims the bound
+      when every edge lies in at most D copies of K_{r+1}^r, for D ≤ 3, for
+      D ≤ r − r/⌊r/2⌋ (giving n ≤ 2r − 2 for even r and n ≤ 2r − 3 for odd
+      r ≥ 5), and, for fixed 0 < c < 1/2 and all sufficiently large r with an
+      unspecified threshold, for n ≤ r + c r log r. The last claim contains the
+      linear ranges of this entry for all sufficiently large r. Our ranges are
+      explicit for every r in them, and the quadratic range exceeds
+      r + c r log r for large r. Our proof does not use this claim. We did not
+      check its proof.
+  - title: "SAT proofs of Erdős Problem #719 for r = 3 up to eight vertices"
+    authors:
+      - "B. Jain"
+    type: "other"
+    location: "https://github.com/BhavJain07/open-problems-results"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier computer proofs for r = 3, n ≤ 8, cited in the quadratic-cone
+      note. These cases are contained in the compared range n ≤ 3r.
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/719.lean and FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/719.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the formal statement Erdos719.erdos_719 and of the five
+      definitions used by the Challenge, pinned at commit
+      7f9b65c76dcfa68df420cf2418345bcdad40c19d. The definitions are restated
+      word for word in ChallengeV2.lean and Erdos719/Definitions.lean.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/719.lean"
+    relationship: "builds-on"
+    note: >-
+      Uses the upstream statement and definitions. The full problem
+      Erdos719.erdos_719 stays open. Upstream has the variants two (r = 2) and
+      codim_le_two (n ≤ r + 2), both solved by Chen.
+  - id: "https://github.com/yingchen066/lhd-extremal-graphs-lean"
+    relationship: "independent"
+    note: >-
+      Ying Chen's Lean proofs of the case r = 2 and of n ≤ r + 2 for all
+      r ≥ 2, registered as PALOMAR-2026-12-04-000016. The compared range
+      n ≤ 3r (r ≥ 2) includes all orders up to r + 2.
+
+status:
+  scope: >-
+    Twelve unconditional theorems as described in the project abstract.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon"
+        - "Codex GPT-6.3 Astra"
+        - "Claude Opus 5.5"
+      framework: "Multi-agent research and Lean 4 formalization workflow set up and supervised by the author"
+      tool_setup: >-
+        AI agents produced the mathematical arguments, the Lean 4 proofs, the
+        Python checkers and the companion notes, with local lake builds,
+        #print axioms audits and Python finite checks. Gemini 4 Neon and Codex
+        GPT-6.3 Astra did the research, proofs and formalization. Claude Opus
+        5.5 assembled the public repository, ran an independent validation of
+        the Lean statements, and ported the project from Lean and Mathlib
+        v4.34.1 to v4.37.0 (version 1.1.0: module headers, one renamed Mathlib
+        lemma, the Challenge/Solution pair and the version 1 metadata).
+      prompting_notes: >-
+        The work was done in an Erdős-problem campaign by several agents with a
+        coordinating agent. The author set up and supervised the campaign and
+        decided on publication. The Lean proofs, the Python checkers and the
+        notes were written by the agents.
+  notes: >-
+    All proof obligations of Solution.lean and Erdos719/ are checked by Lean's
+    kernel. The notes in paper/ separate Lean results from Python checks and
+    from external inputs. Codex GPT-6 prepared the version 2 registry files.
+
+fidelity:
+  divergences: >-
+    The Challenge uses the same labelled vertex sets Fin n and the same extremal
+    number as Formal Conjectures. The fixed-degree threshold depends on the
+    degree. The explicit cubic and quartic inequalities hold only from their
+    stated ranks. The quadratic cone and n ≤ 3r overlap but neither covers
+    the other's full range.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 (blind reviews of the proofs and checks of the notes)"
+    - "Codex GPT-6.3 Astra (audits of the Lean proofs)"
+    - "Claude Opus 5.5 (independent validation of the Lean statements, 17 December 2026)"
+  notes: >-
+    The archived development reviews are in reviews/ (see reviews/README.md).
+    The independent validation compiled every module from scratch, swept the
+    axioms of all declarations, compared the definitions with formal-conjectures
+    line by line, checked non-vacuity on small cases in the kernel, and asked
+    for six wording fixes in the README and notes, which were made in version
+    1.0.0. No human expert has reviewed the Lean source or the notes.
+
+alignment:
+  namespace: "Erdos719"
+  statements:
+    - source: "Release v2.3.0, Erdos719/Coverage.lean"
+      lean: "Erdos719.Coverage.coverage_three_r_all"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SuperPoly.lean"
+      lean: "Erdos719.erdos_719_degree_cone"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SuperPoly.lean"
+      lean: "Erdos719.erdos_719_all_poly_degrees"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_cubic_01500_ge_150"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_cubic_025_ge_300"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_cubic_053_ge_500"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_cubic_100_ge_1000"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_quartic_001_ge_2500"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_quartic_015_ge_10000"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_quartic_050_ge_50000"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/SharperCubic.lean"
+      lean: "Erdos719.erdos_719_quartic_125_ge_1000000"
+      module: "SolutionV2"
+      status: "proved"
+    - source: "Release v2.3.0, Erdos719/MainTheorem.lean"
+      lean: "Erdos719.erdos_719_universal_d0_three_cone"
+      module: "SolutionV2"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib community, Lean FRO, the Formal Conjectures authors, Thomas F. Bloom
+  (erdosproblems.com), and the authors of the prior work cited above.

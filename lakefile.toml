@@ -1,6 +1,6 @@
 name = "erdos_719"
 version = "2.3.0"
-defaultTargets = ["Erdos719", "Challenge", "Solution", "Audit"]
+defaultTargets = ["Erdos719", "Challenge", "Solution", "ChallengeV2", "SolutionV2", "Audit"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -26,3 +26,9 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "ChallengeV2"
+
+[[lean_lib]]
+name = "SolutionV2"
