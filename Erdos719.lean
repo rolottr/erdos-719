@@ -2,6 +2,8 @@ module
 
 public import Erdos719.Definitions
 public import Erdos719.SharperCubic
+public import Erdos719.TenTheorem
+public import Erdos719.QuasiPoly
 public import Erdos719.SuperPoly
 public import Erdos719.Lemmas
 public import Erdos719.ExtendedCone
