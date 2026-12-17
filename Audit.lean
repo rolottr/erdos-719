@@ -142,3 +142,9 @@ example : Prop := Erdos719.erdos_719_three_r_ge_eight_stmt
 #print axioms Erdos719.erdos_719_quartic_015_ge_10000
 #print axioms Erdos719.erdos_719_quartic_050_ge_50000
 #print axioms Erdos719.erdos_719_quartic_125_ge_1000000
+
+-- Polynomial ranges
+#print axioms Erdos719.erdos_719_degree_cone
+#print axioms Erdos719.erdos_719_superpoly
+#print axioms Erdos719.superPolyExp_unbounded
+#print axioms Erdos719.erdos_719_all_poly_degrees

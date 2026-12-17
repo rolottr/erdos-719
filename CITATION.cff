@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Erdős Problem #719: Lean 4 proofs in bounded ranges"
 type: software
-version: 2.3.0-lean4.34
+version: 2.4.0-lean4.34
 date-released: 2026-12-17
 license: Apache-2.0
 repository-code: "https://github.com/rolottr/erdos-719"
@@ -11,6 +11,8 @@ authors:
     given-names: Nicolas Fernando
     email: nmartini.dev@gmail.com
 abstract: >-
+  For every fixed natural degree d, the decomposition bound holds for all sufficiently
+  large ranks r and every n <= r^d. The repository contains
   Lean 4 (v4.34.1, Mathlib v4.34.1) proofs of Erdős Problem #719 (the
   Erdős–Sauer clique decomposition problem) for r-uniform hypergraphs in the
   ranges n <= 2r + 1 (r >= 3), 40n <= 127r - 393 (r >= 5),

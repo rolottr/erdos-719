@@ -71,6 +71,10 @@ for name, ax in rows:
     if extra:
         sys.exit(f"audit: {name} uses {sorted(extra)}")
 required = {
+    "Erdos719.erdos_719_degree_cone",
+    "Erdos719.erdos_719_superpoly",
+    "Erdos719.superPolyExp_unbounded",
+    "Erdos719.erdos_719_all_poly_degrees",
     "Erdos719.erdos_719_four_r_ge_ten",
     "Erdos719.erdos_719_cubic_01048_ge_20",
     "Erdos719.erdos_719_cubic_0093_ge_20",

@@ -1,12 +1,34 @@
 # Erdős Problem #719: Lean 4 proofs in bounded ranges
 
-Version 2.3.0-lean4.34 (preview). Lean 4 (`v4.34.1`) and Mathlib (`v4.34.1`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers. Version 2.3 adds eight cubic ranges beginning at $r = 20$ and four quartic ranges beginning at $r = 2500$. At $r \ge 10^6$ the quartic bound is $8n \le r^4$.
+Version 2.4.0-lean4.34 (preview). For every fixed natural degree $d$, the decomposition bound holds for all sufficiently large ranks $r$ and every $n \le r^d$. Eight sharper cubic ranges begin at $r = 20$ and four quartic ranges begin at $r = 2500$. At $r \ge 10^6$ the quartic bound is $8n \le r^4$. Lean and Mathlib are pinned to `v4.34.1`.
 
 Release status — **preliminary: statements checked independently, wording review may follow**.
 
 The full problem is open. This repository does not solve it. Section [What is not claimed](#what-is-not-claimed) lists the limits of version 1, and the version 2 section below lists the limits of version 2.
 
 ## Changes in 2.3
+
+For every fixed natural degree $d$, the decomposition bound holds for all sufficiently large ranks $r$ and every $n \le r^d$. The polynomial ranges are included in version 2.3.0 on main and version 2.4.0 on the Lean 4.34 preview. The sharper cubic and quartic ranges are also available at the earlier preview tag `v2.3.0-lean4.34`.
+
+| Lean name| File | Range of $(r, n)$ in which #719 holds | Evidence | New? |
+|---|---|---|---|---|
+| `erdos_719_degree_cone` | `SuperPoly.lean` | $m \ge 3$, $r \ge (128\,m^2)^m$ and $n \le \lfloor r / 4 \rfloor^{m+1}$ (starts at $m = 3$, $r \ge 1{,}528{,}823{,}808$, $n \le \lfloor r / 4 \rfloor^4$) | Lean | new |
+| `erdos_719_superpoly` | `SuperPoly.lean` | every $r \in \mathbb{N}$ and $n \le \lfloor r / 4 \rfloor^{\mathrm{superPolyExp}(r) + 1}$; nontrivial for $r \ge 1{,}528{,}823{,}808$ (asymptotically $n \le \exp\big((\frac12 + o(1))(\ln r)^2 / \ln\ln r\big)$); trivial ($n \le \lfloor r / 4 \rfloor$) for $r < 1{,}528{,}823{,}808$ | Lean | new for $r \ge 1{,}528{,}823{,}808$ |
+| `erdos_719_all_poly_degrees` | `SuperPoly.lean` | for every $d \in \mathbb{N}$, there exists $r_0(d)$ such that for all $r \ge r_0(d)$ and all $n \le r^d$ (corollary of `erdos_719_superpoly` via `superPolyExp_unbounded`, which uses $r_0(d) = (128(2d+3)^2)^{2d+3}$) | Lean | new |
+| `superPolyExp_unbounded` | `SuperPoly.lean` | pure arithmetic lemma (not a statement of #719): $\forall d, \exists r_0, \forall r \ge r_0, r^d \le \lfloor r/4 \rfloor^{\mathrm{superPolyExp}(r) + 1}$ | Lean | helper for `erdos_719_all_poly_degrees` |
+
+As far as we know from searches of erdosproblems.com, arXiv and GitHub on 17 December 2026 (not an exhaustive literature search), the range $n \le r^d$ for every fixed $d$ and all large $r$ is new. See the [problem and discussion](https://www.erdosproblems.com/719), [Parker’s packing bounds](https://arxiv.org/abs/2406.06501) and the [multiplicity bound](https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md).
+
+### Scope and thresholds
+
+- **Not a solution to Erdős #719:** fixed-$r$ arbitrary-$n$ (for every $r \ge 3$) and exponential $n \le c^r$ remain completely open.
+- **No improvement below $r = 1{,}528{,}823{,}808$:** `erdos_719_superpoly` quantifies over all ranks. For $r < R(3) = 1{,}528{,}823{,}808$ it degenerates to the empty/trivial range $n \le \lfloor r/4 \rfloor$.
+- **Not exponential in $r$:** the asymptotic ceiling is quasi-polynomial / sub-exponential $\exp\big((\frac12 + o(1))(\ln r)^2/\ln\ln r\big)$, not $c^r$.
+- **Huge explicit thresholds:** `erdos_719_all_poly_degrees` proves `∃ r₀` with very large thresholds ($r_0(3) \approx 10^{36}$, $r_0(4) \approx 10^{46}$ in the witness, though `erdos_719_degree_cone` already covers $n \le r^4$ around $R(4) \approx 1.76 \times 10^{13}$).
+- **Stronger covering inequality not publicly exported:** although the internal proof proves $\tau^{(r)}(Q) \le r\,\nu^{(r)}(Q)$ in the same range, only the #719 decomposition bound is exposed as a public theorem.
+- **Registry unchanged:** the Palomar registry entry covers only the five version-1 ranges.
+
+### Sharper cubic and quartic ranges
 
 The following twelve theorems in `Erdos719/SharperCubic.lean` extend the ranges proved in Lean. All names are in the `Erdos719` namespace.
 
