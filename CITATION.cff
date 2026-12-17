@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Erdős Problem #719: Lean 4 proofs in bounded ranges"
 type: software
-version: 2.3.0
+version: 2.3.1
 date-released: 2026-12-17
 license: Apache-2.0
 repository-code: "https://github.com/rolottr/erdos-719"

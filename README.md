@@ -1,10 +1,16 @@
 # Erdős Problem #719: Lean 4 proofs in bounded ranges
 
-Version 2.3.0. For every fixed natural degree $d$, the decomposition bound holds for all sufficiently large ranks $r$ and every $n \le r^d$. Eight sharper cubic ranges begin at $r = 20$ and four quartic ranges begin at $r = 2500$. At $r \ge 10^6$ the quartic bound is $8n \le r^4$. Lean and Mathlib are pinned to `v4.37.0`.
+Version 2.3.1. For every fixed natural degree $d$, the decomposition bound holds for all sufficiently large ranks $r$ and every $n \le r^d$. Eight sharper cubic ranges begin at $r = 20$ and four quartic ranges begin at $r = 2500$. At $r \ge 10^6$ the quartic bound is $8n \le r^4$. Lean and Mathlib are pinned to `v4.37.0`.
 
 Release status — **preliminary: statements checked independently, wording review may follow**.
 
 The full problem is open. This repository does not solve it. Section [What is not claimed](#what-is-not-claimed) lists the limits.
+
+## Version 2.3.1
+
+This release adds registry files and verification for twelve existing version 2 theorems. All mathematical theorems are unchanged from 2.3.0.
+
+The Lean 4.34 preview tags also include `v2.3.0-lean4.34` and `v2.4.0-lean4.34`.
 
 ## Changes in 2.3
 
@@ -26,7 +32,7 @@ As far as we know from searches of erdosproblems.com, arXiv and GitHub on 17 Dec
 - **Not exponential in $r$:** the asymptotic ceiling is quasi-polynomial / sub-exponential $\exp\big((\frac12 + o(1))(\ln r)^2/\ln\ln r\big)$, not $c^r$.
 - **Huge explicit thresholds:** `erdos_719_all_poly_degrees` proves `∃ r₀` with very large thresholds ($r_0(3) \approx 10^{36}$, $r_0(4) \approx 10^{46}$ in the witness, though `erdos_719_degree_cone` already covers $n \le r^4$ around $R(4) \approx 1.76 \times 10^{13}$).
 - **Stronger covering inequality not publicly exported:** although the internal proof proves $\tau^{(r)}(Q) \le r\,\nu^{(r)}(Q)$ in the same range, only the #719 decomposition bound is exposed as a public theorem.
-- **Registry unchanged:** the Palomar registry entry covers only the five version-1 ranges.
+- The first Palomar submission covers five version 1 ranges and awaits editorial review. See [Registry submissions](#registry-submissions) for the version 2 configuration.
 
 ### Sharper cubic and quartic ranges
 
@@ -163,11 +169,11 @@ Coverage of $n \le 3r$. With version 1 and version 2.2, the theorems of this rep
 
 Only `erdos_719_codim_le_two` and `erdos_719_two` have counterparts among the upstream formal-conjectures statements (`Erdos719.erdos_719.variants.codim_le_two` and `Erdos719.erdos_719.variants.two`, the same statements with the quantifiers written as binders). The other rows have no upstream counterpart at the commit above.
 
-## Registry entry: Challenge and Solution
+## Registry submissions
 
-A second Palomar submission covering the version 2 theorems in `comparator-v2.json` is in review.
+### Version 1
 
-Five of the unconditional ranges above are set up for the [Palomar registry](https://palomar-registry.org) of machine-checked proofs, through the files `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml`.
+The first Palomar submission covers five unconditional ranges. It passed mechanical verification and awaits editorial review. It has not yet been registered. [Palomar registry](https://palomar-registry.org)
 
 `Challenge.lean` imports only Mathlib. It restates the five definitions word for word (see above) and states the following five theorems, each with a deliberate `sorry`. Each keeps the conclusion of upstream `Erdos719.erdos_719` and only restricts $r$ and $n$, with the hypotheses written as binders in the style of formal-conjectures variants.
 
@@ -182,6 +188,12 @@ Five of the unconditional ranges above are set up for the [Palomar registry](htt
 `Solution.lean` proves each of them by applying the theorem in the last column, whose statement is the same proposition written with `∀`. [Comparator](https://github.com/leanprover/comparator) checks that the Solution declarations have the same types as the Challenge declarations and use only `propext`, `Quot.sound` and `Classical.choice` (`comparator.json`). `formalization.yaml` records the provenance, sources, AI assistance and review history in the [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) v0.4 format.
 
 The other results in the tables (the single cases, the codimension cases, the even-$r$ range, the conditional results and the lower bounds) stay in this repository and are checked by `verify.sh`, but they are not part of this Comparator configuration.
+
+### Version 2
+
+`ChallengeV2.lean` states twelve theorems, each with a deliberate `sorry`. These cover $n \le 3r$ for every $r \ge 2$, the quadratic cone, the two polynomial-degree results, and four cubic and four quartic bounds. `SolutionV2.lean` imports the original proofs under their public names. `comparator-v2.json` selects the twelve theorems, `registry/v2/formalization.yaml` describes their scope and provenance, and `.github/workflows/palomar-preflight-v2.yml` runs the full preflight for that configuration.
+
+Palomar received the version 2 submission on 17 December 2026 at commit `7be9c36`. Mechanical verification passed that day. The submission awaits editorial review and has not yet been registered. [Verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50078020276)
 
 ## Changes in 2.2
 
@@ -251,7 +263,7 @@ Version 2 (searches of GitHub, Zenodo and arXiv on 17 December 2026 in addition 
 
 - Erdős Problem #719 is open. No result here covers all $(r, n)$.
 - The range $n \le 3r$ is proved in Lean for every $r \ge 2$ with no exception (`Coverage.coverage_three_r_all`). Beyond $n \le 3r$, small cases such as $(3, 10..12)$ in Lean, $(4, 13)$ and $(5, 16)$ remain outside the unconditional Lean theorems.
-- The cubic ranges start at $r = 20$ and the quartic ranges at $r = 2500$. The registry entry (`Challenge.lean`) still covers only the five version 1 ranges listed in its table, including $n \le 3r$ for $r \ge 25$.
+- The cubic ranges start at $r = 20$ and the quartic ranges at $r = 2500$. The first Palomar submission (`Challenge.lean`) covers the five version 1 ranges listed in its table, including $n \le 3r$ for $r \ge 25$.
 - The graph case $r = 2$ for all $n$ (upstream `erdos_719.variants.two`) is proved here (`erdos_719_two`), but it is classical and Chen formalised it first (see prior work).
 - The paper arguments behind the version 2 Lean files are not part of this repository, and the notes in `paper/` do not cover them. For version 2 the Lean kernel is the only check offered.
 - The cases $(3, 10)$, $(3, 11)$ and $(3, 12)$ are not Lean-checked in full (see evidence classes).
@@ -293,6 +305,11 @@ The notes were written before this repository was assembled. For this release on
 | `comparator.json` | Comparator configuration (Challenge and Solution modules, theorem names, permitted axioms) |
 | `formalization.yaml` | Registry metadata (formalization.yaml v0.4) |
 | `.github/workflows/palomar-preflight.yml` | The registry's mechanical preflight, started by hand |
+| `ChallengeV2.lean` | Twelve version 2 statements, each with a deliberate proof hole |
+| `SolutionV2.lean` | Imports the twelve original proofs |
+| `comparator-v2.json` | Version 2 theorem selection and permitted axioms |
+| `registry/v2/formalization.yaml` | Version 2 submission metadata |
+| `.github/workflows/palomar-preflight-v2.yml` | Full mechanical preflight for the version 2 configuration |
 | `Erdos719.lean` | Root module |
 | `Erdos719/Definitions.lean` | Definitions and statements (copied from formal-conjectures, see above) |
 | `Erdos719/Lemmas.lean` | Complement duality, cover bounds, cone and small cases |
@@ -330,9 +347,9 @@ lake exe cache get   # download the prebuilt Mathlib for the pinned version
 
 `verify.sh` runs `lake exe cache get` itself when Mathlib is missing. It then:
 
-1. scans every Lean source for `sorry`, `admit`, `native_decide`, `unsafe`, `axiom` declarations, `implemented_by` and `extern`, outside comments, and checks that every Lean file starts with `module` and has at most 10,000 lines (the only `sorry`s allowed are the five deliberate holes in `Challenge.lean`),
-2. runs `lake build Erdos719 Solution Audit` and fails on any error or warning, then builds `Challenge` and fails on any error or on a warning other than the five holes,
-3. checks that the five Challenge theorems and the five definitions have the same types (and, for the definitions, the same bodies) in `Challenge` and in `Solution`,
+1. scans every Lean source for `sorry`, `admit`, `native_decide`, `unsafe`, `axiom` declarations, `implemented_by` and `extern`, outside comments, and checks that every Lean file starts with `module` and has at most 10,000 lines (the 17 deliberate holes are five in `Challenge.lean` and twelve in `ChallengeV2.lean`),
+2. runs `lake build Erdos719 Solution SolutionV2 Audit` and fails on errors or warnings, then builds `Challenge` and `ChallengeV2`, allowing only warnings about the deliberate holes,
+3. compares theorem types and definition types and bodies in separate Lean environments for each Challenge/Solution pair (five theorems and five definitions for version 1, twelve theorems and eight definitions for version 2),
 4. runs `lake env lean Audit.lean`, prints the axioms of every public theorem and fails unless they are within `propext`, `Classical.choice` and `Quot.sound`,
 5. runs the Python checkers in `scripts/`,
 6. checks that the three notes are present (they describe version 1 only),
