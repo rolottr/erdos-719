@@ -1,10 +1,12 @@
-import Erdos719.Definitions
-import Erdos719.Lemmas
+module
+
+public import Erdos719.Definitions
+public import Erdos719.Lemmas
 
 /-!
 # Erdős Problem #719 — Quadratic Pure-Covering Cone (`8(n - 1) ≤ (r + 1)(r - 2)`)
 
-Pure-kernel Lean 4 (`v4.34.1` / Mathlib `v4.34.1`, zero `sorry`, zero `native_decide`,
+Pure-kernel Lean 4 (`v4.37.0` / Mathlib `v4.37.0`, zero `sorry`, zero `native_decide`,
 `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, standard axioms
 `[propext, Classical.choice, Quot.sound]` only).
 
@@ -16,6 +18,8 @@ Proves via exact finite double-counting over `Fintype.piFinset` (pure `ℕ`, zer
 4. `Erdos719.Quad.erdos_719_three_r_ge_25 : Erdos719.erdos_719_three_r_ge_25_stmt` (`r ≥ 25`, `n ≤ 3r`).
 5. `Erdos719.Quad.quadratic_implies_linear_4047_1120_ge_24` & `erdos_719_linear_4047_1120_ge_24`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

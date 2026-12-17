@@ -1,0 +1,275 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #719 in bounded ranges: n ≤ 2r + 1, a linear range 40n ≤ 127r − 393, and a quadratic range 8(n − 1) ≤ (r + 1)(r − 2)"
+  description: >-
+    Erdős Problem #719 (the Erdős–Sauer clique decomposition problem) asks
+    whether, for r ≥ 2, the edges of every r-uniform hypergraph on n vertices
+    can be partitioned into at most ex_r(n; K_{r+1}^r) pieces, each a single
+    edge or a copy of K_{r+1}^r, where ex_r(n; K_{r+1}^r) is the largest number
+    of r-edges on n vertices with no copy of K_{r+1}^r. The problem is open.
+    This entry proves in Lean 4 that the answer is yes in the following ranges:
+    r ≥ 2 and n ≤ 2r; r ≥ 3 and n ≤ 2r + 1; r ≥ 5 and 40n ≤ 127r − 393; and
+    r ≥ 5 and 8(n − 1) ≤ (r + 1)(r − 2), a range quadratic in r, together with
+    its corollary n ≤ 3r for r ≥ 25. The statements use the definitions of
+    google-deepmind/formal-conjectures (Erdos719.erdos_719), restated word for
+    word in a Mathlib-only Challenge. The proofs pass to complements, reduce
+    the decomposition bound to a covering inequality for the complements of
+    the copies of K_{r+1}^r, and prove that inequality with matchings, residue
+    classes modulo n and kernel-checked finite codes (up to 2r + 1), grouped
+    greedy face packing (the linear range) and a finite double count (the
+    quadratic range).
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C70", "05C35"]
+
+sources:
+  - title: "Erdős Problem #719 for n ≤ 2r + 1, for 40n ≤ 127r − 393 and for 8(n − 1) ≤ (r + 1)(r − 2): proofs formalized in this repository"
+    type: "original-proof"
+    relationship: "other"
+    location: "paper/erdos719_codim4.pdf, paper/erdos719_extended_cone.pdf, paper/erdos719_quadratic_cone.pdf"
+    note: >-
+      The three companion notes in paper/ give the informal proofs of the
+      compared theorems: the cone n ≤ 2r − 1 (codim4 note), the ranges n ≤ 2r,
+      n ≤ 2r + 1 and 40n ≤ 127r − 393 (extended-cone note), and the quadratic
+      range with its corollary n ≤ 3r for r ≥ 25 (quadratic-cone note). Parts
+      of the smaller ranges were claimed earlier on paper by others; those
+      sources are listed below with relationship "other" and the overlap is
+      described in their notes and in README.md. No earlier claim of any of
+      the five compared statements in full was found in the sources listed
+      here. This is not the result of a full literature search (no arXiv or
+      MathSciNet sweep was made), so novelty beyond these sources is not
+      established.
+  - title: "Erdős Problem #719"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Norbert Sauer"
+        role: "problem-proposer"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/719"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Statement of the problem."
+  - title: "The representation of a graph by set intersections"
+    authors:
+      - "Paul Erdős"
+      - "A. W. Goodman"
+      - "Lajos Pósa"
+    type: "paper"
+    location: "Canadian Journal of Mathematics 18 (1966), 106–112"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "The graph case r = 2, which the problem generalizes."
+  - title: "On complete subgraphs of different orders"
+    authors:
+      - "Béla Bollobás"
+    type: "paper"
+    location: "Mathematical Proceedings of the Cambridge Philosophical Society 79 (1976), 19–24"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background on the graph case r = 2."
+  - title: "Erdős Problem 719 Holds When Each Edge Lies in ≤ 1 + ⌊r/2⌋ Copies of K_{r+1}^r"
+    authors:
+      - "Yi Yu"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24766617"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier informal proof (Zenodo, 3 December 2026, no Lean) under a bound
+      on edge multiplicity, which implies the problem for
+      n ≤ r + 1 + ⌊r/2⌋. That range lies inside the compared range n ≤ 2r.
+      Our proof does not use it; it is listed because it covers part of the
+      range of erdos_719.variants.le_two_r and le_two_r_add_one. We did not
+      check its proof.
+  - title: "The Erdős–Sauer Clique Decomposition Problem for 3-Graphs: Verification through Nine Vertices and Local Packing Reductions"
+    authors:
+      - "Rafik Zeraoulia"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.22568303"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier informal proof (Zenodo, 7 September 2026, no Lean) for r = 3 and
+      n ≤ 9. Its cases (3, 6) and (3, 7) lie inside the compared range
+      n ≤ 2r + 1. Our proof does not use it. We did not check its proof.
+  - title: "Erdős–Sauer multiplicity partial theorem (issue #72 and MULTIPLICITY.md)"
+    contributors:
+      - name: "1337isnot1337/solved-conjectures contributors"
+        role: "authors of the informal claim"
+    type: "web discussion"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier informal claim (issue #72, opened 20 November 2026; partial
+      theorem dated 12 December 2026; no Lean). For r ≥ 3 it claims the bound
+      when every edge lies in at most D copies of K_{r+1}^r, for D ≤ 3, for
+      D ≤ r − r/⌊r/2⌋ (giving n ≤ 2r − 2 for even r and n ≤ 2r − 3 for odd
+      r ≥ 5), and, for fixed 0 < c < 1/2 and all sufficiently large r with an
+      unspecified threshold, for n ≤ r + c r log r. The last claim contains the
+      linear ranges of this entry for all sufficiently large r. Our ranges are
+      explicit for every r in them, and the quadratic range exceeds
+      r + c r log r for large r. Our proof does not use this claim. We did not
+      check its proof.
+  - title: "SAT proofs of Erdős Problem #719 for r = 3 up to eight vertices"
+    authors:
+      - "B. Jain"
+    type: "other"
+    location: "https://github.com/BhavJain07/open-problems-results"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier computer proofs for r = 3, n ≤ 8, cited in the quadratic-cone
+      note. The cases (3, n) with n ≤ 7 lie inside the compared range
+      n ≤ 2r + 1. Not used by our proof and not checked by us.
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/719.lean and FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/719.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the formal statement Erdos719.erdos_719 and of the five
+      definitions used by the Challenge, pinned at commit
+      7f9b65c76dcfa68df420cf2418345bcdad40c19d. The definitions are restated
+      word for word in Challenge.lean and Erdos719/Definitions.lean (checked
+      textually, not by a Lean proof). The five compared theorems keep the
+      conclusion of Erdos719.erdos_719 and restrict r and n; they are not
+      upstream statements at that commit.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/719.lean"
+    relationship: "builds-on"
+    note: >-
+      Uses the upstream statement and definitions. The full problem
+      Erdos719.erdos_719 stays open. Upstream has the variants two (r = 2) and
+      codim_le_two (n ≤ r + 2), both solved by Chen.
+  - id: "https://github.com/yingchen066/lhd-extremal-graphs-lean"
+    relationship: "independent"
+    note: >-
+      Ying Chen's Lean proofs of the case r = 2 and of n ≤ r + 2 for all
+      r ≥ 2, registered as PALOMAR-2026-12-04-000016. The compared range
+      n ≤ 2r (r ≥ 2) contains n ≤ r + 2 and the graph cases n ≤ 4. Our proofs
+      of those cases are independent of Chen's and do not import them.
+
+status:
+  scope: >-
+    Five compared theorems: Erdős #719 for r ≥ 2, n ≤ 2r; r ≥ 3, n ≤ 2r + 1;
+    r ≥ 5, 40n ≤ 127r − 393; r ≥ 5, 8(n − 1) ≤ (r + 1)(r − 2); and r ≥ 25,
+    n ≤ 3r. Zero sorry in the Solution and in every file it imports, zero
+    native_decide, standard axioms only. The repository also contains further
+    Lean results (single cases such as (4, 10) and (6, 15), the codimension
+    cases, an even-r range and results conditional on the clique-packing number
+    for r = 3, n = 10, 11, 12) that are not part of this entry's Comparator
+    configuration; see README.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon"
+        - "Codex GPT-6.3 Astra"
+        - "Claude Opus 5.5"
+      framework: "Multi-agent research and Lean 4 formalization workflow set up and supervised by the author"
+      tool_setup: >-
+        AI agents produced the mathematical arguments, the Lean 4 proofs, the
+        Python checkers and the companion notes, with local lake builds,
+        #print axioms audits and Python finite checks. Gemini 4 Neon and Codex
+        GPT-6.3 Astra did the research, proofs and formalization. Claude Opus
+        5.5 assembled the public repository, ran an independent validation of
+        the Lean statements, and ported the project from Lean and Mathlib
+        v4.34.1 to v4.37.0 (version 1.1.0: module headers, one renamed Mathlib
+        lemma, the Challenge/Solution pair and this file).
+      prompting_notes: >-
+        The work was done in an Erdős-problem campaign by several agents with a
+        coordinating agent. The author set up and supervised the campaign and
+        decided on publication. The Lean proofs, the Python checkers and the
+        notes were written by the agents.
+  notes: >-
+    All proof obligations of Solution.lean and Erdos719/ are checked by Lean's
+    kernel. The notes in paper/ separate Lean results from Python checks and
+    from external inputs.
+
+fidelity:
+  divergences: >-
+    The five definitions (Finset.IsUniform, Finset.ContainsCompleteHypergraph,
+    Finset.IsCompleteHypergraphDecomposition, Hypergraph.extremalNumber,
+    Hypergraph.cliqueExtremalNumber) are restated from formal-conjectures
+    rather than imported; the text is identical. Vertices are Fin n, as
+    upstream. Two hypotheses use natural-number subtraction: 127r − 393 never
+    truncates for r ≥ 5, and n − 1 truncates only at n = 0, which adds the
+    trivial case of the empty vertex set. The quadratic range is weak for small
+    r (it allows only n ≤ 3 at r = 5) and first exceeds n ≤ 2r + 1 at r = 18.
+    n ≤ 3r is claimed only for r ≥ 25. For r ≥ 3, the n ≤ 2r statement is
+    contained in the n ≤ 2r + 1 statement; its extra content is r = 2, n ≤ 4,
+    which is classical. The companion notes contain further claims that are not
+    in Lean (for example n ≤ r ln r for r ≥ 28, a real-variable consequence of
+    the quadratic range, and the computer-assisted cases r = 3,
+    n = 10, 11, 12).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 (blind reviews of the proofs and checks of the notes)"
+    - "Codex GPT-6.3 Astra (audits of the Lean proofs)"
+    - "Claude Opus 5.5 (independent validation of the Lean statements, 17 December 2026)"
+  notes: >-
+    The archived development reviews are in reviews/ (see reviews/README.md).
+    The independent validation compiled every module from scratch, swept the
+    axioms of all declarations, compared the definitions with formal-conjectures
+    line by line, checked non-vacuity on small cases in the kernel, and asked
+    for six wording fixes in the README and notes, which were made in version
+    1.0.0. No human expert has reviewed the Lean source or the notes.
+
+alignment:
+  namespace: "Erdos719"
+  statements:
+    - source: "Erdős #719 for r ≥ 2 and n ≤ 2r (paper/erdos719_extended_cone.pdf)"
+      lean: "Erdos719.erdos_719.variants.le_two_r"
+      module: "Solution"
+      status: "proved"
+      note: "Applies Erdos719.erdos_719_le_two_r, whose statement is the same proposition written with ∀."
+    - source: "Erdős #719 for r ≥ 3 and n ≤ 2r + 1 (paper/erdos719_extended_cone.pdf)"
+      lean: "Erdos719.erdos_719.variants.le_two_r_add_one"
+      module: "Solution"
+      status: "proved"
+      note: "Applies Erdos719.erdos_719_le_two_r_add_one."
+    - source: "Erdős #719 for r ≥ 5 and 40n ≤ 127r − 393 (paper/erdos719_extended_cone.pdf)"
+      lean: "Erdos719.erdos_719.variants.linear_127_40"
+      module: "Solution"
+      status: "proved"
+      note: "Applies Erdos719.erdos_719_linear_127_40."
+    - source: "Erdős #719 for r ≥ 5 and 8(n − 1) ≤ (r + 1)(r − 2) (paper/erdos719_quadratic_cone.pdf)"
+      lean: "Erdos719.erdos_719.variants.quadratic"
+      module: "Solution"
+      status: "proved"
+      note: "Applies Erdos719.erdos_719_quadratic_cone."
+    - source: "Erdős #719 for r ≥ 25 and n ≤ 3r (paper/erdos719_quadratic_cone.pdf)"
+      lean: "Erdos719.erdos_719.variants.three_r"
+      module: "Solution"
+      status: "proved"
+      note: "Applies Erdos719.erdos_719_three_r_ge_25, a corollary of the quadratic range."
+
+acknowledgements: >-
+  Mathlib community, Lean FRO, the Formal Conjectures authors, Thomas F. Bloom
+  (erdosproblems.com), and the authors of the prior work cited above.

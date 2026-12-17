@@ -14,12 +14,13 @@ PY="$(command -v python3 || true)"
 [ -n "$PY" ] || fail "python3 not found"
 export PYTHONDONTWRITEBYTECODE=1
 
-LEAN_FILES="Erdos719.lean Erdos719/*.lean Audit.lean"
-
 echo "== 1. Source scan =="
-"$PY" - $LEAN_FILES <<'PYEOF'
-import re, sys
-bad = []
+"$PY" - <<'PYEOF'
+import pathlib, re, sys
+root = pathlib.Path(".")
+files = sorted(p for p in root.rglob("*.lean") if ".lake" not in p.parts and ".git" not in p.parts)
+if not files:
+    sys.exit("source scan: no .lean files found")
 patterns = {
     "sorry": r"\bsorry\b",
     "admit": r"\badmit\b",
@@ -30,17 +31,45 @@ patterns = {
     "extern": r"@\[\s*extern\b",
     "debug.skipKernelTC": r"skipKernelTC",
 }
-for path in sys.argv[1:]:
-    text = open(path, encoding="utf-8").read()
-    code = re.sub(r"/-.*?-/", "", text, flags=re.S)   # block and doc comments
+CHALLENGE_SORRIES = 5  # one deliberate hole per declaration in comparator.json
+bad = []
+for f in files:
+    if f.is_symlink():
+        bad.append(f"{f}: .lean symlinks are not allowed"); continue
+    raw = f.read_text(encoding="utf-8")
+    nlines = len(raw.splitlines())
+    if nlines > 10000:
+        bad.append(f"{f}: {nlines} lines, more than 10,000")
+    if f.name == "Challenge.lean" and (nlines > 1000 or len(raw.encode("utf-8")) > 100 * 1024):
+        bad.append(f"{f}: Challenge exceeds 1,000 lines or 100 KiB")
+    head = raw
+    while True:  # ordinary comments may precede `module`, module docs may not
+        head = head.lstrip()
+        if head.startswith("--"):
+            head = head.split("\n", 1)[1] if "\n" in head else ""
+        elif head.startswith("/-") and not head.startswith("/-!"):
+            k = head.find("-/")
+            if k < 0:
+                break
+            head = head[k + 2:]
+        else:
+            break
+    if not re.match(r"module\b", head):
+        bad.append(f"{f}: missing `module` header")
+    code = re.sub(r"/-.*?-/", "", raw, flags=re.S)   # block and doc comments
     code = re.sub(r"--[^\n]*", "", code)              # line comments
     for name, pat in patterns.items():
-        for m in re.finditer(pat, code, re.M):
-            bad.append(f"{path}: {name}")
+        hits = len(re.findall(pat, code, re.M))
+        if name == "sorry" and f.as_posix() == "Challenge.lean":
+            if hits != CHALLENGE_SORRIES:
+                bad.append(f"{f}: expected {CHALLENGE_SORRIES} deliberate Challenge holes, found {hits}")
+        elif hits:
+            bad.append(f"{f}: {name}")
 if bad:
     print("\n".join(sorted(set(bad))))
     sys.exit(1)
-print(f"source scan OK ({len(sys.argv) - 1} files; no sorry, admit, native_decide, unsafe, axiom)")
+print(f"source scan OK ({len(files)} files; all use `module`, at most 10,000 lines; "
+      f"no sorry outside the {CHALLENGE_SORRIES} Challenge holes; no admit, native_decide, unsafe, axiom)")
 PYEOF
 
 echo "== 2. lake build =="
@@ -49,11 +78,48 @@ if [ ! -d .lake/packages/mathlib ]; then
   lake exe cache get
 fi
 BUILD_LOG="$(mktemp)"
-lake build 2>&1 | tee "$BUILD_LOG"
+lake build Erdos719 Solution Audit 2>&1 | tee "$BUILD_LOG"
 if grep -Eq "(^|[^A-Za-z])(error|warning):" "$BUILD_LOG"; then
   rm -f "$BUILD_LOG"; fail "lake build reported errors or warnings"
 fi
+lake build Challenge 2>&1 | tee "$BUILD_LOG"
+if grep -Eq "(^|[^A-Za-z])error:" "$BUILD_LOG"; then
+  rm -f "$BUILD_LOG"; fail "lake build Challenge reported errors"
+fi
+if grep -E "(^|[^A-Za-z])warning:" "$BUILD_LOG" | grep -vq "declaration uses .sorry."; then
+  rm -f "$BUILD_LOG"; fail "lake build Challenge reported warnings other than the deliberate holes"
+fi
 rm -f "$BUILD_LOG"
+
+echo "== 2b. Challenge and Solution declarations agree (kernel terms) =="
+lake env lean --stdin <<'LEANEOF' || fail "Challenge/Solution comparison failed"
+import Lean
+open Lean
+
+#eval show IO Unit from do
+  initSearchPath (← findSysroot)
+  let cEnv ← importModules #[{ module := `Challenge }] {}
+  let sEnv ← importModules #[{ module := `Solution }] {}
+  let theorems : List Name := [`Erdos719.erdos_719.variants.le_two_r,
+    `Erdos719.erdos_719.variants.le_two_r_add_one, `Erdos719.erdos_719.variants.linear_127_40,
+    `Erdos719.erdos_719.variants.quadratic, `Erdos719.erdos_719.variants.three_r]
+  let defs : List Name := [`Finset.IsUniform, `Finset.ContainsCompleteHypergraph,
+    `Finset.IsCompleteHypergraphDecomposition, `Hypergraph.extremalNumber,
+    `Hypergraph.cliqueExtremalNumber]
+  -- every constant the Challenge module adds must be one of these, or generated from them
+  let some cIdx := cEnv.getModuleIdx? `Challenge | throw <| IO.userError "module Challenge not found"
+  for (n, _) in cEnv.constants.toList do
+    if cEnv.getModuleIdxFor? n == some cIdx && !n.isInternal &&
+        !(theorems.contains n || defs.contains n) then
+      throw <| IO.userError s!"unexpected Challenge declaration {n}"
+  for n in theorems ++ defs do
+    let some c := cEnv.find? n | throw <| IO.userError s!"Challenge lacks {n}"
+    let some t := sEnv.find? n | throw <| IO.userError s!"Solution lacks {n}"
+    if c.levelParams != t.levelParams then throw <| IO.userError s!"universe parameters differ: {n}"
+    if c.type != t.type then throw <| IO.userError s!"types differ: {n}"
+    if defs.contains n && c.value? != t.value? then throw <| IO.userError s!"definition bodies differ: {n}"
+  IO.println s!"Challenge/Solution check OK: {theorems.length} theorems with identical types, {defs.length} definitions with identical types and bodies"
+LEANEOF
 
 echo "== 3. Axiom audit (lake env lean Audit.lean) =="
 AUDIT_LOG="$(mktemp)"
@@ -100,6 +166,11 @@ required = {
     "Erdos719.erdos_719_r3_n10_of_t_not_4_5",
     "Erdos719.erdos_719_r3_n11_of_t_not_4_to_9",
     "Erdos719.erdos_719_r3_n12_of_t_not_4_to_12",
+    "Erdos719.erdos_719.variants.le_two_r",
+    "Erdos719.erdos_719.variants.le_two_r_add_one",
+    "Erdos719.erdos_719.variants.linear_127_40",
+    "Erdos719.erdos_719.variants.quadratic",
+    "Erdos719.erdos_719.variants.three_r",
 }
 missing = sorted(required - {n for n, _ in rows})
 if missing:

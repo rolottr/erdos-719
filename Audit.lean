@@ -1,4 +1,6 @@
-import Erdos719
+module
+
+public import Solution
 
 /-!
 # Axiom audit
@@ -69,3 +71,10 @@ example : Prop := Erdos719.erdos_719_three_r_ge_25_stmt
 #print axioms Erdos719.QuadFinite.packing_80_fin12
 #print axioms Erdos719.QuadFinite.packing_35_fin11_w7
 #print axioms Erdos719.QuadFinite.packing_51_fin12_w8
+
+-- Registry declarations compared by `comparator.json` (Solution.lean)
+#print axioms Erdos719.erdos_719.variants.le_two_r
+#print axioms Erdos719.erdos_719.variants.le_two_r_add_one
+#print axioms Erdos719.erdos_719.variants.linear_127_40
+#print axioms Erdos719.erdos_719.variants.quadratic
+#print axioms Erdos719.erdos_719.variants.three_r

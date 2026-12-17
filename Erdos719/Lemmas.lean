@@ -1,9 +1,11 @@
-import Erdos719.Definitions
+module
+
+public import Erdos719.Definitions
 
 /-!
 # Erdős Problem #719 — Supporting Lemmas
 
-Pure-kernel Lean 4 (`v4.34.1` / Mathlib `v4.34.1`; axioms `[propext, Classical.choice, Quot.sound]`
+Pure-kernel Lean 4 (`v4.37.0` / Mathlib `v4.37.0`; axioms `[propext, Classical.choice, Quot.sound]`
 only; zero `sorry`, zero `native_decide`) infrastructure supporting the
 `Erdos719/MainTheorem.lean` proofs:
 
@@ -17,6 +19,8 @@ only; zero `sorry`, zero `native_decide`) infrastructure supporting the
    `K_6` 1-factorization (`r = 3, n = 6`), Fano plane (`r = 3, n = 7`), and punctured affine
    plane `𝔽₃² \ {0}` (`r = 4, n = 8`).
 -/
+
+@[expose] public section
 
 namespace Erdos719Prep
 
@@ -714,7 +718,7 @@ theorem erdos_719_codim_two (r : ℕ) (hr : 2 ≤ r)
   have hG := uncovered_isUniform (r := r) (k := 2) H
   by_cases hempty : (uncovered r 2 H) = ∅
   · refine ⟨∅, ⟨fun _ h ↦ by simp at h, fun _ h ↦ by simp [hempty] at h⟩, by simp⟩
-  · have hGpos : (uncovered r 2 H).Nonempty := nonempty_iff_ne_empty.mpr hempty
+  · have hGpos : (uncovered r 2 H).Nonempty := ne_empty_iff_nonempty.mp hempty
     obtain ⟨A0, hA0⟩ := hGpos
     have ht1 : 1 ≤ t := by
       have hpack : Packing 2 ({A0} : Finset (Finset (Fin (r + 2)))) := by

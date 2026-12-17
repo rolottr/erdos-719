@@ -1,6 +1,6 @@
 # Erdős Problem #719: Lean 4 proofs in bounded ranges
 
-Version 1.0.0. Lean 4 (`v4.34.1`) and Mathlib (`v4.34.1`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers.
+Version 1.1.0. Lean 4 (`v4.37.0`) and Mathlib (`v4.37.0`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers.
 
 The full problem is open. This repository does not solve it. Section [What is not claimed](#what-is-not-claimed) lists the limits.
 
@@ -69,6 +69,37 @@ Erdős #719 is proved in the following ranges and cases, and nowhere else. All n
 
 Only `erdos_719_codim_le_two` has a counterpart among the upstream formal-conjectures statements (`Erdos719.erdos_719.variants.codim_le_two`, same statement with the quantifiers written as binders). The other rows have no upstream counterpart at the commit above.
 
+## Registry entry: Challenge and Solution
+
+Five of the unconditional ranges above are set up for the [Palomar registry](https://palomar-registry.org) of machine-checked proofs, through the files `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml`.
+
+`Challenge.lean` imports only Mathlib. It restates the five definitions word for word (see above) and states the following five theorems, each with a deliberate `sorry`. Each keeps the conclusion of upstream `Erdos719.erdos_719` and only restricts $r$ and $n$, with the hypotheses written as binders in the style of formal-conjectures variants.
+
+| Challenge declaration | Range | Proved in `Solution.lean` by |
+|---|---|---|
+| `Erdos719.erdos_719.variants.le_two_r` | $r \ge 2$, $n \le 2r$ | `erdos_719_le_two_r` |
+| `Erdos719.erdos_719.variants.le_two_r_add_one` | $r \ge 3$, $n \le 2r + 1$ | `erdos_719_le_two_r_add_one` |
+| `Erdos719.erdos_719.variants.linear_127_40` | $r \ge 5$, $40n \le 127r - 393$ | `erdos_719_linear_127_40` |
+| `Erdos719.erdos_719.variants.quadratic` | $r \ge 5$, $8(n - 1) \le (r + 1)(r - 2)$ | `erdos_719_quadratic_cone` |
+| `Erdos719.erdos_719.variants.three_r` | $r \ge 25$, $n \le 3r$ | `erdos_719_three_r_ge_25` |
+
+`Solution.lean` proves each of them by applying the theorem in the last column, whose statement is the same proposition written with `∀`. [Comparator](https://github.com/leanprover/comparator) checks that the Solution declarations have the same types as the Challenge declarations and use only `propext`, `Quot.sound` and `Classical.choice` (`comparator.json`). `formalization.yaml` records the provenance, sources, AI assistance and review history in the [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) v0.4 format.
+
+The other results in the tables (the single cases, the codimension cases, the even-$r$ range, the conditional results and the lower bounds) stay in this repository and are checked by `verify.sh`, but they are not part of this Comparator configuration.
+
+## Changes in version 1.1.0
+
+Version 1.1.0 ports the Lean project from Lean and Mathlib `v4.34.1` to `v4.37.0` and adds the registry files. No theorem statement changed.
+
+- Every Lean file now starts with `module`, imports with `public import` and puts its declarations in an `@[expose] public section`, as Lean's module system requires.
+- One proof line changed: `Erdos719/Lemmas.lean` uses `Finset.ne_empty_iff_nonempty` in place of the deprecated `Finset.nonempty_iff_ne_empty`. No other proof needed a repair.
+- New files: `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` and `.github/workflows/palomar-preflight.yml` (the registry's mechanical preflight, run by hand).
+- `verify.sh` now also checks the `module` headers and line limits, builds the Challenge, and compares the Challenge and Solution declarations at the level of kernel terms.
+
+How the statements were compared: the types of all 295 public declarations of the `Erdos719.*` modules (and the bodies of the definitions and `*_stmt` propositions) were printed from a build of `v1.0.0` with Lean `v4.34.1` and from a build of `v1.1.0` with Lean `v4.37.0`. The two lists agree line for line. The only additions are two lemmas that Lean `v4.37.0` generates automatically for a `match` (`Erdos719.Ext.countBitsAux.match_1.congr_eq_1` and `congr_eq_2`). The definitions in `Erdos719/Definitions.lean` and `Challenge.lean` were compared again with formal-conjectures commit `7f9b65c76dcfa68df420cf2418345bcdad40c19d` and are textually identical to it.
+
+The companion notes and the archived reviews were written for version 1.0.0 and still name Lean `4.34.1`. Their mathematics and the Lean statements they cite are unchanged.
+
 ## Evidence classes
 
 The results come with three kinds of evidence. They are kept apart here and in the notes.
@@ -125,6 +156,11 @@ The notes were written before this repository was assembled. For this release on
 
 | Path | Content |
 |---|---|
+| `Challenge.lean` | Registry statement file: the five definitions and five theorem statements, Mathlib imports only |
+| `Solution.lean` | Proofs of the five Challenge theorems |
+| `comparator.json` | Comparator configuration (Challenge and Solution modules, theorem names, permitted axioms) |
+| `formalization.yaml` | Registry metadata (formalization.yaml v0.4) |
+| `.github/workflows/palomar-preflight.yml` | The registry's mechanical preflight, started by hand |
 | `Erdos719.lean` | Root module |
 | `Erdos719/Definitions.lean` | Definitions and statements (copied from formal-conjectures, see above) |
 | `Erdos719/Lemmas.lean` | Complement duality, cover bounds, cone and small cases |
@@ -143,7 +179,7 @@ The notes were written before this repository was assembled. For this release on
 
 ## How to verify
 
-Requirements: [elan](https://lean-lang.org/install/) (it installs Lean `v4.34.1` from `lean-toolchain`), `git`, and Python 3.9 or later.
+Requirements: [elan](https://lean-lang.org/install/) (it installs Lean `v4.37.0` from `lean-toolchain`), `git`, and Python 3.9 or later.
 
 ```sh
 git clone https://github.com/rolottr/erdos-719.git
@@ -154,11 +190,12 @@ lake exe cache get   # download the prebuilt Mathlib for the pinned version
 
 `verify.sh` runs `lake exe cache get` itself when Mathlib is missing. It then:
 
-1. scans every Lean source for `sorry`, `admit`, `native_decide`, `unsafe`, `axiom` declarations, `implemented_by` and `extern`, outside comments,
-2. runs `lake build` and fails on any error or warning,
-3. runs `lake env lean Audit.lean`, prints the axioms of every public theorem and fails unless they are within `propext`, `Classical.choice` and `Quot.sound`,
-4. runs the Python checkers in `scripts/`,
-5. checks that the three notes are present,
+1. scans every Lean source for `sorry`, `admit`, `native_decide`, `unsafe`, `axiom` declarations, `implemented_by` and `extern`, outside comments, and checks that every Lean file starts with `module` and has at most 10,000 lines (the only `sorry`s allowed are the five deliberate holes in `Challenge.lean`),
+2. runs `lake build Erdos719 Solution Audit` and fails on any error or warning, then builds `Challenge` and fails on any error or on a warning other than the five holes,
+3. checks that the five Challenge theorems and the five definitions have the same types (and, for the definitions, the same bodies) in `Challenge` and in `Solution`,
+4. runs `lake env lean Audit.lean`, prints the axioms of every public theorem and fails unless they are within `propext`, `Classical.choice` and `Quot.sound`,
+5. runs the Python checkers in `scripts/`,
+6. checks that the three notes are present,
 
 and prints `VERIFY_OK` as its last line when everything passes. With Mathlib already downloaded, a run takes a few minutes on a laptop.
 
@@ -173,7 +210,8 @@ Review history, as recorded in `reviews/`:
 - The cone and codimension results and the extended-cone results each had two blind reviews by Gemini 4, Codex audits of the Lean proofs, and Gemini cross-checks of the notes.
 - The quadratic-cone material had its two blind reviews from one model family (Gemini 4), a Codex audit of the Lean proofs, a Gemini review of the Python checker and a Gemini check of the note.
 - All blind reviews so far come from a single model family.
-- An independent validation of this release by Claude is in progress and is not yet recorded here.
+- An independent validation of the Lean statements by Claude Opus 5.5 (17 December 2026) compiled every module from scratch, checked the axioms of all declarations, compared the definitions with formal-conjectures and checked non-vacuity on small cases in the kernel. It asked for six wording fixes in this README and the notes, which were made in version 1.0.0. Its report is not part of this repository.
+- Claude Opus 5.5 also made the port to Lean `v4.37.0` in version 1.1.0.
 
 ## License
 

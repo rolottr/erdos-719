@@ -1,8 +1,10 @@
-import Erdos719.Definitions
-import Erdos719.Lemmas
-import Erdos719.ExtendedCone
-import Erdos719.QuadraticCone
-import Erdos719.QuadFinite
-import Erdos719.ExcessR3
-import Erdos719.MainTheorem
-import Erdos719.CodimFourCone
+module
+
+public import Erdos719.Definitions
+public import Erdos719.Lemmas
+public import Erdos719.ExtendedCone
+public import Erdos719.QuadraticCone
+public import Erdos719.QuadFinite
+public import Erdos719.ExcessR3
+public import Erdos719.MainTheorem
+public import Erdos719.CodimFourCone

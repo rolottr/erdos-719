@@ -1,9 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Pre-Solution Formal Specification of Erdős Problem #719
 
-Pure-Mathlib (`v4.34.1`) specification matching `google-deepmind/formal-conjectures`
+Pure-Mathlib (`v4.37.0`) specification matching `google-deepmind/formal-conjectures`
 (`FormalConjectures/ErdosProblems/719.lean` and
 `FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean`) verbatim without external
 `FormalConjecturesUtil` dependencies, zero `sorry`, and zero `native_decide`.
@@ -18,6 +20,8 @@ Pure-Mathlib (`v4.34.1`) specification matching `google-deepmind/formal-conjectu
   Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4* (2026),
   PALOMAR-2026-12-04-000016.
 -/
+
+@[expose] public section
 
 namespace Finset
 

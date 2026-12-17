@@ -1,12 +1,14 @@
-import Erdos719.Definitions
-import Erdos719.Lemmas
-import Erdos719.ExtendedCone
-import Erdos719.QuadFinite
+module
+
+public import Erdos719.Definitions
+public import Erdos719.Lemmas
+public import Erdos719.ExtendedCone
+public import Erdos719.QuadFinite
 
 /-!
 # Erdős Problem #719 — Quadratic Absent-Edge Excess (`r = 3`) & Unconditional `(3, 9)` Closure
 
-Pure-kernel Lean 4 (`v4.34.1` / Mathlib `v4.34.1`, zero `sorry`, zero `native_decide`,
+Pure-kernel Lean 4 (`v4.37.0` / Mathlib `v4.37.0`, zero `sorry`, zero `native_decide`,
 `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, standard axioms
 `[propext, Classical.choice, Quot.sound]` only) importing `Erdos719.{Definitions,Lemmas,ExtendedCone}`.
 
@@ -34,6 +36,8 @@ Proves:
    - `erdos_719_r3_n12_of_density_and_t_ge_13` and `erdos_719_r3_n12_of_density_and_t_not_4_to_12`
      (closing `t ≤ 3 ∨ 13 ≤ t` given `17 * g ≤ 165 * t`).
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

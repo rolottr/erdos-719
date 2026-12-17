@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos719.erdos_719.variants.le_two_r",
+    "Erdos719.erdos_719.variants.le_two_r_add_one",
+    "Erdos719.erdos_719.variants.linear_127_40",
+    "Erdos719.erdos_719.variants.quadratic",
+    "Erdos719.erdos_719.variants.three_r"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

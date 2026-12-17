@@ -1,14 +1,16 @@
-import Erdos719.Definitions
-import Erdos719.Lemmas
-import Erdos719.ExtendedCone
-import Erdos719.QuadraticCone
-import Erdos719.QuadFinite
-import Erdos719.ExcessR3
+module
+
+public import Erdos719.Definitions
+public import Erdos719.Lemmas
+public import Erdos719.ExtendedCone
+public import Erdos719.QuadraticCone
+public import Erdos719.QuadFinite
+public import Erdos719.ExcessR3
 
 /-!
 # Main Theorems — Erdős Problem #719
 
-Pure-kernel proofs (Mathlib `v4.34.1`, zero `sorry`, zero `native_decide`, standard axioms
+Pure-kernel proofs (Mathlib `v4.37.0`, zero `sorry`, zero `native_decide`, standard axioms
 `[propext, Classical.choice, Quot.sound]` only) directly against the frozen specifications in
 `Erdos719/Definitions.lean`:
 
@@ -21,6 +23,8 @@ Pure-kernel proofs (Mathlib `v4.34.1`, zero `sorry`, zero `native_decide`, stand
   - Pure-kernel `r = 3` extremal lower bounds: `cliqueExtremalNumber_{9_3_4_ge_54,10_3_4_ge_75,11_3_4_ge_102,12_3_4_ge_136}`
   - Cover-free & density-free reductions: `erdos_719_{r3_n10_of_t_not_4_5,r3_n11_of_t_not_4_to_9,r3_n12_of_t_not_4_to_12}`
 -/
+
+@[expose] public section
 
 namespace Erdos719
 

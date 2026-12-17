@@ -1,11 +1,13 @@
-import Erdos719.Definitions
-import Erdos719.Lemmas
-import Erdos719.ExtendedCone
+module
+
+public import Erdos719.Definitions
+public import Erdos719.Lemmas
+public import Erdos719.ExtendedCone
 
 /-!
 # Erdős Problem #719 — Pure-Kernel Finite Constant-Weight Codes & Sharp Pure-Ratio Bounds
 
-Pure-kernel Lean 4 (`v4.34.1` / Mathlib `v4.34.1`, zero `sorry`, zero `native_decide`,
+Pure-kernel Lean 4 (`v4.37.0` / Mathlib `v4.37.0`, zero `sorry`, zero `native_decide`,
 `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, standard axioms
 `[propext, Classical.choice, Quot.sound]` only) importing `Erdos719.{Definitions,Lemmas,ExtendedCone}`.
 
@@ -33,6 +35,8 @@ closures recorded in the quadratic-cone note:
    of all `1`-sets satisfies `r + 2 ≤ 2 * C.card` (`τ ≥ ⌈(r + 2) / 2⌉`), certifying the lower
    endpoints `3` (`r = 3, 4`) and `4` (`r = 5, 6`) of the pure-ratio intervals.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

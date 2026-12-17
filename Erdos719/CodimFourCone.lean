@@ -1,4 +1,6 @@
-import Erdos719.Definitions
+module
+
+public import Erdos719.Definitions
 
 /-!
 # Erdős 719 via covers of clique complements
@@ -8,6 +10,8 @@ for all `r ≥ 2` (including the graph case `r = 2`, `n = 6`). It imports only
 `Erdos719.Definitions` and repeats the complement lemmas it needs, so it can be checked
 independently of `Erdos719.Lemmas`.
 -/
+
+@[expose] public section
 
 namespace Erdos719.Codim4Cone
 

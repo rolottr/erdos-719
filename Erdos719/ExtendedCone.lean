@@ -1,10 +1,12 @@
-import Erdos719.Definitions
-import Erdos719.Lemmas
+module
+
+public import Erdos719.Definitions
+public import Erdos719.Lemmas
 
 /-!
 # Erdős Problem #719 — Extended Linear Cones, Small-Packing Lemma, Gallai Even-`r`, and `(6, 15)`
 
-Pure-kernel Lean 4 (`v4.34.1` / Mathlib `v4.34.1`, zero `sorry`, zero `native_decide`,
+Pure-kernel Lean 4 (`v4.37.0` / Mathlib `v4.37.0`, zero `sorry`, zero `native_decide`,
 `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, standard axioms
 `[propext, Classical.choice, Quot.sound]` only) proving the following
 results directly against `Erdos719/Definitions.lean`:
@@ -26,6 +28,8 @@ results directly against `Erdos719/Definitions.lean`:
    - `packing_507_fin15` (`507`-word weight-8 distance-4 code via 39 mod-13 cyclic orbits)
      & `erdos_719_r6_n15`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
