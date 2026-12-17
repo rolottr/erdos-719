@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Erdős Problem #719: Lean 4 proofs in bounded ranges"
+type: software
+version: 1.0.0
+date-released: 2026-12-17
+license: Apache-2.0
+repository-code: "https://github.com/rolottr/erdos-719"
+authors:
+  - family-names: Martini
+    given-names: Nicolas Fernando
+    email: nmartini.dev@gmail.com
+abstract: >-
+  Lean 4 (v4.34.1, Mathlib v4.34.1) proofs of Erdős Problem #719 (the
+  Erdős–Sauer clique decomposition problem) for r-uniform hypergraphs in the
+  ranges n <= 2r + 1 (r >= 3), 40n <= 127r - 393 (r >= 5),
+  8(n - 1) <= (r + 1)(r - 2) (r >= 5), n = r + 3 and n = r + 4, and several
+  finite cases, with companion notes and Python checkers. The full problem
+  remains open.
+keywords:
+  - Erdős problems
+  - hypergraphs
+  - clique decomposition
+  - Lean 4
+  - formal verification
+references:
+  - type: software
+    title: "Formal Conjectures"
+    authors:
+      - name: "Google DeepMind"
+    repository-code: "https://github.com/google-deepmind/formal-conjectures"

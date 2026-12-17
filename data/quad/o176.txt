@@ -1,0 +1,16 @@
+12 [11] 176 Infeasible
+12 [10] 176 Infeasible
+12 [9] 176 Infeasible
+12 [8] 176 Infeasible
+12 [6, 3] 176 Time limit reached
+12 [5, 5] 176 Time limit reached
+12 [4, 4] 176 Time limit reached
+12 [7] 176 Infeasible
+12 [6, 6] 176 Infeasible
+12 [4, 4, 4] 176 Time limit reached
+12 [3, 3, 3, 3] 176 Time limit reached
+12 [3, 3, 3] 176 Time limit reached
+12 [5] 176 Infeasible
+12 [2, 2, 2, 2, 2] 176 Time limit reached
+12 [3, 3] 176 Time limit reached
+12 [2, 2, 2, 2] 176 Time limit reached

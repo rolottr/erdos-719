@@ -1,0 +1,24 @@
+m floors 3 8 [20, 17, 14, 12, 11, 9, 8]
+MILP r n ex bound m t cuts 3 8 36 20 20 0 0
+SA r n proposals calls minimum_delta positive_delta 3 8 88329 238722 0 2
+SAT t=1 3 8 19 2
+m floors 3 9 [30, 27, 24, 21, 18, 17, 15, 14, 12, 11, 10]
+MILP r n ex bound m t cuts 3 9 54 30 30 0 0
+SA r n proposals calls minimum_delta positive_delta 3 9 82680 194347 0 2
+SAT t=1 3 9 29 2
+m floors 4 9 [30, 26, 24, 21, 20, 19, 17, 16]
+MILP r n ex bound m t cuts 4 9 96 30 30 0 0
+SA r n proposals calls minimum_delta positive_delta 4 9 72816 149685 0 3
+SAT t=1 4 9 29 3
+m floors 5 10 [51, 46, 41, 38, 37, 35, 34, 33, 31, 30, 28]
+MILP r n ex bound m t cuts 5 10 201 51 51 0 0
+SA r n proposals calls minimum_delta positive_delta 5 10 72838 170438 0 4
+SAT t=1 5 10 50 4
+m floors 3 10 [45, 42, 39, 36, 33, 30, 27, 26, 24, 23, 22, 21, 19, 18, 17, 15]
+MILP r n ex bound m t cuts 3 10 75 45 45 0 0
+SA r n proposals calls minimum_delta positive_delta 3 10 81237 190579 0 2
+SAT t=1 3 10 44 2
+m floors 4 10 [50, 46, 44, 42, 40, 39, 37, 36, 34, 33, 31, 30, 28]
+MILP r n ex bound m t cuts 4 10 160 50 50 0 0
+SA r n proposals calls minimum_delta positive_delta 4 10 70322 146856 0 3
+SAT t=1 4 10 49 3

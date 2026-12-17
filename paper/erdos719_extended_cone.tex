@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Nicolas Fernando Martini},pdftitle={Extended linear ranges for Erdős problem 719}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Erd\H{o}s problem \#719\quad / \quad Hypergraph decompositions}
+\fancyhead[R]{\small\sffamily\color{ink}17 December 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Research note}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\head}[1]{\par\addvspace{9pt}{\Large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}}
+\newcommand{\ex}{\mathrm{ex}_r}
+\newcommand{\K}{K_{r+1}^r}
+\newcommand{\V}[1]{\binom{V}{#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\renewcommand{\refname}{\large\color{ink}References}
+\raggedbottom
+\begin{document}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}Clique decompositions beyond $2r$\par}
+{\large\color{sea}Pairing residue classes and grouping cliques by a common face\par}
+\medskip
+{\normalsize Nicolas Fernando Martini\quad\href{mailto:nmartini.dev@gmail.com}{\nolinkurl{nmartini.dev@gmail.com}}\par}
+\medskip
+
+An $r$-graph $H$ is a family of $r$-sets on $V=[n]=\{0,\ldots,n-1\}$.
+Write $\ex$ for the largest size of an $r$-graph on $V$ without a copy
+of $\K$. Can we partition $H$ into at most $\ex$ pieces, each a single
+edge or the $r+1$ edges of a $\K$? This is the Erd\H{o}s--Sauer
+problem \cite{Bloom,DM}.
+
+\head{1\quad Sufficient ranges}
+\lead{Theorem} Such a partition exists in each of the following ranges.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Uniformity & Order & Main argument\\
+\midrule
+$r\ge2$ & $n\le2r$ & Bipartite matching\\
+$r\ge3$ & $n\le2r+1$ & Grouping and small codes\\
+$r\ge5$ & $40n\le127r-393$ & Seven grouping stages including singles\\
+\bottomrule
+\end{tabular}
+\end{center}
+We also settle all six finite cases in Section~4. At $(3,10)$ the
+packing sizes $t=4,5$ are settled by the exhaustion of 665 packing types
+in Sections~4 and~5, which is checked in Python and not in Lean~4. A largest clique-free
+family needs one piece per edge, so the worst-case bound is exact.
+The general problem remains open here.
+
+\lead{Reduction} Put $h=r+1$. In a family $\mathcal Q$ of $h$-sets, join
+distinct members sharing an $r$-face. Let $g=|\mathcal Q|$, let $t$ be
+the independence number of this conflict graph, and let $\tau$ count
+the fewest $r$-faces hitting every member. A maximum independent set
+is a packing. For the cliques of $H$, its members together with the
+remaining single edges give the minimum piece count
+\[
+ t+|H|-(r+1)t=|H|-rt.
+\]
+Indeed the large pieces of any partition form a packing. Deleting a
+hitting family of $\tau$ edges leaves a clique-free $H'$. Hence the
+\emph{pure bound} $\tau\le rt$ for arbitrary $\mathcal Q$ suffices. It
+descends to smaller orders at fixed $r$ by embedding the family, since
+every useful hitting face stays inside the original ground set.
+
+For $n\le r$ use single edges. Otherwise put $k=n-r$,
+$G=\{\overline Q:Q\in\mathcal Q\}$ and $M=\{\bar e:e\in\V r\setminus H\}$,
+where bars denote complements in $V$. For the clique family, $G=G_M$
+consists of the $(k-1)$-sets contained in no member of $M$. A face
+hits $Q$ exactly when its complement contains $\overline Q$. Write
+$C_k(G)=\tau$ for the minimum number of covering $k$-sets and
+$C=C(n,k,k-1)$ for the full layer. Clique-freeness means full coverage.
+With $m=|M|$ this gives
+\[
+ \ex=\binom nr-C,\qquad
+ \Delta=\ex-(|H|-rt)=m+rt-C,\qquad C\le m+\tau. \tag{1}
+\]
+The last inequality follows by adjoining a cover $\mathcal C$ of $G_M$
+to $M$. Equivalently, $H'=H\setminus\{\bar B:B\in\mathcal C\}$ has no
+clique, since each original clique loses at least one edge.
+
+\head{Context}
+The graph case goes back to Erd\H{o}s, Goodman and P\'osa and to
+Bollob\'as \cite{EGP66,Bo76}. Chen \cite{Ch26} formalized the graph case
+and $n\le r+2$. Yu \cite{Yu26} ($n\le r+1+\lfloor r/2\rfloor$ on paper,
+without Lean~4 and below $n\le 2r-1$, $n\le 2r$, $n\le 2r+1$, and
+$40n\le 127r-393$) studies bounded edge multiplicity.
+For $r\ge3$, issue \#72 \cite{M72} claims the bound on paper, without
+Lean~4, when every edge lies in at most $D$ cliques with $D\le3$, with
+$D\le r-r/\lfloor r/2\rfloor$, or, for any fixed $0<c<1/2$ and all
+sufficiently large $r$, with $D\le c\,r\log r$. Since $D\le n-r$, the
+second case gives $n\le 2r-2$ for even $r$ and $n\le 2r-3$ for odd
+$r\ge5$, and the third gives $n\le r+c\,r\log r$ for all sufficiently
+large $r$. For all sufficiently large $r$ this informal claim
+contains the linear ranges of this note. Our ranges are new as explicit
+bounds that hold for every $r$ in their range, and their Lean~4
+formalization is new. Zeraoulia \cite{Zer26} proves $r=3, n\le 9$ on paper
+without Lean~4 (so $(3,8)$ was proved informally there, whereas our work
+gives the pure-kernel Lean~4 formalization of $(3,8)$ alongside
+$(4,10)$, $(6,15)$, and the linear cones, and of $(3,10)$ for packing
+numbers $t\notin\{4,5\}$; the window $t\in\{4,5\}$ at $(3,10)$ is
+closed by the Python exhaustion of Sections~4 and~5, not in Lean~4).
+For the related generalized
+Tuza problem see Parker \cite{Par24} and the fractional version of
+Wang \cite{Wa26}. Here the hypotheses restrict the order of the ground
+set and the arguments use integral packings.
+
+\newpage
+\head{2\quad Pairing colors and averaging codes}
+\lead{Boundary cases} At $k=1$ the only possible hole is $\varnothing$,
+covered by any singleton. At $k\ge2$ two distinct holes conflict exactly
+when their intersection has size $k-2$. In particular at $k=2$ all
+singletons conflict. For a nonempty family $t=1$ and pairing the
+singletons costs at most $\ceil{(r+2)/2}\le r$, including $(2,4)$.
+
+\lead{Pairing theorem} Color each member of $\mathcal Q$ by its label
+sum modulo $n$ \cite{GrSl80}. Exchanging one point changes the residue,
+so each class is independent and $g\le nt$. If $n\le2r$, pad with empty
+classes to $2r$ and pair consecutive classes. For a pair with $s$ vertices
+and maximum matching size $b$, K\H{o}nig's theorem gives independence
+number $s-b\le t$. Take the common face on each matched pair and one
+face per unmatched vertex. The cost is $b+s-2b\le t$, also when a class
+is empty or $b=0$. Summing gives $\tau\le rt$.
+
+\lead{Density} Let $D$ be a binary code of weight $w=k-1$, size $d$ and
+minimum distance at least four. Any two words differ by at least two
+exchanges. A uniformly permuted copy meets $G$ in a packing. Each
+member appears with probability $d/\binom nw$, giving
+\[
+ g\le\rho t,\qquad \rho=\binom nw/d. \tag{2}
+\]
+This holds on every subfamily with its own packing number.
+Complementing preserves distance and $\rho$. A maximal matching
+leaves at most $t$ unmatched, so $\tau\le(g+t)/2$. Thus $\rho\le2r-1$
+suffices, including equality.
+
+\begin{center}
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+$n$ & $w$ & Construction before complementation & $d$ & $\rho$\\
+\midrule
+8&4&Zero xor on three-bit labels&14&5\\
+9&4&Blocks of $A$ avoiding 9&18&7\\
+10&4&$A$ derived at 10&30&7\\
+10&5&Blocks of $W$ avoiding 10&36&7\\
+11&5&Cyclic system $W$&66&7\\
+12&6&Extension of $W$&132&7\\
+15&7&Affine orbits&507&$165/13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Construction} Form $W$ from the eleven translates modulo 11 of
+each of the six starters
+\[
+ \texttt{01235}\quad\texttt{01269}\quad\texttt{01278}\quad
+ \texttt{01347}\quad\texttt{01368}\quad\texttt{01579}.
+\]
+Deleting one point in all ways gives each four-set once, an $S(4,5,11)$.
+Drop 10 from blocks through it to obtain $A$, an $S(3,4,10)$ with
+$120/4=30$ blocks, twelve through 9. On twelve points take $B\cup\{11\}$
+for $B\in W$ and all their complements. Their $132\cdot6=792$ deletions
+are distinct, giving $S(5,6,12)$. On eight points xor uniquely completes
+every triple. Section~5 describes the finite checks.
+
+\newpage
+\head{3\quad Grouping on a common face}
+Choose $3\le L\le r+2$. Start at $g_L=g$. For $i=L,\ldots,2$ repeatedly
+remove exactly $i$ remaining members containing a common face, charging
+one for that face. When this is impossible, $g_{i-1}$ members remain.
+Cover the last $g_1\le t$ singly. Summation gives
+\[
+ \tau\le g_1+\sum_{i=2}^{L}\frac{g_i-g_{i-1}}{i}
+       =\frac gL+\sum_{i=1}^{L-1}\frac{g_i}{i(i+1)}. \tag{3}
+\]
+
+\lead{Private neighbors} At entry to stage $2\le i<L$ each face occurs
+at most $i$ times. Each member therefore has at most $(r+1)(i-1)$
+neighbors. Choose a maximum packing $P$ of the residual family.
+Every outsider touches $P$. Those touching only $A\in P$ are private
+to $A$ and form a clique, since two nonadjacent ones could replace $A$.
+
+Write a neighbor as $A-a+x$ with $a\in A$ and $x\notin A$. Two such
+neighbors conflict precisely when their deletions or their additions
+agree. A clique lies in a single row or column of this array. Indeed
+two entries with different deletions force every entry to have their
+common addition. A fixed deletion allows at most $i-1$ neighbors,
+a fixed addition at most $r+1$. Thus at most $r+1$ are private to each
+$A$. Counting incidences with $P$ and charging private vertices once
+more gives
+\[
+ 2(g_i-|P|)\le [(r+1)(i-1)+(r+1)]|P|,\qquad
+ g_i\le\left(1+\frac{i(r+1)}2\right)t. \tag{4}
+\]
+
+\lead{Thresholds} With $S_L=\sum_{j=3}^L1/j$, substitution in (3) gives
+\[
+ \tau\le\left(\frac{\rho}{L}+1-\frac1L+
+                 \frac{r+1}{2}S_L\right)t.
+\]
+It suffices that $\rho\le T_L=Lr-(L-1)-L(r+1)S_L/2$.
+\begin{center}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$L$ & $T_L$ & Additional allowance for even $r$\\
+\midrule
+3 & $(5r-5)/2$ & $1/2$\\
+4 & $(17r-25)/6$ & $2/3$\\
+5 & $(73r-143)/24$ & $5/6$\\
+6 & $(63r-157)/20$ & $1$\\
+7 & $(127r-393)/40$ & $7/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taking $\rho=n$ by the residue coloring and $L=7$ proves the linear
+range $40n\le127r-393$ for $r\ge5$. In integers the estimate reads
+$840\tau\le120g+(459r+1179)t$. For $L=3$ we get
+$6\tau\le2g+(r+5)t$, enough for $n\le2r+1$ whenever $r\ge7$.
+Neither deduction requires the extra allowance.
+
+\newpage
+\head{Parity and the small orders}
+\lead{Maximum matching} The Tutte--Berge formula gives a set $U$ for
+which a maximum matching of the whole graph has size
+$|U|+\sum_j\lfloor s_j/2\rfloor$, where $s_j$ are the component sizes
+after deleting $U$. Pairing and covering singles thus costs
+$\sum_j\ceil{s_j/2}$. The component independence numbers $\alpha_j$
+sum to at most $t$. In particular a hereditary density bound
+$\rho\le2r$ suffices on its own, since $s_j\le2r\alpha_j$.
+
+Apply this argument at stage 2. Maximum degree at most $r+1$ gives
+$s_j\le(r+2)\alpha_j$ by greedy coloring. For even $r$,
+\[
+ 6\ceil{s_j/2}-2s_j\le(r+4)\alpha_j.
+\]
+For even $s_j$ the left side is $s_j$. For odd $s_j$ it is $s_j+3$,
+and $s_j\le(r+2)\alpha_j-1$ with $\alpha_j\ge1$. Odd $r$ can fail
+at $s_j=r+2$, $\alpha_j=1$, realized by all $h$-sets on $h+1$ points.
+Summing with $\sum s_j=g_2-|U|$ bounds the finish by
+$g_2/3+(r+4)t/6$. The ordinary finish after deducting $g_2/3$ costs
+at most $g_2/6+g_1/2\le(r+5)t/6$. Saving $t/6$ raises $T_L$ by $L/6$.
+
+\lead{Fifteen points} For the 17 starters in \path{orbit15.txt}, use
+$x\mapsto3^jx+b\bmod13$ for $0\le j<3$, $0\le b<13$, fixing 13 and 14.
+Here are the starters with one hexadecimal digit per point.
+\begin{center}\small\ttfamily
+012346B\quad 012347E\quad 0123489\quad 01234AD\quad 0123569\quad 012357D\\
+012368A\quad 01237AB\quad 01238DE\quad 01239BE\quad 01245AB\quad 0124679\\
+012468E\quad 0124BDE\quad 012689B\quad 01269DE\quad 01278AD
+\end{center}
+Eleven orbits have size 39 and six have size 13. Their 507 words give
+3549 distinct six-subsets on deletion. For $r=6$, $\rho=165/13$ fits
+both $T_3+1/2=13$ and $T_4=77/6$. This second route avoids parity.
+
+\lead{Uniform conclusion} For $r=3,4,5$ use the codes on $8,9,12$
+points with $\rho=5,7,7$, respectively. For $r=6$ use fifteen points.
+Downward monotonicity and the $r\ge7$ argument prove $n\le2r+1$
+for all $r\ge3$. The table gives sufficient orders, using the best
+rounded grouping threshold with the parity allowance for $r\ge7$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+$r$ &3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+Through $n$ &8&9&12&15&15&19&21&25&27&31&33&37&39&43\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=4$ one can go further. The complement of $W$ gives weight
+six at eleven points, so $\rho=7$ covers all $n\le11$.
+
+\lead{Sharpness for four-sets} Maximal pairing gives $C_5(G)\le3t$ at
+eight and $C_5(G)\le4t$ at nine and ten. Fix a triple $S$. The star of
+four-sets containing $S$ is realized by
+$M=\{B\in\binom{[n]}5:S\not\subseteq B\}$, since any nonstar extends
+while missing a point of $S$. It has $t=1$. Each block hits at most two
+tips and pairing tips attains $\ceil{(n-3)/2}$. This is 3 at eight and
+4 at ten, proving sharpness there. At nine it gives $3<4$.
+
+\newpage
+\head{4\quad Six finite cases}
+Let $c$ denote the size of an explicit full cover. Each file
+\path{coverR_N.json} uses $R=r$, $N=n$. Section~5 checks
+$C\le c$ directly. The next argument proves $\Delta\ge0$ without
+assuming equality.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$r$ & $n$ & $k$ & $c$ & Proof of nonnegative slack\\
+\midrule
+3&8 &5&20&Zero xor\\
+3&9 &6&30&Small packings and excess\\
+4&9 &5&30&18-word code\\
+5&10&5&51&30-word code, even $\Delta\ge t$\\
+3&10&7&45&Small packings, exhaustive check and excess\\
+4&10&6&50&36-word code, also a counting proof below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Small-packing lemma} For $r\ge3$ and $t\le3$, we have $\tau\le rt$.
+There is nothing to prove for $t=0$. Assign every pair of a maximum
+packing $P$ to one endpoint, at most one pair per endpoint. Use a
+directed triangle for three members. If $A,B\in P$ have a common
+neighbor $Q$, their intersections with $Q$ have size $h-1$. Thus
+$|A\cap B|\ge h-2$, with equality by independence. Their intersection
+lies in $Q$, which deletes one of the two points in $A\setminus B$ from
+$A$ and inserts one from $B\setminus A$.
+
+At the assigned endpoint $A$ take the two corresponding deletion faces.
+If no pair with a common neighbor is assigned, take any two distinct
+faces. These choices hit $P$ and all nonprivate outsiders. In the fixed
+deletion case one more face covers all private neighbors. In the fixed
+addition case at most $h-2$ positions remain and any two share a face.
+The cost per endpoint is at most
+$\max\{3,2+\ceil{(h-2)/2}\}\le r$.
+
+\lead{Quadratic excess} Write $d_p$ for the number of absent edges
+through an $(r-1)$-set $p$. Each missing edge spoils $k$ potential
+cliques. A set with $j$ missing edges contributes overcount
+$\max(0,j-1)\ge2\binom j2/(r+1)$. Two distinct missing edges lie in
+a common $h$-set exactly when they share an $(r-1)$-face, in which
+case their union is the unique such set. Hence
+\[
+ g\ge\binom nh-km+\frac{2}{r+1}\sum_{p\in\V{r-1}}\binom{d_p}2. \tag{5}
+\]
+The sum is minimized by balancing the degrees of total $rm$, since
+transferring one from a higher degree to a lower one decreases the sum
+whenever the gap is at least two. For $r=3$ we need only
+$\sum_p\binom{d_p}2\ge3m-\binom n2$.
+
+\newpage
+\head{Excluding a violation}
+A violation requires $m+rt\le C-1\le c-1$. All three cases below have
+$g\le7t$ by (2), using weights $5,5,6$ in row order. Substitution of
+$m\le c-1-rt$ in (5), dropping the quadratic term in the first row,
+gives the following contradictions.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+$(r,n)$ & Upper bound on $m$ & Lower bound on $g$ & Exceeds $7t$ for\\
+\midrule
+$(4,10)$ & $49-4t$ & $24t-42$ & $t\ge3$\\
+$(3,9)$  & $29-3t$ & $(27t-45)/2$ & $t\ge4$\\
+$(3,10)$ & $44-3t$ & $(33t-109)/2$ & $t\ge6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lemma settles $t\le3$. Only $t=4,5$ on ten points remain.
+
+\lead{Exhaustion on ten points} We check the pure inequality for every
+family of four-sets with $t\le5$. Choose a maximum packing $P$ maximizing
+$\sum_v\binom{\deg_P(v)}2=\sum_{\{A,B\}\subseteq P}|A\cap B|$.
+Generate packing types by adding every block meeting earlier blocks
+in at most two points, assigning consecutive labels to fresh points.
+Require the new block to have a lexicographically least sorted tuple of
+point degrees in the enlarged packing. Deleting any minimizing block
+proves completeness by induction. Minimize the sorted list of ten
+incidence columns over all block permutations. Equality of these keys
+is precisely isomorphism by point and block permutations. The table lists the resulting counts and the independent C++20
+search statistics for this ordering of representatives.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Packing size & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Types & 1 & 3 & 13 & 73 & 575\\
+Nodes & 49 & 557 & 11\,631 & 215\,136 & 3\,154\,713\\
+Greedy calls & 17 & 279 & 6\,429 & 128\,181 & 1\,894\,045\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Pruning} Start with all allowed members $A$ including $P$. For
+an independent singleton or pair outside $P$, insert it and drop every
+packing member it touches. If size, then score in case of a tie, would
+improve, the proposed members cannot all occur. Delete forbidden
+singletons. For a forbidden pair incident to $x$, branch by excluding
+$x$ or deleting all its forbidden partners. Every actual family survives
+at least one branch.
+
+In a smallest counterexample no member has a closed neighborhood
+coverable by three faces. Removing that neighborhood lowers the packing
+number by at least one, since its center can be added to any remaining
+packing. Thus discard a candidate if one of its four faces has no other
+allowed member. Also discard it if two faces each have one other
+candidate and these two candidates conflict. Their common face and
+the two remaining center faces suffice even if a candidate is absent.
+Repeat to stability, closing the branch if a packing member is lost.
+
+When $|A|\le5t$, maximal pairing on the actual family costs at most
+$3t$. At remaining leaves, try each triple of a remaining member,
+delete everything hit and recurse with one less unit of budget. Covering
+$A$ suffices for every subfamily. All 665 types close. This completes
+the finite proof.\hfill$\square$
+
+\newpage
+\head{5\quad Certificates and exact values}
+All data paths here are relative to
+\path{data/ext/}.
+From the repository root run
+
+{\small\verb|python3 -B scripts/verify_719_ext_bank.py --self-test|}
+
+\lead{Standard-library replay} The checker constructs each code and its
+complement. Distinct deletions certify distance four. It also checks
+the grouping arithmetic, the seven complete-family triple packings
+in \path{groups.json} and the preceding exhaustive proof. The group
+counts are $23,42,42,70,70,84,264$ in Section~4 order followed by
+$(6,12)$. They test the data only. For each upper cover, the checker
+compares its full shadow with the entire required layer.
+
+For a witness the checker identifies the two conflict graphs, maximizes
+the packing in each, verifies the partition and deletes the complements
+of a hole cover to check clique-freeness. A verified full cover gives
+$\ex\ge\binom nr-c$, hence $\Delta\ge m+rt-c$. Nonnegative cover slack
+certifies the instance independently of any supplied extremal value.
+Negative cover slack alone is inconclusive.
+
+\lead{Independent C++20 replay} In a scratch copy of \path{pure.cpp},
+replace the nonstandard bitset searches by forward scans of positions
+$0,\ldots,209$, returning 210 on exhaustion. Feed the packing representatives
+as decimal bit masks. This version branches also on larger improving
+exchanges, forcing earlier optional members and excluding the first
+omitted one. It closes nodes by size or by constructing a greedy cover.
+All 665 types closed without the exact fallback. The Python proof
+above needs neither this compiler nor a canonical graph library.
+
+\lead{Exact values} The proof gives $\Delta\ge0$. Every largest
+clique-free family attains zero. To compute its size and the exact
+slacks in the last column we also need $C\ge c$. The values agree
+with the published tables and repository \cite{ARS90,LJCR}.
+\begin{center}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$r$ & $n$ & $C$ & $\ex$ & $\min\Delta$ & SA $(m,t,\Delta)$\\
+\midrule
+3&8&20&36&0&$(19,1,2)$\\
+3&9&30&54&0&$(29,1,2)$\\
+4&9&30&96&0&$(29,1,3)$\\
+5&10&51&201&0&$(50,1,4)$\\
+3&10&45&75&0&$(44,1,2)$\\
+4&10&50&160&0&$(49,1,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 24 files in \path{witnesses/} include zero cover slack for
+\code{opt} and \code{milp}, and $t=1$, $m<c$ for \code{sat}. Simulated
+annealing (SA) produced the last column. Its packing numbers are checked
+exactly. We make no optimality claim subject to $t>0$.
+
+\newpage
+\head{Lower bounds on covering numbers}
+\lead{Sch\"onheim recursion} Each point link covers the layer one step
+down, so $C(n,k,k-1)\ge\ceil{nC(n-1,k-1,k-2)/k}$. To rule out eleven
+blocks for $C(7,4,3)$, choose a point of degree at most six by averaging.
+Its link covers pairs on six points by triples. Every link point has
+degree at least three, forcing exactly six triples. The checker enumerates
+all $\binom{20}6$ possible links and, for each covering link, rules out
+every choice of five further four-sets among fifteen. Smaller covers
+could be padded. The link at zero in \path{cover3_8.json} gives twelve
+blocks. Thus $C(7,4,3)=12$ forces $C(8,5,4)\ge20$ and then
+$C(9,6,5)\ge30$. Similarly $C(9,5,4)\ge30$ implies $C(10,6,5)\ge50$.
+
+\lead{Solver evidence} For the three remaining lower inputs the
+recorded runs of \path{covers.py} used CaDiCaL and \code{pynauty}.
+For budget $b=c-1$ a minimum-degree point has degree at most
+$\lfloor kb/n\rfloor$. Recursively enumerate all possible links up to
+this size, including nonminimum covers, modulo colored point--block
+incidence isomorphism. For each link fix its blocks through the point.
+Boolean variables for other blocks enforce coverage of each remaining
+set, the block budget and minimality of the selected degree. Padding
+allows an exact budget. The recorded exclusions are
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Log & Excluded size & Unsatisfiable link types\\
+\midrule
+\path{cover4_9.txt} & $C(9,5,4)=29$ & 7\\
+\path{cover3_10.txt} & $C(10,7,6)=44$ & 2\\
+\path{cover5_10.txt} & $C(10,5,4)=50$ & 77\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last search, recursion from $C(7,2,1)=4$ gives pair degrees at
+least 11 and point degrees at least 25. Fifty blocks force all point
+degrees to be 25. At each point the nine pair degrees sum to 100,
+so exactly one is 12 and eight are 11. Every triple has degree at least
+four by its seven extensions. It contains an ordinary pair whose eight
+triple degrees sum to 33, so its degree is at most five. This justifies
+even the relaxed cap six. The logs report solver outcomes. Rechecking
+these exclusions requires separate solver runs.
+
+\head{Reading a certificate}
+For an example using both sources, run from the repository root
+{\small\begin{verbatim}
+g=data/ext
+python3 -B scripts/verify_719_ext_bank.py --check "$g/witnesses/sa4_10.json" \
+    --cover "$g/cover4_10.json"
+\end{verbatim}}
+The 161 edges contain four cliques with packing number one. The
+partition uses $161-4=157$ pieces. The 50-block cover gives a
+clique-free family with $\binom{10}4-50=160$ edges, leaving three
+pieces to spare. The same calculation works with the numerical
+extremal input removed. An extremal input alone gives a conditional
+comparison. Either negative comparison returns exit code 2.
+
+\newpage
+\head{Kernel verification and integration}
+{\emergencystretch=4em\tolerance=2000
+\lead{Lean 4} The pure-kernel Lean~4.34.1 formalization builds on
+Mathlib~4.34.1 with \code{autoImplicit} and \code{relaxedAutoImplicit}
+disabled in \path{lakefile.toml}, and \code{bash ./verify.sh} rejects
+any warning in the build log. It has
+zero \code{sorry}, zero \code{native\_decide}, and only the standard axioms
+\code{propext}, \code{Classical.choice}, and \code{Quot.sound}. It spans
+\path{Definitions.lean}, \path{Lemmas.lean}, \path{ExtendedCone.lean}, and
+\path{MainTheorem.lean} in \path{Erdos719/}, audited via
+\path{Audit.lean} and enforced by \code{bash ./verify.sh}.\par}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Public theorem in \path{Erdos719/MainTheorem.lean}\\
+\midrule
+$r\ge2,\ n\le2r$ & \path{Erdos719.erdos_719_le_two_r}\\
+$r\ge3,\ n\le2r+1$ & \path{Erdos719.erdos_719_le_two_r_add_one}\\
+$r\ge5,\ 40n\le127r-393$ & \path{Erdos719.erdos_719_linear_127_40}\\
+$r\ge3,\ k\ge1,\ t\le3$ & \path{Erdos719.erdos_719_of_packing_le_three}\\
+$r\ge2$ even,\ $2n+4\le5r$ & \path{Erdos719.erdos_719_even_five_halves}\\
+$r=6,\ n=15$ ($507$-word \path{orbit15}) & \path{Erdos719.erdos_719_r6_n15}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Inside \path{ExtendedCone.lean}, \code{Erdos719.Ext} proves the bipartite-pair
+$n\le2r$ theorem via Hall's theorem, the $L=3$ and $L=7$ grouped cover bounds,
+and the bitmask-verified codes at $(4,9)$, $(5,11)$, and $(6,13)$;
+\code{Erdos719.ExtSmall} proves the Small-Packing Lemma ($t\le3$), Gallai's
+factor-critical lemma and the even-$r$ $+L/6$ matching bonus, and the
+$507$-word mod-$13$ cyclic code closing $(6,15)$.
+
+\lead{Replay} Running \code{bash ./verify.sh} from the repository root executes
+the source hygiene scan, full \code{lake build}, \code{Audit.lean} axiom audit,
+and \code{python3 -B} on \path{scripts/verify_719_ext_bank.py}
+with \code{--self-test}
+(which replays all seven constant-weight codes, grouping arithmetic, the
+$665$-type $(3,10)$ $t\le5$ exhaustive closure, all six upper covers
+\path{cover*.json}, all 24 primal witnesses, Sch\"onheim lower bounds from
+$C(7,4,3)=12$, and 52 rejection controls). The remaining three covering-number
+lower bounds ($C(9,5,4)\ge30$, $C(10,7,6)\ge45$, $C(10,5,4)\ge51$) are
+supported by the recorded \path{covers.py} solver logs and are not required for
+the unconditional $\Delta\ge0$ proofs.
+
+\makeatletter
+\def\@bibitem#1{\@lbibitem[#1]{#1}}
+\let\oldbib\thebibliography
+\renewcommand{\thebibliography}[1]{\oldbib{GrSl80}\setlength{\itemsep}{3pt}}
+\makeatother
+\begingroup
+\small
+\raggedright
+\bibliographystyle{unsrt}
+\bibliography{erdos719_ext_references}
+\endgroup
+\end{document}

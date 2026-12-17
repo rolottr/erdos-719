@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Nicolas Fernando Martini},pdftitle={Clique decompositions in small codimension}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Erd\H{o}s problem \#719\quad / \quad Hypergraph decompositions}
+\fancyhead[R]{\small\sffamily\color{ink}17 December 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Research note}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\head}[1]{\par\addvspace{9pt}{\Large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}}
+\newcommand{\ex}{\mathrm{ex}_r}
+\newcommand{\K}{K_{r+1}^r}
+\newcommand{\V}[1]{\binom{V}{#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\renewcommand{\refname}{\large\color{ink}References}
+\raggedbottom
+\begin{document}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}Clique decompositions\\in small codimension\par}
+{\large\color{sea}The cone $n\le 2r-1$ and the cases $n=r+3,r+4$\par}
+\medskip
+{\normalsize Nicolas Fernando Martini\quad\href{mailto:nmartini.dev@gmail.com}{\nolinkurl{nmartini.dev@gmail.com}}\par}
+\medskip
+
+Let $H$ be a family of $r$-subsets of an $n$-element set $V$, with $r\ge2$.
+Write $\ex=\ex(n;\K)$ for the largest size of such a family containing
+no complete $r$-graph on $r+1$ vertices. Erd\H{o}s and Sauer ask whether
+one can always partition $H$ into at most $\ex$ pieces, each a single edge
+or all $r+1$ edges of a copy of $\K$ \cite{Bloom,DM}.
+
+\head{1\quad Main result}
+\lead{Theorem} The answer is yes in each of the following ranges.
+\[
+\begin{array}{ll}
+r\ge 2 & n\le 2r-1,\\
+r\ge 3 & n=r+3,\\
+r\ge 2 & n=r+4.
+\end{array}
+\]
+The bound is sharp throughout. A largest clique-free family requires one
+piece per edge.
+
+For $n\le r$, no $(r+1)$-set exists. Thus $H$ itself is clique-free and
+taking $D=H$ suffices. For $n>r$ we study the complements of cliques.
+
+\head{Prior results and scope}
+The graph case goes back to Erd\H{o}s, Goodman and P\'osa and to
+Bollob\'as \cite{EGP66,Bo76}. Chen \cite{Ch26} formalized $r=2$ and
+$n\le r+2$ in Lean~4. Each edge lies in at most $k=n-r$ cliques, as
+each uses one outside vertex. Yu \cite{Yu26} proves the bound when
+every edge lies in $\le 1+\lfloor r/2\rfloor$ cliques, covering
+$n\le r+1+\lfloor r/2\rfloor$ on paper ($n=r+3$ for $r\ge4$ and $n=r+4$
+for $r\ge6$, not covering $(3,6),(3,7),(4,8),(5,9)$ or $n\le 2r-1$,
+without Lean~4). Zeraoulia \cite{Zer26} ($r=3, n\le9$, hence
+$(3,6)$ and $(3,7)$) proves the bound on paper without Lean~4.
+For $r\ge3$, issue \#72 \cite{M72} claims the bound on paper, without
+Lean~4, when every edge lies in at most $D$ cliques with $D\le3$, with
+$D\le r-r/\lfloor r/2\rfloor$, or, for any fixed $0<c<1/2$ and all
+sufficiently large $r$, with $D\le c\,r\log r$. Since $D\le n-r$, the
+second case gives $n\le 2r-2$ for even $r$ and $n\le 2r-3$ for odd
+$r\ge5$, and the third gives $n\le r+c\,r\log r$ for all sufficiently
+large $r$. Thus $n=r+3$ for $r\ge3$, $n=r+4$ for $r\ge6$ and
+most orders of the cone $n\le2r-1$ are covered by informal claims of
+others. We make no informal priority claim there. Our contribution for
+these orders is the Lean~4 formalization.
+
+For $k=4$ this leaves $r=3,4,5$ outside \cite{Yu26,M72}; a literature search on 17~December
+2026 found no earlier proof even informally for $(4,8)$ or $(5,9)$
+($r=4,5$). Consistent with citing \cite{M72,Zer26}, we make no priority
+claim for $r=3$ and treat $r=3,4,5$ uniformly. The unrestricted problem
+(e.g., $k\ge5$ with $n\ge2r$; the cone covers $k=5$ for $r\ge6$)
+remains open.
+
+{\emergencystretch=4em\tolerance=2000
+\lead{Lean status} The formalization spans three modules:
+\path{Erdos719/Definitions.lean},
+\path{Erdos719/Lemmas.lean}, and
+\path{Erdos719/MainTheorem.lean} (Lean~4.34.1 / Mathlib~4.34.1,
+checked by \path{Audit.lean} and \path{verify.sh}). Every declaration uses zero
+\code{sorry} and zero \code{native\_decide}, depending only on \code{propext},
+\code{Classical.choice} and \code{Quot.sound}, and proving the four
+theorems below against \path{Erdos719/Definitions.lean}:\par}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+$n\le 2r-1$, $r\ge2$ & \path{Erdos719.erdos_719_le_two_r_sub_one}\\
+$n\le r+2$, $r\ge2$ & \path{Erdos719.erdos_719_codim_le_two}\\
+$n=r+3$, $r\ge3$ & \path{Erdos719.erdos_719_codim_three}\\
+$n=r+4$, $r\ge3$ & \path{Erdos719.erdos_719_codim_four}
+\end{tabular}
+\end{center}
+The boundary case $(r=2, n=6)$
+(\path{Erdos719.Codim4Cone.erdos_719_codim_four_all_r_ge_2}, $r\ge2$)
+is verified with the same standard axioms in the standalone companion module
+\path{Erdos719/CodimFourCone.lean}, importing only
+\path{Erdos719.Definitions}.
+
+\newpage
+\head{2\quad From a packing to a clique-free witness}
+Write $\bar A=V\setminus A$ and let $k=n-r\ge1$. Define the missing
+complements and the uncovered family by
+\[
+ M=\{\bar e:e\in\V r\setminus H\},\qquad
+ G_M=\{T\in\V{k-1}: T\not\subseteq Q\text{ for every }Q\in M\}.
+\]
+Thus $|H|=\binom nk-|M|$. For $|S|=r+1$, an edge $e$ is contained in $S$
+exactly when $\bar S\subseteq\bar e$. A missing edge inside $S$ therefore
+exists exactly when $M$ covers $\bar S$. In particular the map $S\mapsto
+\bar S$ bijects the cliques of $H$ with $G_M$.
+
+\lead{Two packing numbers} Write $\nu(H)$ for the maximum number of
+edge-disjoint cliques. For a family $G\subseteq\V{k-1}$, let $t(G)$ be the
+largest size of a subfamily in which distinct $A,B$ satisfy
+\[
+                    |A\cup B|>k\quad\Longleftrightarrow\quad |A\cap B|+2<k.                                      \tag{1}
+\]
+Indeed $\bar A,\bar B$ share an $r$-edge exactly when
+$n-|A\cup B|\ge r$. Hence $\nu(H)=t(G_M)$. Only for $k\ge3$ may we write
+$|A\cap B|\le k-3$. This is a matching of pairs at $k=3$ and a packing
+of triples with no repeated pair at $k=4$, written $\nu_{\rm pair}(G)$.
+
+\lead{Exact cost} Take a maximum packing $P$ of clique vertex sets. Set
+\[
+ E_P=\bigcup_{S\in P}\binom Sr,\qquad D=P\cup(H\setminus E_P).
+\]
+The members of $P$ have size $r+1$ and those of $H\setminus E_P$ size $r$. Their edge families
+partition $H$ because the cliques are edge-disjoint and every remaining
+edge occurs once. Since $|E_P|=(r+1)|P|$, the cost is
+$|D|=|H|-r\nu(H)$. Any decomposition with $p$ cliques has cost
+$|H|-rp$, so this is optimal.
+
+\lead{A direct comparison} Let $C_k(G)$ denote the least number of
+$k$-sets covering every member of $G$. Set $C(n,k,k-1)=C_k(\V{k-1})$.
+Clique-freeness is equivalent to $M$ covering all $(k-1)$-sets. Every
+$k$-set family can occur as $M$, so $\ex=\binom nk-C(n,k,k-1)$.
+
+If $\mathcal C$ covers $G_M$, then $M\cup\mathcal C$ is a full cover. Thus
+\[
+ H^\ast=\V r\setminus\{\bar Q:Q\in M\cup\mathcal C\}
+       =H\setminus\{\bar Q:Q\in\mathcal C\}
+\]
+is clique-free. Whenever $|\mathcal C|\le r|P|$, we obtain
+\[
+       |D|=|H|-r|P|\le |H|-|\mathcal C|\le |H^\ast|\le\ex.             \tag{2}
+\]
+The last comparison uses $H^\ast$ itself as a candidate in the finite
+maximum. In fact (2) works for any packing that meets the cost bound.
+For a minimum full cover $M$, $G_M$ is empty and equality holds with
+$\mathcal C=\varnothing$. The minimum slack is therefore zero in every
+range of the theorem.
+
+\lead{Sufficient condition} Except at $(r,n)=(2,6)$, we prove
+\[
+             C_k(G)\le r\,t(G) \qquad
+             \text{for every }G\subseteq\V{k-1}.
+\]
+Working with arbitrary families lets us ignore how the missing edges
+overlap. In particular we need no numerical value of $\ex$.
+
+\newpage
+\head{3\quad Covering the uncovered family}
+\lead{Codimension one} For $k=1$ the only possible clique is $V$, with complement $\varnothing$. If an edge
+is missing, use all edges singly. Otherwise use $V$ as one piece.
+Deleting any one edge leaves a clique-free family of size $r$, so
+$1\le r\le\ex$.
+
+\lead{Codimension two} For $k=2$ distinct singleton complements give
+$0+2<2$ in (1), which is false. Truncating $k-3$ to zero would admit
+every pair, even though any two four-sets in $K_5^3$ share a triple.
+Thus $t=1$ for nonempty $G_M$. Pair the singletons and extend a leftover
+to a pair. This costs at most $\ceil{(r+2)/2}\le r$.
+
+\lead{Two general bounds} Take $3\le k\le n$ and any
+$G\subseteq\V{k-1}$. Write $g=|G|$ and $t=t(G)$. While two distinct
+members violate (1), cover them by their union and remove both. The union
+has size exactly $k$ since the sets are distinct. The remaining $s$ members
+form a packing. Extend each by one vertex. This proves
+\[
+               2C_k(G)\le (g-s)+2s=g+s\le g+t.                        \tag{3}
+\]
+Label the vertices by $\mathbb Z/n\mathbb Z$ and partition $G$ by the sum
+of labels. Distinct members with union of size $k$ have $k-2$ common
+labels. If their sums agree, cancelling these labels identifies the
+remaining vertices, a contradiction. Each class is a packing, so $g\le nt$.
+For $n\le2r-1$ we get $2C_k(G)\le(n+1)t\le2rt$. Applying (2) proves
+the cone.
+
+\lead{Averaging} Fix any packing of $d$ members of $\V{k-1}$.
+Permute its vertices uniformly. Each member of $G$ occurs in the image
+with probability $d/\binom n{k-1}$ by symmetry. The image meets $G$ in
+a packing, so taking expectations gives
+\[
+                         gd\le\binom n{k-1}t.                           \tag{4}
+\]
+
+\lead{Codimension three} For $r\ge4$ the cone applies. On six vertices
+the three pairs $01,23,45$ form a perfect matching. By (4),
+$3g\le15t$, so (3) gives $C_3(G)\le3t$ as required.
+
+\lead{Codimension four} For $n\ge9$ we have $(n+1)/2\le n-4=r$.
+On seven vertices use the nonzero vectors of $\mathbb F_2^3$.
+Each pair $x,y$ determines a unique Fano line $\{x,y,x+y\}$.
+There are $21/3=7$ lines, giving $g\le5t$ and $C_4(G)\le3t$.
+
+In $\mathbb F_3^2$ any distinct $x,y$ determine $z=-x-y$, distinct from
+both since $-2x=x$. Each resulting triple accounts for three pairs.
+There are $36/3=12$ triples, four through each point since the eight
+other points pair off. Deleting the origin leaves eight triples on eight
+points. Hence $8g\le56t$ and $C_4(G)\le4t$. In each case
+(2) gives the required decomposition.
+
+\lead{Six vertices, $r=2$} A triangle-free $H$ serves as its own witness.
+Otherwise let $g$ count triangles and $t=\nu(H)\ge1$. Each missing edge
+destroys at most four triangles, so $20\le g+4(15-|H|)$. The triples
+$012,034,135,245$ share no pair. Applying (4) to their packing gives
+$4g\le20t$, hence $4|H|\le40+5t$. For $t=1$ integrality gives $|H|\le11$.
+For $t\ge2$ we have $40+5t\le36+8t$. In both cases
+$|D|=|H|-2t\le9\le\ex$, since $K_{3,3}$ is triangle-free. This proves
+the last case in Lean using two fixed finite examples.\hfill$\square$
+
+\newpage
+\head{4\quad Exact values in codimension four}
+The following finite computations are separate from the theorem. Let
+$C=C(n,4,3)$, $m=|M|$ and $t=\nu(H)$. Equation (2) gives the slack
+\[
+              \Delta=\ex-(|H|-rt)=m+rt-C.
+\]
+The last column reports examples found by simulated annealing (SA).
+For each example the packing number was then computed exactly.
+There is no claim of optimality among instances with $t>0$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrc@{}}
+\toprule
+$n$ & $r$ & Counting bound & $C$ & $\ex$ & $\min\Delta$ & SA $(m,t,\Delta)$\\
+\midrule
+7 & 3 & 11 & 12 & 23  & 0 & $(10,1,1)$\\
+8 & 4 & 14 & 14 & 56  & 0 & $(13,1,3)$\\
+9 & 5 & 25 & 25 & 101 & 0 & $(24,1,4)$\\
+10 & 6 & 30 & 30 & 180 & 0 & $(29,1,5)$\\
+11 & 7 & 47 & 47 & 283 & 0 & $(47,1,7)$\\
+12 & 8 & 57 & 57 & 438 & 0 & $(56,1,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Full covers} Every pair occurs in at least $a=\ceil{(n-2)/2}$ blocks
+because each block supplies two third vertices. Counting at a vertex gives
+at least $b=\ceil{(n-1)a/3}$ blocks through it. Counting vertices gives
+$C\ge\ceil{nb/4}$. The six saved block lists attain these bounds except
+at seven, where the minimum is twelve. To reproduce the extra lower bound
+at seven, let $f(U,j)$ test whether $j$ blocks suffice for a set $U$ of
+uncovered triples. Return true for $U=\varnothing$, false for $|U|>4j$,
+and otherwise take the first triple $T$ in lexicographic order and evaluate
+\[
+ f(U,j)=\bigvee_{B\in\V4,\ T\subseteq B}
+                   f\left(U\setminus\binom B3,j-1\right).
+\]
+Every cover must use some such block. Fix the first block $B_0$ by
+symmetry. The recursion gives $f(\V3\setminus\binom{B_0}3,10)=
+\mathrm{false}$, agreeing with the recorded CaDiCaL infeasibility result.
+The remaining columns follow from $\ex=\binom n4-C$ and the slack identity.
+
+\head{5\quad How much can the cover cost?}
+For arbitrary nonempty triple families the exact ratios are
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Order $n$ & 7 & 8 & 9 & 10 & 11\\
+\midrule
+$\max_G C_4(G)/t(G)$ & 3 & 3 & 4 & 4 & 5\\
+Coefficient $r=n-4$ in (2) & 3 & 4 & 5 & 6 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fix a pair and take all triples containing it. This star has $t=1$.
+A four-set covers at most two tips and pairing the tips attains
+$\ceil{(n-2)/2}$. These examples occur as $G_M$ by taking all four-sets
+omitting at least one endpoint as $M$. Every nonstar triple extends to
+such a block. At seven the Fano bound is sharp. At nine the twelve affine
+lines in (4) give $g\le7t$, hence $C_4(G)\le4t$.
+
+\newpage
+\head{6\quad The upper bounds at eleven, eight and ten}
+\lead{Eleven vertices} With $\mathrm{A}=10$, the following triples have
+no repeated pair, as one can check directly.
+\begin{center}
+\code{014 035 067 08A 125 138 169 17A 237 249 26A 346 39A 45A 478 568 579}
+\end{center}
+By (4), every subfamily of triples has size at most $(165/17)t\le10t$
+where $t$ is its own packing number. Form the graph $J$ on $G$ joining triples
+that share a pair. Its independence number is $t$. A matching of size
+$q$ gives a cover costing at most $g-q$.
+
+We prove $g-q\le5t$ for a maximum matching by induction on $g$.
+The empty case is immediate, and the quantities add over components.
+If every maximum matching uses a particular vertex, deleting it decreases
+both $g$ and $q$ by one and cannot increase $t$, so induction applies.
+
+Otherwise every vertex can be left unmatched. In a connected graph of
+this kind a maximum matching misses at most one vertex. Indeed, among
+all maximum matchings missing two or more vertices choose one with a
+closest unmatched pair $x,y$ of minimum possible distance. They are
+nonadjacent. Let $z$ follow $x$ on a shortest path to $y$. Compare with a
+maximum matching missing $z$. In the symmetric difference, the alternating
+path starting at $z$ has even length, since an odd path would enlarge
+one matching. Switching along it exposes $z$ and matches just one previously
+unmatched vertex. Either $x$ remains exposed next to $z$ or $y$ remains
+exposed closer to $z$, contradicting minimality. Thus $g-q=\ceil{g/2}\le5t$.
+
+\lead{Eight and ten vertices} Put $L=(n-2)t/2$. The full covers already
+suffice for $t\ge5$ at eight and $t\ge8$ at ten. For smaller positive $t$
+the finite search uses the following exhaustive reductions.
+
+Choose a maximum packing $P$ maximizing $s(P)=\sum_v\binom{d_P(v)}2$,
+where $d_P(v)$ counts its triples through $v$. Generate representatives by
+extending smaller packings with each compatible triple, using consecutive
+labels for new vertices. Record vertices of degree at least two by their
+incident triple indices up to relabeling. Equal codes reconstruct isomorphic
+packings by filling each triple with private vertices and adding isolates.
+Deleting and restoring a triple proves completeness by induction.
+
+For a packing $S$ disjoint from $P$ as a family, consider
+\[
+  P'=S\cup\{A\in P: |A\cap B|\le1\text{ for every }B\in S\}.
+\]
+If $P'$ improves
+$(|P|,s(P))$ lexicographically, at least one member of $S$ must be absent.
+Maintain $P\subseteq F\subseteq G\subseteq U$, with $F$ forced. Branch on
+the first omitted optional member of such an $S$, forcing earlier ones.
+An entirely forced forbidden set closes the branch. For pairs one can
+simply branch on a triple's presence and remove its forbidden partners.
+
+Close a node if $|U|+t\le2L$ by (3), or if a cover of $U$ of size at most
+$L$ is found. Failed greedy attempts lead to further branching or an
+exhaustive test using the recursion above. Both searches completed all
+366 representatives, visiting 89,260 C++ and 72,770 Python nodes. They
+share the packing generator.
+
+\newpage
+\head{7\quad Fractional comparison and verification}
+Complementing triples gives an $(n-3)$-uniform family. A four-set covering
+a triple corresponds to an $(n-4)$-set inside its complement, and a repeated
+pair corresponds to a shared $(n-4)$-face. Thus Parker's integral bound
+\cite{Par24} also gives $C_4(G)\le\ceil{(n-2)/2}t$ for $t\le3$.
+
+On the original triples the fractional pair packing is
+\[
+ \nu^*_{\rm pair}(G)=\max\left\{\sum_{T\in G}w_T:
+       w_T\ge0,\quad\sum_{T\supseteq p}w_T\le1\quad(p\in\V2)\right\}.
+\]
+Its linear programming dual covers triples by weighted pairs. Wang
+\cite{Wa26} at uniformity three gives $\nu^*_{\rm pair}\le2t$. On
+$K_4^3$, weights $1/2$ attain two, and adding the six constraints proves
+optimality. Yet $t=C_4=1$. The dual of fractional four-set covering
+instead constrains the sum of weights inside each four-set.
+
+\lead{Computational record} The files \code{design7.json} through
+\code{design12.json} in \path{data/codim4/} give full covers,
+\code{sa.txt} records the heuristic search, and \code{sharp.txt} gives
+the counts from \code{shapes.py}, \code{sharp.cpp} and \code{replay.py}.
+The saved rational certificates cover 54 rows.
+
+\lead{Replay} From the repository root, run
+
+\noindent\code{bash ./verify.sh}
+
+\noindent and for the standalone \#719 bank verifier:
+
+\noindent\code{python3 -B scripts/verify\_719\_bank.py --self-test}
+
+The root script \code{verify.sh} runs the full Lean~4 build, the
+\code{Audit.lean} axiom check on all public theorems (including all four
+\code{Erdos719.erdos\_719\_*} theorems above), and the Python verification
+suite. The standalone bank verifier checks both packing maxima independently
+through order nine, reconstructs $D$ and $H^\ast$, and tests the boundary
+cases in Sections 1--3. The optimal examples at orders seven to nine give zero
+slack against the tabulated covering numbers.
+
+\lead{AI assistance} This work used Gemini 4 Neon XHigh and
+Codex GPT-6.3 Astra High. The Lean file and the computational records
+allow separate checks of the proof and the finite experiments.
+
+\makeatletter
+\def\@bibitem#1{\@lbibitem[#1]{#1}}
+\let\oldbib\thebibliography
+\renewcommand{\thebibliography}[1]{\oldbib{EGP66}\setlength{\itemsep}{4pt}}
+\makeatother
+\begingroup
+\small
+\raggedright
+\bibliographystyle{unsrt}
+\bibliography{erdos719_references}
+\endgroup
+\end{document}

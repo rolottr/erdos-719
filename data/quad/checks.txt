@@ -1,0 +1,54 @@
+{'brute_force_trials': 75, 'status': 'passed'}
+boundary families 1053 graph instances 1088
+code 3 11 35 rho 66/7
+code 3 12 51 rho 165/17
+code 4 11 66 rho 7
+code 5 11 66 rho 7
+code 5 12 132 rho 7
+code 6 12 80 rho 99/10
+cover 3 11 63 102
+cover 3 12 84 136
+cover 4 11 84 246
+cover 5 11 100 362
+cover 5 12 176 616
+cover 6 12 132 792
+pure samples 3 11 40
+pure samples 3 12 40
+pure samples 4 11 40
+pure samples 5 11 40
+pure samples 5 12 40
+pure samples 6 12 39
+primal samples 78
+independent pure replay 1 1
+independent pure replay 2 3
+independent pure replay 3 15
+independent pure replay 4 112
+independent pure replay 5 1477
+independent pure replay 6 32660
+proof11_38.json minimum at mask 0 constant 122573340337652823437/10013002302990000000
+t 7 m 41 lower x 10000 floored 69454
+t 8 m 38 lower x 10000 floored 81027
+t 9 m 35 lower x 10000 floored 91383
+t 10 m 32 lower x 10000 floored 100525
+proof11_41.json minimum at mask 0 constant 2474363762603480763/263500031620000000
+t 7 m 41 lower x 10000 floored 70328
+t 8 m 38 lower x 10000 floored 80392
+t 9 m 35 lower x 10000 floored 89140
+t 10 m 32 lower x 10000 floored 96571
+proof12_50.json minimum at mask 0 constant 13773118204010693/646153956000000
+t 7 m 62 lower x 10000 floored 63524
+t 8 m 59 lower x 10000 floored 77857
+t 9 m 56 lower x 10000 floored 91468
+t 10 m 53 lower x 10000 floored 104358
+t 11 m 50 lower x 10000 floored 116527
+t 12 m 47 lower x 10000 floored 127975
+t 13 m 44 lower x 10000 floored 138701
+proof12_59.json minimum at mask 0 constant 272609915984747039/21000003150000000
+t 7 m 62 lower x 10000 floored 70110
+t 8 m 59 lower x 10000 floored 82012
+t 9 m 56 lower x 10000 floored 92999
+t 10 m 53 lower x 10000 floored 103068
+t 11 m 50 lower x 10000 floored 112221
+t 12 m 47 lower x 10000 floored 120457
+t 13 m 44 lower x 10000 floored 127777
+large packing arithmetic passed

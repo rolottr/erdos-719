@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# End-to-end verification for this repository.
+# Runs from a clean clone: source scan, Lean build, axiom audit, Python checkers.
+# Ends with the single line VERIFY_OK, or exits non-zero with VERIFY_FAILED.
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+fail() { echo "verify.sh: $*" >&2; echo "VERIFY_FAILED"; exit 1; }
+trap 'echo "VERIFY_FAILED"' ERR
+
+command -v lake >/dev/null 2>&1 || fail "lake not found (install elan: https://lean-lang.org/install/)"
+PY="$(command -v python3 || true)"
+[ -n "$PY" ] || fail "python3 not found"
+export PYTHONDONTWRITEBYTECODE=1
+
+LEAN_FILES="Erdos719.lean Erdos719/*.lean Audit.lean"
+
+echo "== 1. Source scan =="
+"$PY" - $LEAN_FILES <<'PYEOF'
+import re, sys
+bad = []
+patterns = {
+    "sorry": r"\bsorry\b",
+    "admit": r"\badmit\b",
+    "native_decide": r"\bnative_decide\b",
+    "unsafe": r"\bunsafe\b",
+    "axiom declaration": r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?axiom\s",
+    "implemented_by": r"\bimplemented_by\b",
+    "extern": r"@\[\s*extern\b",
+    "debug.skipKernelTC": r"skipKernelTC",
+}
+for path in sys.argv[1:]:
+    text = open(path, encoding="utf-8").read()
+    code = re.sub(r"/-.*?-/", "", text, flags=re.S)   # block and doc comments
+    code = re.sub(r"--[^\n]*", "", code)              # line comments
+    for name, pat in patterns.items():
+        for m in re.finditer(pat, code, re.M):
+            bad.append(f"{path}: {name}")
+if bad:
+    print("\n".join(sorted(set(bad))))
+    sys.exit(1)
+print(f"source scan OK ({len(sys.argv) - 1} files; no sorry, admit, native_decide, unsafe, axiom)")
+PYEOF
+
+echo "== 2. lake build =="
+if [ ! -d .lake/packages/mathlib ]; then
+  echo "Mathlib not present: fetching the prebuilt Mathlib cache (lake exe cache get)"
+  lake exe cache get
+fi
+BUILD_LOG="$(mktemp)"
+lake build 2>&1 | tee "$BUILD_LOG"
+if grep -Eq "(^|[^A-Za-z])(error|warning):" "$BUILD_LOG"; then
+  rm -f "$BUILD_LOG"; fail "lake build reported errors or warnings"
+fi
+rm -f "$BUILD_LOG"
+
+echo "== 3. Axiom audit (lake env lean Audit.lean) =="
+AUDIT_LOG="$(mktemp)"
+lake env lean Audit.lean > "$AUDIT_LOG" 2>&1 || { cat "$AUDIT_LOG"; rm -f "$AUDIT_LOG"; fail "Audit.lean failed"; }
+cat "$AUDIT_LOG"
+"$PY" - "$AUDIT_LOG" <<'PYEOF'
+import re, sys
+out = open(sys.argv[1], encoding="utf-8").read()
+if re.search(r":\d+:\d+: (error|warning)", out):
+    sys.exit("audit: errors or warnings in Audit.lean")
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+rows = re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", out)
+for name, ax in rows:
+    extra = {a.strip() for a in ax.split(",") if a.strip()} - allowed
+    if extra:
+        sys.exit(f"audit: {name} uses {sorted(extra)}")
+required = {
+    "Erdos719.erdos_719_codim_le_two",
+    "Erdos719.erdos_719_codim_three",
+    "Erdos719.erdos_719_codim_four",
+    "Erdos719.Codim4Cone.erdos_719_codim_four_all_r_ge_2",
+    "Erdos719.erdos_719_le_two_r_sub_one",
+    "Erdos719.erdos_719_le_two_r",
+    "Erdos719.erdos_719_le_two_r_add_one",
+    "Erdos719.erdos_719_linear_127_40",
+    "Erdos719.erdos_719_of_packing_le_three",
+    "Erdos719.erdos_719_even_five_halves",
+    "Erdos719.erdos_719_r6_n15",
+    "Erdos719.erdos_719_quadratic_cone",
+    "Erdos719.erdos_719_three_r_ge_25",
+    "Erdos719.quadratic_implies_linear_4047_1120_ge_24",
+    "Erdos719.erdos_719_linear_4047_1120_ge_24",
+    "Erdos719.erdos_719_r3_n8",
+    "Erdos719.erdos_719_r3_n9",
+    "Erdos719.erdos_719_r4_n10",
+    "Erdos719.erdos_719_r4_n11",
+    "Erdos719.erdos_719_r5_n11",
+    "Erdos719.erdos_719_r5_n12",
+    "Erdos719.erdos_719_r6_n12",
+    "Erdos719.cliqueExtremalNumber_9_3_4_ge_54",
+    "Erdos719.cliqueExtremalNumber_10_3_4_ge_75",
+    "Erdos719.cliqueExtremalNumber_11_3_4_ge_102",
+    "Erdos719.cliqueExtremalNumber_12_3_4_ge_136",
+    "Erdos719.erdos_719_r3_n10_of_t_not_4_5",
+    "Erdos719.erdos_719_r3_n11_of_t_not_4_to_9",
+    "Erdos719.erdos_719_r3_n12_of_t_not_4_to_12",
+}
+missing = sorted(required - {n for n, _ in rows})
+if missing:
+    sys.exit(f"audit: missing required declarations {missing}")
+print(f"audit OK ({len(rows)} declarations, axioms within {sorted(allowed)})")
+PYEOF
+rm -f "$AUDIT_LOG"
+
+echo "== 4. Python checkers (standard library only) =="
+run_py() {
+  echo "-- python3 $*"
+  local out
+  out="$("$PY" -B "$@")" || { echo "$out"; fail "python3 $* failed"; }
+  echo "$out" | grep -E '"status"|"violates_erdos_719"|"slack"' | head -5 || true
+}
+run_py scripts/verify_719_bank.py --self-test
+run_py scripts/verify_719_ext_bank.py --self-test
+run_py scripts/verify_719_quad_bank.py --self-test
+run_py scripts/verify_719_quad_bank.py --check data/quad/witnesses/H3_11_1.json --cover data/quad/cover3_11.json
+run_py scripts/verify_codim4.py --self-test
+
+echo "== 5. Papers present =="
+for p in erdos719_codim4 erdos719_extended_cone erdos719_quadratic_cone; do
+  [ -s "paper/$p.tex" ] && [ -s "paper/$p.pdf" ] || fail "paper/$p.tex or .pdf missing"
+done
+echo "papers OK"
+
+trap - ERR
+echo "VERIFY_OK"

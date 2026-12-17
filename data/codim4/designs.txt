@@ -1,0 +1,7 @@
+n7 <=11 UNSAT {'restarts': 14, 'conflicts': 3879, 'decisions': 4459, 'propagations': 145449}
+7 [] Optimal 1
+8 [] Optimal 1
+9 [] Optimal 1
+10 [] Optimal 1
+11 [3, 3, 3] Optimal 123
+12 [3, 3, 3, 3] Optimal 1

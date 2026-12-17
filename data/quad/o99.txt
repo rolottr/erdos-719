@@ -1,0 +1,13 @@
+11 [11] 99 Infeasible
+11 [10] 99 Infeasible
+11 [9] 99 Infeasible
+11 [8] 99 Infeasible
+11 [6, 3] 99 Infeasible
+11 [5, 5] 99 Infeasible
+11 [4, 4] 99 Time limit reached
+11 [7] 99 Infeasible
+11 [3, 3, 3] 99 Time limit reached
+11 [5] 99 Infeasible
+11 [2, 2, 2, 2, 2] 99 Time limit reached
+11 [3, 3] 99 Time limit reached
+11 [2, 2, 2, 2] 99 Time limit reached

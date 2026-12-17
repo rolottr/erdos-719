@@ -1,0 +1,915 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Nicolas Fernando Martini},pdftitle={A quadratic range for Erdős problem 719}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Erd\H{o}s problem \#719\quad / \quad Hypergraph decompositions}
+\fancyhead[R]{\small\sffamily\color{ink}17 December 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Research note}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\head}[1]{\par\addvspace{9pt}{\Large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}}
+\newcommand{\ex}{\mathrm{ex}_r}
+\newcommand{\K}{K_{r+1}^r}
+\newcommand{\V}[1]{\binom{V}{#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\renewcommand{\refname}{\large\color{ink}References}
+\raggedbottom
+\begin{document}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}A quadratic range for clique partitions\par}
+{\large\color{sea}Omitting faces of a packing and certifying the small orders\par}
+\medskip
+{\normalsize Nicolas Fernando Martini\quad\href{mailto:nmartini.dev@gmail.com}{\nolinkurl{nmartini.dev@gmail.com}}\par}
+\medskip
+
+Let $H$ be a family of $r$-sets on $V=[n]=\{0,\ldots,n-1\}$, with $r\ge2$.
+A clique is an $(r+1)$-set all of whose $r$-faces belong to $H$.
+Write $\ex$ for the largest size of a clique-free family on $V$.
+Erd\H{o}s problem \#719 asks whether one can always partition the edges
+of $H$ into at most $\ex$ pieces, each a single edge or the edges of a
+clique \cite{Bloom,DM}.
+
+\head{1\quad Main results}
+\lead{Theorem} The partition exists throughout the quadratic range
+\[
+             r\ge5,\qquad 8(n-1)\le(r+1)(r-2).
+\]
+In particular it exists for $n\le3r$ from $r=25$ and for
+$n\le r\ln r$ from $r=28$. We also prove the following finite cases.
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$r$ & Orders $n$ & Argument\\
+\midrule
+3 & 8 & Zero-XOR code and pairing\\
+3 & 9, 10 & Pair counts and small packings\\
+3 & 11, 12 & Small packings, six-point certificates and pair counts\\
+4 & 10, 11 & Witt codes and matching for even $r$\\
+5 & 11, 12 & Sharp covering ratio four\\
+6 & 12 & Weight-five code and matching bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean~4 checks the quadratic theorem and seven finite cases in the kernel.
+For triples on 10, 11 and 12 points Lean~4 proves the result only for
+packing numbers $t\notin\{4,5\}$, $t\notin\{4,\ldots,9\}$ and
+$t\notin\{4,\ldots,12\}$, respectively. The remaining packing numbers
+are settled by finite computations checked in Python, not in Lean~4.
+Section~9 specifies the division of the proof.
+
+\lead{Context and prior work} For graphs see Erd\H{o}s, Goodman and
+P\'osa and Bollob\'as \cite{EGP66,Bo76}. Chen \cite{Ch26} formalized
+$r=2$ and $n\le r+2$ in Lean~4.
+For $r\ge3$, issue \#72 \cite{M72} claims the bound on paper, without
+Lean~4, when every edge lies in at most $D$ cliques with $D\le3$, with
+$D\le r-r/\lfloor r/2\rfloor$, or, for any fixed $0<c<1/2$ and all
+sufficiently large $r$, with $D\le c\,r\log r$. Since $D\le n-r$, the
+second case gives $n\le 2r-2$ for even $r$ and $n\le 2r-3$ for odd
+$r\ge5$, and the third gives $n\le r+c\,r\log r$ for all sufficiently
+large $r$.
+Yu \cite{Yu26} proves the
+conjecture on paper when each edge belongs to at most
+$1+\lfloor r/2\rfloor$ cliques. Since an edge has at most $n-r$
+extensions, this gives $n\le r+1+\lfloor r/2\rfloor$. This linear
+endpoint is at most $2r$ and lies strictly below the quadratic
+endpoint for all sufficiently large $r$.
+
+For triples, Zeraoulia \cite{Zer26} proves the result through nine
+vertices using known packing and extremal bounds. Jain \cite{BhavJain07}
+gives SAT proofs through eight vertices with LRAT certificates checked
+by \path{cake_lpr}. The CEGAR/SAT runs for ten vertices did not finish.
+None of these three works by Yu, Zeraoulia and Jain gives a Lean~4
+formalization. We make \textbf{no informal priority claim} for $(3,8)$
+or $(3,9)$. Our contribution there is a pure-kernel Lean~4 proof.
+The infinite quadratic range and the cases $(3,10)$ through $(3,12)$,
+$(4,10)$, $(4,11)$, $(5,11)$, $(5,12)$ and $(6,12)$ go strictly
+beyond these three works. For large $r$ the quadratic range also
+exceeds every order $r+c\,r\log r$ claimed in \cite{M72}, and the
+first two cases of \cite{M72} do not cover these finite orders. The linear
+consequences $n\le3r$ and $1120n+19263\le4047r$, however, lie for
+large $r$ inside the informal claim of \cite{M72}. They are new as
+explicit bounds and as Lean~4 theorems. Two of the finite cases, $(5,11)$ and
+$(6,12)$, also follow from our earlier $n\le2r+1$ theorem. Here we
+give the finer covering estimates in Section~4.
+
+\newpage
+\head{Reduction to a covering problem}
+\lead{Pure covering} Put $h=r+1$. For any $\mathcal Q\subseteq\V h$ let
+$g=|\mathcal Q|$ and join distinct members sharing an $r$-face in a
+graph $J$. A packing is an independent set in $J$. Let $t=\alpha(J)$
+and let $\tau$ be the fewest $r$-faces hitting every member by inclusion.
+We prove $\tau\le rt$ throughout the quadratic range. At $(3,11)$ and
+$(3,12)$ this stronger assertion remains open here.
+
+\lead{From faces to pieces} Now take $\mathcal Q$ to consist of all cliques
+of $H$. A maximum packing $P$ uses $ht$ distinct edges. With
+$E(P)=\bigcup_{A\in P}\binom Ar$, take the pieces
+\[
+ D=P\cup(H\setminus E(P)),\qquad |D|=t+|H|-ht=|H|-rt.
+\]
+The two sizes distinguish the pieces. Every partition uses at most $t$
+cliques, so this is the minimum piece count. Deleting a minimum hitting
+family $F\subseteq H$ leaves a clique-free $H'=H\setminus F$. Hence
+$\tau\le rt$ gives $|D|\le |H'|\le\ex$. The singleton part of $D$ can
+differ from $H'$. A largest clique-free family needs one piece per edge,
+so the worst-case piece count is exact in every case proved.
+
+\lead{How the bounds fit together} The quadratic proof saves two
+faces per packed member, leaving a budget of one per member for
+repairs. At small orders codes bound the density $g/t$ and make
+pairing effective. For the larger triple cases we instead
+count the cliques that must remain if too few edges are missing.
+
+\lead{Earlier linear ranges} The earlier results in
+\path{Erdos719/ExtendedCone.lean} remain available.
+They include the even-$r$ grouping estimate
+and give the linear ranges
+$n\le2r$ for $r\ge2$, $n\le2r+1$ for $r\ge3$ and
+$40n\le127r-393$ for $r\ge5$.
+For the first, pair the residue classes after padding to $2r$ with
+empty classes. In each bipartite graph on $s$ vertices with maximum
+matching size $b$, K\H{o}nig's theorem gives independence number
+$s-b\le t$. Matched pairs and singles therefore cost at most $rt$ in total.
+
+\lead{Triples on nine and ten points} Here is how the two shorter
+triple arguments use the estimates below. Write $m$ for the number of
+missing triples. The cyclic construction of Section~6 with part sizes
+$(3,3,3)$ or $(4,3,3)$ gives clique-free families of sizes 54 and 75.
+Indeed, a four-set either contains three points of one part or has
+occupancies $(2,2,0)$ or $(2,1,1)$ up to permutation. In each case
+some triple is absent. Thus a counterexample would require
+$m\le29-3t$ or $m\le44-3t$, respectively.
+
+The codes of 18 and 30 four-sets in the Lean proofs of
+\path{density_r3_n9} and \path{density_r3_n10} give $g\le7t$ by (2).
+Using $\binom d2\ge d-1$ in (4) gives
+\[
+ 14t\ge2g\ge
+ \begin{cases}
+ 216-9m\ge27t-45 & (n=9),\\
+ 375-11m\ge33t-109 & (n=10).
+ \end{cases}
+\]
+Hence $t\le3$ or $t\le5$, respectively. The Lean proof handles
+$t\le3$ at both orders. At ten points the remaining sizes $4,5$
+follow from Section~7, which is checked in Python and not in Lean~4. Adding two isolated points leaves the conflict
+graph unchanged and introduces no triple that hits a member, so both
+$t$ and $\tau$ are unchanged. The verified bound $\tau\le3t$ on
+twelve points therefore applies.
+
+\newpage
+\head{2\quad Saving two faces at each packed member}
+Assume $h\ge6$ and fix a maximum packing $P$ in an arbitrary family
+$\mathcal Q$. Start with the $h$ faces of each $A\in P$. These hit
+everything by maximality. We will spend at most $h-2$ faces at each
+$A$ and then pay for any members still uncovered.
+
+\lead{The array at $A$} Write a neighbor as $A-a+x$ for $a\in A$ and
+$x\notin A$. Its row $a$ corresponds to the face $A-\{a\}$, and its
+column is $x$. Two entries are adjacent precisely when they agree
+in row or column. Call an outsider private to $A$ if $A$ is its only
+neighbor in $P$. Two nonadjacent private members could replace $A$
+and enlarge $P$. Thus the private entries lie in one row or one column.
+Indeed, two in different rows force the same column for every entry.
+
+\lead{Light case} If the private entries occupy at most three rows,
+protect those rows. This includes an arbitrarily long single row.
+Omit two of the other $s\ge h-3$ rows uniformly, retaining the faces
+of the remaining rows. The omission probability is zero on a protected
+row and $\binom{s-1}1/\binom s2=2/s\le2/(h-3)$ elsewhere.
+
+\lead{Heavy case} Otherwise at least four private entries share a
+column $x_A$. Omit four rows uniformly from all $h$, so each has
+omission probability $4/h$. In that column pair the omitted entries
+that belong to $\mathcal Q$, including any nonprivate ones. They are
+deletions of $A\cup\{x_A\}$, so one common face hits each pair.
+Use one face for an odd remainder. At most two extra faces cover the
+entire column together with the retained faces. The cost is at most
+$h-4+2=h-2$, and $A$ itself remains covered in both cases.
+
+For example, at $h=6$ a light member with three protected rows
+has three possible omission pairs. A heavy member has $\binom64=15$
+choices, each leaving two original faces. Both omission bounds are
+$2/3$. For $h>6$ the heavy probability is larger, so the case of two
+heavy neighbors requires a separate argument.
+
+\lead{A three-for-two exchange} Suppose a survivor $Q$ has precisely
+two packing neighbors $A,B$, both heavy. It lies outside both special
+columns. At each end at most one private entry shares its row, leaving
+at least three private choices nonadjacent to $Q$. Choose one, $A'$,
+at $A$. Privacy gives $|A'\cap B|\le h-2$, hence
+$|A'\cap(B\cup\{x_B\})|\le h-1$. If equality holds, only the two
+deletions outside that intersection can be adjacent to $A'$. If strict,
+none can. Thus a choice $B'$ at $B$ avoids both $Q$ and $A'$.
+The three distinct outsiders $A',B',Q$ are independent and touch no
+retained packing member. Replacing $A,B$ contradicts maximal size.
+
+\lead{Expected cost} Choose independently across $P$. All private
+members are hit. Survival requires omission at every adjacent packing
+member. For two neighbors at least one must be light if survival is
+possible. For three or more, use any three. Since $2/(h-3)\le4/h$,
+\[
+ \Pr(Q\text{ survives})\le
+ \max\left\{\frac{8}{h(h-3)},\left(\frac4h\right)^3\right\}
+ =\frac{8}{h(h-3)},
+\]
+where $h^2-8(h-3)=(h-4)^2+8$. Charge one face per survivor.
+There are $g-t$ outsiders, so linearity of expectation gives
+\[
+ \tau\le \mathbb E[\text{cover size}]\le (r-1)t+\frac{8(g-t)}{(r+1)(r-2)}. \tag{1}
+\]
+
+\newpage
+\head{3\quad Where the quadratic range begins}
+\lead{Residue classes} For $n\ge h$, color each member by the sum of its
+labels modulo $n$, as in Graham--Sloane \cite{GrSl80}. Exchanging a
+point changes the sum by a nonzero residue. Each color is a packing,
+so $g\le nt$. In (1) the second term is at most $t$ precisely when
+$8(g-t)\le h(h-3)t$. Thus $8(n-1)\le h(h-3)$ suffices. Any better
+estimate $g\le\rho t$ allows $\rho$ in place of $n$.
+
+\lead{Linear ranges} Put $q(r)=(r^2-r+6)/8$. For $5\le r\le17$ the
+quadratic range adds no integer orders to $n\le2r$. Indeed
+$8(q-2r)=r(r-17)+6\le6$, with $q(17)=34.75$ and $\lfloor q(17)\rfloor=34=2\cdot17$.
+From $r=18$ it adds orders since $q(18)=39>36$ and the gap grows.
+The other linear bound $L(r)=(127r-393)/40$ still gives $L(18)=47.325$.
+Here $40(q-L)=5r^2-132r+423$ is negative on $[5,22]$ and increasing
+from 22, with $q(23)=64>63.2=L(23)$. Thus the first gain over
+both lines is at 23.
+
+\lead{Multiples and logarithms} Since $8(q-3r)=r(r-25)+6$, the
+$3r$ endpoint fails at 24 and passes from 25.
+\textbf{The floor of $r\ln r$ passes from 27, the real value from 28.}
+The difference $q/r-\ln r$ has derivative $(r^2-8r-6)/(8r^2)>0$
+for $r\ge9$. On $[5,26]$, $r\ln r-q$ is concave and exceeds one
+at both endpoints, so even the integer endpoint fails throughout.
+\begin{center}
+\begin{tabular}{@{}rrrrcc@{}}
+\toprule
+$r$ & $q(r)$ & $r\ln r$ & $\lfloor r\ln r\rfloor$ & Real endpoint & Integer endpoint\\
+\midrule
+26 & 82 & 84.7105 & 84 & Fails & Fails\\
+27 & 88.5 & 88.9876 & 88 & Fails & Passes\\
+28 & 95.25 & 93.3017 & 93 & Passes & Passes\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 27 we have $88\le88.5<27\ln27$, so order 89 is outside the cone.
+To check the rounding, use $z=(x-1)/(x+1)$ and sum
+$2z^{2j+1}/(2j+1)$ for $0\le j<150$. The remainder for $\ln x$
+is at most $2z^{301}/(301(1-z^2))$. For example, $(28,95)$ lies in
+the cone beyond both $3r$ and $r\ln r$. Failure of inclusion gives
+no counterexample to \#719.
+
+\head{Boundary cases}
+\lead{Empty families} Exactly the empty family has $t=0$, hence $\tau=0$
+and $H'=D=H$ for clique-free input. For $n\le r$ there is at most
+one edge and $\ex=\binom nr$. This avoids residues modulo zero.
+
+\lead{The first two layers} Write $C(v,k,j)$ for the fewest $k$-sets
+covering all $j$-sets on $v$ points. At $n=r+1$ only $V$ can occur.
+If present it gives $t=\tau=1$ and one piece. Even the empty set needs
+a containing singleton, so $C(n,1,0)=1$. At $n=r+2$ any two members
+share a face and no face hits three. Thus for $s>0$ members,
+$t=1$, $\tau=\ceil{s/2}\le r$ and $C(n,2,1)=\ceil{n/2}$.
+
+\lead{Five points} For $(2,5)$ and $t\ge2$ the four edges internal to a
+$2+3$ partition hit every triangle. For $t=1$ a single triangle is easy.
+Two distinct ones share an edge. Any other triangle either contains
+that edge or lies in their four-point union. One omitting the edge
+precludes an outside tip on it. Hence one common edge or two opposite
+edges in the union suffice. In the full graph two triangles can meet at just one point.
+Three edge-disjoint triangles would leave one edge, impossible since
+all residual degrees are even. Thus $t=2$, $\tau=4$ and $|D|=6$. Indeed a triangle-free graph has at most six edges by
+Mantel's theorem, attained by the complete bipartite graph.
+
+\newpage
+\head{4\quad Eight finite cases from constant-weight codes}
+A binary word of weight $w$ represents its support. Distance at least
+four means that distinct supports have no common one-point deletion.
+This property survives complementation. With $k=n-r$, the complements
+of members of $\mathcal Q$ have weight $w=k-1$. An $r$-face hits a
+member precisely when the complementary $k$-set contains its complement.
+A uniformly permuted code of $d$ words of weight $w$ meets this family
+of complements in a packing. Taking expectations gives
+\[
+             \frac{dg}{\binom nw}\le t,\qquad
+             \rho=\binom nw/d,\qquad g\le\rho t. \tag{2}
+\]
+The table gives the code in complementary coordinates. Write
+$R=\max_{\mathcal Q\ne\varnothing}\tau/t$ at the indicated parameters.
+\begin{center}
+\begin{tabular}{@{}rrrlrrl@{}}
+\toprule
+$r$ & $n$ & $w$ & Code & $d$ & $\rho$ & Bounds on $R$\\
+\midrule
+3 & 8 & 4 & Zero XOR & 14 & 5 & $3$\\
+3 & 11 & 7 & Complement of $T_{11}$ & 35 & $66/7$ & $[3,4-14/73]$\\
+3 & 12 & 8 & Complement of $T_{12}$ & 51 & $165/17$ & $[3,4-17/91]$\\
+4 & 10 & 5 & $W$ avoiding 10 & 36 & 7 & $[3,11/3]$\\
+4 & 11 & 6 & Complement of $W$ & 66 & 7 & $[3,11/3]$\\
+5 & 11 & 5 & $W$ & 66 & 7 & $4$\\
+5 & 12 & 6 & Extended Witt $X$ & 132 & 7 & $4$\\
+6 & 12 & 5 & Brouwer--\"Osterg{\aa}rd & 80 & $99/10$ & $[4,149/30]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{XOR and Witt} On eight points use all four-sets whose three-bit
+labels sum to zero over $\mathbb F_2$. Each triple completes uniquely,
+giving $56/4=14$ blocks. On eleven points let $W$ consist of all
+translates modulo 11 of the following six starters.
+\begin{center}\small\ttfamily
+01235\quad 01269\quad 01278\quad 01347\quad 01368\quad 01579
+\end{center}
+The 66 words have pairwise intersection sizes 1, 2 or 3, checked by
+comparing each pair of starters at all relative shifts and skipping
+identity. Their $330$ deletions exhaust the four-sets. Exactly $66-30=36$
+blocks avoid 10 by cyclic symmetry. For $X$ take $A\cup\{11\}$ for
+$A\in W$ and all their complements in $[12]$. Inside either half
+intersections have size at most four, and across halves the size is
+$5-|A\cap B|\le4$. The $132\cdot6=792$ deletions exhaust the five-sets.
+
+\lead{Three-cycles} For $T_n$ rotate the consecutive triples of labels
+simultaneously, fixing 9 and 10 for $n=11$. Use all three powers on
+each starter, with one hexadecimal digit per point.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+11 & \texttt{012A 0139 0147 0156 034A 0358 0469 057A 068A 0789 3459 3478 379A}\\
+12 & \texttt{0134 015B 016A 0179 0367 038B 039A 0457 0468 049B}\\
+   & \texttt{0569 058A 07AB 347B 348A 3689 679B}
+\end{tabular}
+\end{center}
+Two fixed words at eleven give $2+11\cdot3=35$ words. At twelve
+there are $17\cdot3=51$. The respective deletion counts are 140 and 204.
+
+\newpage
+\head{5\quad The finite covering ratios}
+\lead{The weight-five code} For $(6,12)$ use the 80 words from
+Brouwer's table, entry \"O \cite{Br,Ost}. Each three-digit hexadecimal
+mask selects the positions of its one bits, starting with bit zero.
+\begin{center}\small\ttfamily
+057 06B 09B 03D 0B6 0CE 0F1 10F 195 15C 172 1B8 1E4 227 331 25A\\
+26C A91 2A9 2E2 316 32A 2C5 383 38C 3D0 41E 433 44D 466 478 4AA\\
+4C3 4D4 519 561 D84 592 5C8 60B 651 686 698 7A0 82E 859 89C 8D2\\
+8E8 A8A A0D C89 865 887 9C1 C15 D03 929 A43 742 C4A 946 D50 A38\\
+9A2 CB0 F08 634 705 52C E21 B60 A54 EC0 AA4 934 4A5 349 91A E12
+\end{center}
+Deleting each set bit in turn gives 400 distinct masks. We need only
+this construction. Its complements are seven-sets. The 132 six-sets
+of $X$ serve a different purpose here, covering the full five-set layer.
+
+\lead{Lower endpoints} Take all $h$-sets on $h+1$ points. They conflict
+pairwise and have $\tau=\ceil{(r+2)/2}$ by Section~3. Embedding this
+example into any larger ground set preserves the ratio because every
+useful face lies inside the original set. In particular $3t$ fails for
+$r=5$ already at $t=1$.
+
+\lead{Pairing} A maximal matching in $J$ leaves at most $t$ unmatched.
+Use one common face per matched pair and one face per single. This
+costs at most $(g+t)/2$. Substituting (2) proves equality in the table
+for $(3,8)$ and both rows with $r=5$.
+
+\lead{Even $r$ and $L=3$} Repeatedly remove three members on one face,
+paying one. The residual graph on $s$ members has degree at most $h$,
+since each face now occurs at most twice. By Tutte--Berge some vertex
+set $U$ leaves components of orders $s_i$ such that a maximum matching
+in the residual graph has size $|U|+\sum_i\lfloor s_i/2\rfloor$.
+Thus pairs and singles cost $\sum_i\ceil{s_i/2}$. The component
+independence numbers $a_i$ sum to at most $t$. Greedy coloring gives
+$s_i\le(r+2)a_i$, with a saving of one for odd $s_i$ by parity.
+Consequently
+\[
+ 6\ceil{s_i/2}-2s_i
+ =s_i+3\,\mathbf1_{\{s_i\ {\rm odd}\}}\le (r+4)a_i .
+\]
+Add $(g-s)/3$ and use $\sum_i s_i\le s$. This gives
+$\tau/t\le\rho/3+(r+4)/6$ for $t>0$, hence $11/3$ at $r=4$
+and $149/30<5$ at $r=6$.
+
+\lead{Random independent set for $r=3$} At each packed four-set
+independently propose omitting one uniform row avoiding the private
+row if there is one. If private entries span several rows, omit two
+uniform rows and cover any missed private entries in their common
+column with one face. Each proposal saves at least one face, and each
+row is omitted with probability at most $1/2$.
+
+For each nonprivate outsider fix two packing neighbors. Join these
+neighbors if both relevant rows would be omitted. Some outcome gives
+a graph on $P$ with $e\le(g-t)/4$ edges by expectation. Execute only
+the proposals at an independent set. At least one of the chosen row
+faces then hits each nonprivate outsider. Packed members and private
+outsiders remain covered as well.
+
+In a random vertex ordering the vertices preceding all their neighbors
+form an independent set. By Cauchy--Schwarz its expected size is
+\[
+ \sum_{v\in P}\frac1{1+\deg(v)}
+ \ge\frac{t^2}{t+2e}\ge\frac{2t}{\rho+1}.
+\]
+Thus $\tau/t\le4-2/(\rho+1)$ for $t>0$, giving $4-14/73$ and
+$4-17/91$. These estimates alone fall short of $3t$.
+
+\newpage
+\head{6\quad Nonnegative slack from upper covers}
+We now use that $\mathcal Q$ consists of all cliques of a single $H$.
+For $k=n-r\ge1$ write $C=C(n,k,k-1)$ for the minimum number of
+$k$-sets covering every $(k-1)$-set by inclusion. Let $M$ consist of
+the complements of the $m$ missing edges of $H$. The complements of
+cliques are precisely the $(k-1)$-sets contained in no member of $M$.
+Thus $H$ is clique-free exactly when $M$ covers the full layer, and
+adjoining complements of hitting faces gives
+\[
+ \ex=\binom nr-C,\qquad
+ \Delta=\ex-|D|=m+rt-C,\qquad C\le m+\tau. \tag{3}
+\]
+For an explicit full cover of size $c$, the computable margin
+$m+rt-c$ is a lower bound on $\Delta$. The last three columns use
+the graph files with suffixes 0, 1 and 12.
+\begin{center}
+\begin{tabular}{@{}rrrlrrrr@{}}
+\toprule
+$r$ & $n$ & $c$ & Source of blocks & $\binom nr-c$ & 0 & 1 & 12\\
+\midrule
+3&11&63 & \path{cover3_11.json} &102&0&2&28\\
+3&12&84 & Cyclic construction &136&0&2&28\\
+4&11&84 & \path{t84.txt} &246&0&3&40\\
+5&11&100& \path{t100.txt} &362&0&4&52\\
+5&12&176& \path{t176b.txt} &616&0&4&52\\
+6&12&132& Extended Witt $X$ &792&0&5&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the cyclic construction split twelve points into three cyclically
+ordered parts of four. Keep triples meeting all parts or taking two
+points from a part and one from its successor. The complements of the
+other $220-64-72=84$ triples form the cover. The replay checks every
+required subset of every design directly.
+
+\lead{What an upper cover certifies} The complements of the $c$ blocks
+are the missing edges of a clique-free graph with $\binom nr-c$ edges.
+This comparison graph can use edges outside $H$. For example, at
+$(5,11)$ the witness with suffix 1 has $m=99$ and $t=1$. Its partition
+has $462-99-5=358$ pieces. The design certifies at least 362 edges
+in a clique-free graph, giving the margin four in the table.
+
+For $r\ge4$ in this table the pure results already prove $\Delta\ge0$.
+For triples a violation would imply $m\le m_0=c-1-3t$. The following split
+uses the maximum packing size before any further edges are deleted.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Argument & $n=11$ & $n=12$ & Contradiction\\
+\midrule
+Pure covering & $t\le6$ & $t\le6$ & $C\le m+\tau\le m+3t$\\
+Six-point estimates & $7\le t\le10$ & $7\le t\le13$ & Packing larger than $t$\\
+Pair excess & $11\le t\le20$ & $14\le t\le27$ & $g>\rho t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Above the last range $m_0<0$, which is impossible since $m\ge0$.
+Only the first argument works for arbitrary four-set families. The
+other two use the missing triples of $H$.
+
+\newpage
+\head{7\quad Small and large packings of four-sets}
+\lead{Small packings} For $t\le6$ we verify $\tau\le3t$ for arbitrary
+families on twelve points, hence also on eleven by embedding. Suppose
+a counterexample of minimum cardinality exists in this range. No member
+can have a closed neighborhood coverable by three faces. Removing
+that neighborhood lowers the packing number by at least one, since
+its center can be added to any remaining packing. Minimality would
+then give a cover within budget.
+
+This gives two tests even when only a superset of the possible members
+is known. Discard a center if one row has no possible neighbor, since
+the other three faces suffice. Also discard it if two rows each have
+just one possible neighbor and those neighbors are adjacent. Their
+shared face and the other two center faces suffice. Repeat these tests
+until stable, closing the branch if a required member disappears.
+
+Choose a maximum packing $P$ maximizing
+$\sum_v\binom{\deg_P(v)}2=\sum_{\{A,B\}\subseteq P}|A\cap B|$.
+Extend each smaller packing by a compatible four-set, labeling fresh
+points consecutively. Keep extensions in which the new member has a
+lexicographically least sorted tuple of point degrees. Deleting any
+minimizer proves completeness inductively. Sort blocks by these tuples
+and minimize the sorted incidence columns over permutations within
+tied groups. This identifies precisely the isomorphism types, since
+a column permutation relabels points.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$t$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Types & 1 & 3 & 15 & 112 & 1\,477 & 32\,660\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every outsider must touch $P$. For an independent singleton or pair
+of outsiders, consider replacing all packing members it touches.
+If size improves, or the score improves at equal size, the outsiders
+cannot all occur. Delete forbidden singletons. For a forbidden pair
+involving $x$, branch by excluding $x$ or deleting all its forbidden
+partners. These branches exhaust the possibilities. At size at most
+$5t$ the actual family costs at most $3t$ by pairing. At other leaves
+cover the entire allowed family recursively by trying each face of a
+remaining member and removing all it hits. A singleton hit can be
+skipped if another face hits a superset. Every type closes.
+
+\lead{Large packings} Write $d_p$ for the number of missing triples
+through a pair $p$. Each missing triple spoils $n-3$ four-sets. In a
+four-set with $j$ missing triples the overcount is at least
+$\binom j2/2$. Each pair of missing triples sharing two points occurs
+in just one four-set. Thus
+\[
+ 2g\ge2\binom n4-2(n-3)m+\sum_p\binom{d_p}2. \tag{4}
+\]
+For $3m=q\binom n2+b$, $0\le b<\binom n2$, balancing degrees bounds
+the sum below by $\binom n2\binom q2+bq$. For $0\le m\le m_0$ the
+right side exceeds $2\rho t$ in all 165 cases with $n=11,t\ge11$
+and all 315 with $n=12,t\ge14$. This contradicts (2).
+
+\newpage
+\head{8\quad Six-point certificates for the middle range}
+Delete edges to raise the number of missing triples to $m_0$. This
+cannot increase the packing number. On this new graph let $T$ denote
+the packing number, $g$ the clique count and $D_J=2|E(J)|$. We will
+force $T>t$. In the table the best certified lower bounds on $T$ are
+rounded down to four decimals.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n\ \backslash\ t$ & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\midrule
+11 & 7.0328 & 8.1027 & 9.1383 & 10.0525 & & &\\
+12 & 7.0110 & 8.2012 & 9.2999 & 10.4358 & 11.6527 & 12.7975 & 13.8701\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{A degree bound} For $0\le p_1\le\cdots\le p_4\le n-4$ integral
+and $d=\sum_i p_i$, set
+\[
+ b_n(a)=\max_p\left[(a-d)(d+1)
+       -2\sum_{i<j}\big(p_i p_j-\min(p_i,p_j)\big)\right].
+\]
+Then $ag-D_J\le b_n(a)T$ for the positive slopes used here. In the
+current conflict graph pack a minimum-degree member and delete its
+closed neighborhood $S$. Its sorted row lengths are $p_i$. The degree
+sum on $S$ is at least $d(d+1)$. Two rows have at most
+$\min(p_i,p_j)$ edges between them, since adjacency requires a common
+column. Each missing edge inside $S$ contributes two to the shortfall
+from a complete graph on $d+1$ vertices. By minimum degree at least
+this many incidences must go outside $S$. The drop in $D_J$ equals
+the degree sum on $S$ plus the number of edges leaving it. The drop
+in $ag-D_J$ is therefore at most $b_n(a)$. Telescope over at most
+$T$ steps. Enumerating the row lengths gives
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$a_i$ &22&24&26&28&30\\
+\midrule
+$b_{11}(a_i)$ &120&136&152&168&186\\
+$b_{12}(a_i)$ &126&144&162&180&198\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Local counts} Sample six points uniformly. For each configuration
+on $j$ points multiply its observed count by
+$\binom n6/\binom{n-j}{6-j}$, the reciprocal inclusion probability.
+Use $M_6,G_6,D_6,L_6$ for the resulting estimates of missing triples,
+four-cliques, ordered adjacent clique pairs and ordered distinct missing
+triple pairs. The last statistic uses $j=4,5,6$ according to union size.
+The expectations are $m_0,g,D_J,m_0(m_0-1)$.
+
+For nonnegative weights $w_0,\ldots,w_5$ of sum $W_0>0$, signed
+$\mu,\eta$ and a term $Z$ of nonnegative expectation, minimize over
+the six-point missing-triple masks
+\[
+ u=\min\frac{w_0G_6/\rho+
+ \sum_{i=1}^5 w_i(a_iG_6-D_6)/b_n(a_i)+\mu M_6+\eta L_6-Z}{W_0}.
+\]
+Taking expectations and using both packing bounds gives
+$T\ge u-(\mu m_0+\eta m_0(m_0-1))/W_0$.
+
+\newpage
+\head{Why the flag terms have the required sign}
+The six-point flag semidefinite program (SDP) supplies integer arrays. The replay uses
+only exact arithmetic. Each array $R$ defines a Gram matrix
+$A=R^\top R$, so $A_{uv}=\langle z_u,z_v\rangle$ for column vectors
+$z_u$. The two Gram contributions to $Z$ below are divided by $10^8$.
+The integer pair terms have their own nonnegative multipliers.
+
+\lead{Rooted extensions} For each root of size $k'=2,3,4$ in the sample
+condition on its points. The other $s=6-k'$ points form a uniform
+sample without replacement among $N=n-k'$ outside points. Label the
+root to minimize its internal missing-triple mask. For each outside
+point take as tag the least mask of missing triples formed with two
+root points over all minimizing labels. Thus the tag depends only on
+this rooted extension. Use a separate matrix for each root type.
+
+Sum $(N-1)A_{uv}+A_{uu}$ over ordered distinct sampled outside points
+of tags $u,v$. For a fixed root the conditional expectation is
+\[
+ \frac{s(s-1)}N\left(
+ \sum_{x\ne y}\langle z_{u_x},z_{u_y}\rangle+\sum_x\|z_{u_x}\|^2
+ \right)=\frac{s(s-1)}N\left\|\sum_x z_{u_x}\right\|^2\ge0 ,
+\]
+where $x,y$ range over all outside points. Summing over sampled roots
+preserves the sign by conditioning on each root's inclusion.
+
+\lead{Pair-root correction} For two root points let $d$ be the number
+of outside points tagged one and $e$ the number sampled. Here $N=n-2$
+and $s=4$. Define
+\[
+ \mathrm{first}=3e,\qquad
+ \mathrm{second}=(N-1)e(e-1)+3e.
+\]
+Their conditional expectations are $12d/N$ and $12d^2/N$ by sampling
+one and two points. For each stored index $0\le i<N$ the checker uses
+\[
+ \mathbb E\big[N(\mathrm{second}-2i\cdot\mathrm{first})+12i(i+1)\big]
+       =12\big((d-i)^2+i\big)\ge0 .
+\]
+This holds for every $i\ge0$. Both \path{cert.py} and \path{exact.py}
+use this expression. It exceeds the earlier prose value
+$12(d-i)(d-i-1)$ by $12d$. In all four files below,
+\verb|proof['int']| is entirely zero (nine entries at $n=11$, ten at
+$n=12$). Thus the discrepancy contributes zero to every certificate.
+
+\lead{Pairs of extensions} For a root $a,c$ and outside pair $i,j$ use
+tag $3(B_{ija}+B_{ijc})+B_{aci}+B_{acj}$ with missing indicators $B$.
+For ordered pairs of outside pairs, allowing equality, multiply the
+corresponding Gram entry by $\binom{n-2}\ell/\binom4\ell$ for union
+size $\ell$. Each estimate is unbiased, so the sum estimates the squared
+norm of the sum of all outside-pair vectors.
+
+\lead{Exhaustion} Permuting the six labels covers all $2^{20}$ masks
+in 2,136 orbits. Each statistic is invariant. The files
+\path{proof11_38.json}, \path{proof11_41.json}, \path{proof12_50.json}
+and \path{proof12_59.json} all attain their minima at mask zero.
+For example, the second certificate at $m_0=41$ gives a lower
+bound of at least $7.0328$ on eleven points. Since deleting edges
+cannot create a packing of size eight, this rules out $t=7$.
+The two certificates per order give the first table in Section~8, excluding
+every remaining case of $\Delta<0$.\hfill$\square$
+
+\newpage
+\head{9\quad What each verification establishes}
+\lead{A. Lean 4 kernel proofs} The files below are under
+\path{Erdos719/}. In \path{Definitions.lean} the two
+statements are \path{erdos_719_quadratic_cone_stmt} and
+\path{erdos_719_three_r_ge_25_stmt}.
+
+\lead{Quadratic range} In \path{QuadraticCone.lean} the namespace
+\path{Erdos719.Quad} contains the following results. The comparison
+with $r\ln r$ is a separate real-variable deduction.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Conclusion & Theorem\\
+\midrule
+Quadratic cone & \path{erdos_719_quadratic_cone}\\
+$n\le3r$, $r\ge25$ & \path{erdos_719_three_r_ge_25}\\
+Inclusion from $r=24$ & \path{quadratic_implies_linear_4047_1120_ge_24}\\
+$1120n+19263\le4047r$, $r\ge24$ & \path{erdos_719_linear_4047_1120_ge_24}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Finite codes} In \path{QuadFinite.lean}, \path{Erdos719.QuadFinite}
+proves the six pure covering bounds and the unconditional decompositions
+listed below. The counting lemma on $r+2$ points is
+\path{small_clique_lower_bound}. The estimates (2) at orders 11 and 12
+for triples are \path{density_r3_n11} and \path{density_r3_n12}.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\path{erdos_719_r3_n8} & \path{erdos_719_r4_n10} & \path{erdos_719_r4_n11}\\
+\path{erdos_719_r5_n11} & \path{erdos_719_r5_n12} & \path{erdos_719_r6_n12}
+\end{tabular}
+\end{center}
+
+\lead{Triple excess} In \path{ExcessR3.lean}, \path{Erdos719.ExcessR3}
+proves \path{quadratic_excess_r3}, the form of (4) with the sum
+replaced by $3m-\binom n2$. The four lower bounds are unconditional.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Bound & Theorem\\
+\midrule
+$54\le\mathrm{ex}_3(9)$ & \path{cliqueExtremalNumber_9_3_4_ge_54}\\
+$75\le\mathrm{ex}_3(10)$ & \path{cliqueExtremalNumber_10_3_4_ge_75}\\
+$102\le\mathrm{ex}_3(11)$ & \path{cliqueExtremalNumber_11_3_4_ge_102}\\
+$136\le\mathrm{ex}_3(12)$ & \path{cliqueExtremalNumber_12_3_4_ge_136}\\
+\midrule
+All $t$ & \path{erdos_719_r3_n9}\\
+$t\notin\{4,5\}$ & \path{erdos_719_r3_n10_of_t_not_4_5}\\
+$t\notin\{4,\ldots,9\}$ & \path{erdos_719_r3_n11_of_t_not_4_to_9}\\
+$t\notin\{4,\ldots,12\}$ & \path{erdos_719_r3_n12_of_t_not_4_to_12}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three results require no cover or density hypothesis. The
+remaining packing sizes use the computations in Part~B, which are
+checked in Python and not in Lean~4.
+
+\lead{Exports and dependencies} \path{Erdos719/MainTheorem.lean}
+exports the 18 results under \path{Erdos719}. With Lean and Mathlib 4.34.1,
+\path{Audit.lean} checks them, including four explicit packings.
+Their only axiom dependencies are drawn from \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. The sources contain
+no \code{sorry} or \path{native_decide}.
+
+\newpage
+\head{Replaying the finite proofs}
+\lead{B. Standard-library verification} From the repository root run
+
+{\small\verb|python3 -B scripts/verify_719_quad_bank.py --self-test|}
+
+The Python standard-library checker reads \path{data/quad/}. It
+reconstructs the codes and six upper covers, closes all types through
+$t=6$ (32,660 at six), replays four flag Gram SDP certificates over 2,136
+orbits by exact arithmetic and checks $165+315$ cases of (4).
+Together with Sections 2--8 these checks prove $\Delta\ge0$ for every
+input in Section~6 independently of the external results below.
+
+The 239 pure samples and 78 primal instances test the implementation.
+For all 18 exported graphs, \verb|--cover| certifies the instance even
+without \path{ex_r_n}. A negative margin against a loose upper cover
+alone would be inconclusive.
+
+\lead{Repository gate} \code{bash ./verify.sh} scans the Lean
+sources, builds the project, runs the axiom audit and the earlier
+verifiers, and runs \path{verify_719_quad_bank.py} in both modes. It
+ends with \code{VERIFY\_OK} when every check passes.
+
+\lead{What the computation adds} For $(3,11)$ and $(3,12)$ the
+checker establishes the full range of packing sizes. It uses pure
+covering through $t=6$, flag Gram matrices for $7\le t\le10$ and
+$7\le t\le13$, respectively, and pair excess above those intervals.
+Thus the minimum slack is zero at both orders without an external
+covering lower bound. The pure inequality $\tau\le3t$ for arbitrary
+families at those orders remains open here.
+
+\lead{One graph} From the repository root run
+{\small\begin{verbatim}
+g=data/quad
+python3 -B scripts/verify_719_quad_bank.py --check "$g/witnesses/H3_11_1.json" \
+    --cover "$g/cover3_11.json"
+\end{verbatim}}
+The 103 edges give four cliques with packing number one. The partition
+uses $103-3=100$ pieces. The 63 blocks certify a clique-free family of
+size $\binom{11}3-63=102$. Thus this partition has at least two pieces
+to spare. Using the external lower bound 63 makes the margin exact.
+
+\lead{Data provenance} The construction and search data are in
+\path{data/quad/}. There \path{codes.txt} contains the three-cycle
+starters and \path{weight5.txt} the hexadecimal masks. The cover
+files in Section~6 use vertex lists for JSON and the last line of
+decimal masks for each search log. A set $S$ has mask
+$\sum_{v\in S}2^v$. The four proof files contain integer factors,
+weights and multipliers. Their suffixes indicate search targets.
+Each proof is evaluated at every required $m_0$ of the same order.
+
+\lead{Attainment} In each of the six cases the minimum of $\Delta$
+over all $H$ is exactly zero. Nonnegativity follows from the partition
+proof. A largest clique-free family exists by finiteness and has $t=0$
+and $|H|=\ex$, giving equality. Identifying a particular extremizer
+from a full cover requires the additional lower bound $C\ge c$.
+
+\newpage
+\head{External evidence and its limits}
+\lead{C. External inputs and larger searches} Only the covering and
+extremal columns use external lower bounds. The $\min\Delta$ column
+requires neither those bounds nor the unreplayed searches.
+\begin{center}
+\begin{tabular}{@{}rrrcl@{}}
+\toprule
+$(r,n)$ & $C(n,k,k-1)$ & $\ex$ & $\min\Delta$ & Lower bound for $C$\\
+\midrule
+$(3,11)$ &63&102&0&20 link exclusions\\
+$(3,12)$ &84&136&0&Sch\"onheim from 63\\
+$(4,11)$ &84&246&0&\cite{ARS90}\\
+$(5,11)$ &96--100&362--366&0&\cite{ARS90}\\
+$(5,12)$ &165--176&616--627&0&\cite{ARS90}\\
+$(6,12)$ &132&792&0&Counting\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At budget 62 a minimum-degree point in an $(11,8,7)$ cover has
+degree at most $\lfloor8\cdot62/11\rfloor=45$. Its link covers all
+six-sets on ten points by seven-sets. The SAT/nauty
+run in \path{c311.txt} lists 20 possible links of size 45 and excludes
+every extension at that budget. Smaller covers could be padded.
+For each link the search fixes all blocks through the
+chosen point. The remaining blocks must cover the outstanding sets
+within budget and give every other point at least the chosen degree.
+The replay checks only the log entries. Given
+$C(11,8,7)\ge63$, every point link at the next order needs at least
+63 blocks, so $C(12,9,8)\ge\ceil{12\cdot63/9}=84$.
+
+For the next three rows use Tables IV--V and the discussion in
+Applegate, Rains and Sloane \cite{ARS90}. The partial local search at
+$(4,11)$ excluded only seven of 98 links. The La Jolla archive
+\cite{LJCR} lists an upper bound of 100 for $C(11,6,5)$. Neither the 100-block nor
+the 176-block witness at $r=5$ establishes optimality. Their zero
+cover margins therefore leave the actual witness slacks undetermined.
+At $(6,12)$ counting gives $C(12,6,5)\ge\binom{12}5/6=132$,
+attained by $X$ without external input.
+
+\lead{Further pure searches} The separate runs of
+\path{core.cpp} and \path{extend.cpp} report closure of 935,903
+seven-block representatives ($t=7$) on twelve points and 6,966,161
+eight-block extensions ($t=8$) on eleven in \path{pure.txt}. The latter count
+allows repeats. These C++ shards and the SAT exclusions were not rerun.
+Neither \path{p12_7.txt} nor \path{links.py} is in \path{data/quad/}.
+The script \path{run.sh} generates the former with \path{pack.py}
+and copies the latter from \path{data/ext/covers.py}.
+
+The first search uses nauty types and larger exchanges.
+For each improving exchange at least one optional member must be
+absent. Branching on the first such omission exhausts the choices.
+The second extends the seven-block list on eleven points, keeping a
+new block minimizing the lexicographic pair of sums of $8^{d-1}$ over
+its points and its pairs, with $d$ the respective incidence count.
+Deleting a minimizer explains the restriction. These extra pure
+results require that larger replay. They would leave $t=9$ and $t=8$
+as the first unresolved sizes at eleven and twelve points respectively.
+The proof of nonnegative slack uses neither search.
+
+\newpage
+\head{Audit and reproducibility}
+\lead{Audit trail} The first two reports record independent blind
+reviews. The resolution table links their findings to the changes in
+the proofs and verifier. The last report checks the integrated Lean
+sources at commit \code{ba0f901} of the development repository, which
+is not public. All paths below are relative to \path{reviews/}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Review & File in \path{reviews/}\\
+\midrule
+Blind review 1 & \path{bank_719_quad_gemini_1.md}\\
+Blind review 2 & \path{bank_719_quad_gemini_2.md}\\
+Stage 1 resolution & \path{bank_719_quad_stage1_resolution.md}\\
+\midrule
+Quadratic range & \path{bank_719_quad_codex_check.md}\\
+Finite codes & \path{bank_719_quad_finite_codex_check.md}\\
+Triple excess & \path{bank_719_quad_excess_codex_check.md}\\
+Python verifier & \path{bank_719_quad_verifier_gemini_check.md}\\
+Promoted Lean proofs & \path{bank_719_quad_formal_codex_check.md}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Reproducing the audit} In a clean clone of this repository, with
+the dependencies available, run the following from the repository root.
+{\small\begin{verbatim}
+lake build
+lake env lean Audit.lean
+bash ./verify.sh
+\end{verbatim}}
+The expanded audit recorded in \path{bank_719_quad_formal_codex_check.md}
+also checked all public declarations in the three proof modules and all
+18 exports. That report records the file hashes and exact axiom counts.
+
+\lead{File integrity} From the repository root, check the frozen data
+against its manifest.
+{\small\begin{verbatim}
+shasum -a 256 -c data/SHA256SUMS
+\end{verbatim}}
+
+\lead{AI assistance and review disclosure} Gemini 4 Neon XHigh and
+Codex GPT-6.3 Astra High assisted with the constructions, Lean~4
+formalizations, Python verification and preparation of this note.
+Claude Opus 5.5 was unavailable under a 152-hour quota cap.
+Independent verification used two model families. The two blind
+Stage~1 reviewers, \code{rev-gemini-719q} and \code{rev-gemini2-719q},
+both used Gemini 4 XHigh. In the Stage~3 and Stage~5 cross-checks,
+Codex GPT-6.3 Astra High audited the Lean proofs and Gemini 4 XHigh
+audited the Python verifier.
+
+\newpage
+\makeatletter
+\def\@bibitem#1{\@lbibitem[#1]{#1}}
+\let\oldbib\thebibliography
+\renewcommand{\thebibliography}[1]{\oldbib{BhavJain07}\setlength{\itemsep}{3pt}}
+\makeatother
+\begingroup
+\small
+\raggedright
+\bibliographystyle{unsrt}
+\bibliography{erdos719_quad_references}
+\endgroup
+\end{document}

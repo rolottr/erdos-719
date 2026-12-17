@@ -1,0 +1,566 @@
+[
+  {
+    "brute_force_trials": 75,
+    "status": "passed"
+  },
+  {
+    "r": 3,
+    "n": 8,
+    "code": 14,
+    "lower": [
+      20,
+      17,
+      14,
+      12,
+      11,
+      9,
+      8
+    ]
+  },
+  {
+    "file": "opt3_8.json",
+    "n": 8,
+    "r": 3,
+    "e_H": 36,
+    "m_missing": 20,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 36,
+    "C_from_ex": 20,
+    "e_minus_r_nu": 36,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "milp3_8.json",
+    "n": 8,
+    "r": 3,
+    "e_H": 36,
+    "m_missing": 20,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 36,
+    "C_from_ex": 20,
+    "e_minus_r_nu": 36,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sat3_8.json",
+    "n": 8,
+    "r": 3,
+    "e_H": 37,
+    "m_missing": 19,
+    "g": 5,
+    "nu_H": 1,
+    "packing": [
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "ex_r_n": 36,
+    "C_from_ex": 20,
+    "e_minus_r_nu": 34,
+    "slack": 2,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sa3_8.json",
+    "n": 8,
+    "r": 3,
+    "e_H": 37,
+    "m_missing": 19,
+    "g": 3,
+    "nu_H": 1,
+    "packing": [
+      [
+        0,
+        2,
+        6,
+        7
+      ]
+    ],
+    "ex_r_n": 36,
+    "C_from_ex": 20,
+    "e_minus_r_nu": 34,
+    "slack": 2,
+    "violates_erdos_719": false
+  },
+  {
+    "r": 3,
+    "n": 9,
+    "code": 18,
+    "lower": [
+      30,
+      27,
+      24,
+      21,
+      18,
+      17,
+      15,
+      14,
+      12,
+      11,
+      10
+    ]
+  },
+  {
+    "file": "opt3_9.json",
+    "n": 9,
+    "r": 3,
+    "e_H": 54,
+    "m_missing": 30,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 54,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 54,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "milp3_9.json",
+    "n": 9,
+    "r": 3,
+    "e_H": 54,
+    "m_missing": 30,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 54,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 54,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sat3_9.json",
+    "n": 9,
+    "r": 3,
+    "e_H": 55,
+    "m_missing": 29,
+    "g": 3,
+    "nu_H": 1,
+    "packing": [
+      [
+        2,
+        3,
+        6,
+        8
+      ]
+    ],
+    "ex_r_n": 54,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 52,
+    "slack": 2,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sa3_9.json",
+    "n": 9,
+    "r": 3,
+    "e_H": 55,
+    "m_missing": 29,
+    "g": 3,
+    "nu_H": 1,
+    "packing": [
+      [
+        1,
+        3,
+        4,
+        7
+      ]
+    ],
+    "ex_r_n": 54,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 52,
+    "slack": 2,
+    "violates_erdos_719": false
+  },
+  {
+    "r": 4,
+    "n": 9,
+    "code": 18,
+    "lower": [
+      30,
+      26,
+      24,
+      21,
+      20,
+      19,
+      17,
+      16
+    ]
+  },
+  {
+    "file": "opt4_9.json",
+    "n": 9,
+    "r": 4,
+    "e_H": 96,
+    "m_missing": 30,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 96,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 96,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "milp4_9.json",
+    "n": 9,
+    "r": 4,
+    "e_H": 96,
+    "m_missing": 30,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 96,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 96,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sat4_9.json",
+    "n": 9,
+    "r": 4,
+    "e_H": 97,
+    "m_missing": 29,
+    "g": 3,
+    "nu_H": 1,
+    "packing": [
+      [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    ],
+    "ex_r_n": 96,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 93,
+    "slack": 3,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sa4_9.json",
+    "n": 9,
+    "r": 4,
+    "e_H": 97,
+    "m_missing": 29,
+    "g": 3,
+    "nu_H": 1,
+    "packing": [
+      [
+        2,
+        3,
+        5,
+        6,
+        8
+      ]
+    ],
+    "ex_r_n": 96,
+    "C_from_ex": 30,
+    "e_minus_r_nu": 93,
+    "slack": 3,
+    "violates_erdos_719": false
+  },
+  {
+    "r": 5,
+    "n": 10,
+    "code": 30,
+    "lower": [
+      51,
+      46,
+      41,
+      38,
+      37,
+      35,
+      34,
+      33,
+      31,
+      30,
+      28
+    ]
+  },
+  {
+    "file": "opt5_10.json",
+    "n": 10,
+    "r": 5,
+    "e_H": 201,
+    "m_missing": 51,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 201,
+    "C_from_ex": 51,
+    "e_minus_r_nu": 201,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "milp5_10.json",
+    "n": 10,
+    "r": 5,
+    "e_H": 201,
+    "m_missing": 51,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 201,
+    "C_from_ex": 51,
+    "e_minus_r_nu": 201,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sat5_10.json",
+    "n": 10,
+    "r": 5,
+    "e_H": 202,
+    "m_missing": 50,
+    "g": 4,
+    "nu_H": 1,
+    "packing": [
+      [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    ],
+    "ex_r_n": 201,
+    "C_from_ex": 51,
+    "e_minus_r_nu": 197,
+    "slack": 4,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sa5_10.json",
+    "n": 10,
+    "r": 5,
+    "e_H": 202,
+    "m_missing": 50,
+    "g": 4,
+    "nu_H": 1,
+    "packing": [
+      [
+        0,
+        2,
+        3,
+        4,
+        7,
+        8
+      ]
+    ],
+    "ex_r_n": 201,
+    "C_from_ex": 51,
+    "e_minus_r_nu": 197,
+    "slack": 4,
+    "violates_erdos_719": false
+  },
+  {
+    "r": 3,
+    "n": 10,
+    "code": 30,
+    "lower": [
+      45,
+      42,
+      39,
+      36,
+      33,
+      30,
+      27,
+      26,
+      24,
+      23,
+      22,
+      21,
+      19,
+      18,
+      17,
+      15
+    ]
+  },
+  {
+    "file": "opt3_10.json",
+    "n": 10,
+    "r": 3,
+    "e_H": 75,
+    "m_missing": 45,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 75,
+    "C_from_ex": 45,
+    "e_minus_r_nu": 75,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "milp3_10.json",
+    "n": 10,
+    "r": 3,
+    "e_H": 75,
+    "m_missing": 45,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 75,
+    "C_from_ex": 45,
+    "e_minus_r_nu": 75,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sat3_10.json",
+    "n": 10,
+    "r": 3,
+    "e_H": 76,
+    "m_missing": 44,
+    "g": 4,
+    "nu_H": 1,
+    "packing": [
+      [
+        6,
+        7,
+        8,
+        9
+      ]
+    ],
+    "ex_r_n": 75,
+    "C_from_ex": 45,
+    "e_minus_r_nu": 73,
+    "slack": 2,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sa3_10.json",
+    "n": 10,
+    "r": 3,
+    "e_H": 76,
+    "m_missing": 44,
+    "g": 3,
+    "nu_H": 1,
+    "packing": [
+      [
+        0,
+        2,
+        4,
+        8
+      ]
+    ],
+    "ex_r_n": 75,
+    "C_from_ex": 45,
+    "e_minus_r_nu": 73,
+    "slack": 2,
+    "violates_erdos_719": false
+  },
+  {
+    "r": 4,
+    "n": 10,
+    "code": 36,
+    "lower": [
+      50,
+      46,
+      44,
+      42,
+      40,
+      39,
+      37,
+      36,
+      34,
+      33,
+      31,
+      30,
+      28
+    ]
+  },
+  {
+    "file": "opt4_10.json",
+    "n": 10,
+    "r": 4,
+    "e_H": 160,
+    "m_missing": 50,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 160,
+    "C_from_ex": 50,
+    "e_minus_r_nu": 160,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "milp4_10.json",
+    "n": 10,
+    "r": 4,
+    "e_H": 160,
+    "m_missing": 50,
+    "g": 0,
+    "nu_H": 0,
+    "packing": [],
+    "ex_r_n": 160,
+    "C_from_ex": 50,
+    "e_minus_r_nu": 160,
+    "slack": 0,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sat4_10.json",
+    "n": 10,
+    "r": 4,
+    "e_H": 161,
+    "m_missing": 49,
+    "g": 4,
+    "nu_H": 1,
+    "packing": [
+      [
+        0,
+        1,
+        2,
+        5,
+        7
+      ]
+    ],
+    "ex_r_n": 160,
+    "C_from_ex": 50,
+    "e_minus_r_nu": 157,
+    "slack": 3,
+    "violates_erdos_719": false
+  },
+  {
+    "file": "sa4_10.json",
+    "n": 10,
+    "r": 4,
+    "e_H": 161,
+    "m_missing": 49,
+    "g": 4,
+    "nu_H": 1,
+    "packing": [
+      [
+        0,
+        1,
+        2,
+        5,
+        7
+      ]
+    ],
+    "ex_r_n": 160,
+    "C_from_ex": 50,
+    "e_minus_r_nu": 157,
+    "slack": 3,
+    "violates_erdos_719": false
+  }
+]
