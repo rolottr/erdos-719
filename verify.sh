@@ -128,6 +128,13 @@ required = {
     "Erdos719.Coverage.coverage_three_r",
     "Erdos719.erdos_719_r4_n12",
     "Erdos719.Coverage.coverage_three_r_except_r5",
+    "Erdos719.R5N15.priceBound_all",
+    "Erdos719.erdos_719_pure_r5_n15",
+    "Erdos719.erdos_719_r5_le_15",
+    "Erdos719.erdos_719_r5_n13",
+    "Erdos719.erdos_719_r5_n14",
+    "Erdos719.erdos_719_r5_n15",
+    "Erdos719.Coverage.coverage_three_r_all",
 }
 missing = sorted(required - {n for n, _ in rows})
 if missing:

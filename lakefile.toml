@@ -1,5 +1,5 @@
 name = "erdos_719"
-version = "1.0.0"
+version = "2.2.0-lean4.34"
 defaultTargets = ["Erdos719", "Audit"]
 
 [leanOptions]
@@ -14,6 +14,7 @@ rev = "v4.34.1"
 
 [[lean_lib]]
 name = "Erdos719"
+roots = ["Erdos719", "Erdos719.R5Reduction", "Erdos719.R5N15"]
 
 [[lean_lib]]
 name = "Audit"
