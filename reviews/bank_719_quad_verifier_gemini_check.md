@@ -1,9 +1,9 @@
 # Gemini Cross-Audit of `verify_719_quad_bank.py` (`f301c6d`)
 
-- **Auditor:** `agent-d` (`gemini-4-neon-xhigh`, route `native-swarm`)
-- **Audit Target:** `f301c6d5f6f5f5e8a48f5605f49adcba4e20d692:experiments/bank_719_quad/verify_719_quad_bank.py` (`882` lines)
-- **Verified SHA-256:** `d8122eefa7f8b658054f97757f84815aa91d7c6127bdaaee6d48244715bb8fac` (exact match against `f301c6d:experiments/bank_719_quad/SHA256SUMS_c`)
-- **Audit Method:** Clean out-of-tree extraction to `/tmp/audit_719_quad_c` (removed after audit), full line-by-line mathematical & code review, live `--self-test` & `--check` runs, independent adversarial CLI/API tests, and exact `Fraction` empirical identity verification on random `n = 7, 8` 3-graphs.
+- **Auditor:** `review session` (`gemini-4-neon-xhigh`, archived session)
+- **Audit Target:** `f301c6d5f6f5f5e8a48f5605f49adcba4e20d692:verify_719_quad_bank.py` (`882` lines)
+- **Verified SHA-256:** `d8122eefa7f8b658054f97757f84815aa91d7c6127bdaaee6d48244715bb8fac` (exact match against `f301c6d:working files`)
+- **Audit Method:** Clean out-of-tree extraction to `scratch` (removed after audit), full line-by-line mathematical & code review, live `--self-test` & `--check` runs, independent adversarial CLI/API tests, and exact `Fraction` empirical identity verification on random `n = 7, 8` 3-graphs.
 - **Verdict:** **PASS FOR INTEGRATION** (zero soundness defects; one minor optional RFC-8259 hygiene note on `parse_constant` below).
 
 ---
@@ -26,8 +26,8 @@
      - `packing_types`: `[1, 3, 15, 112, 1477, 32660]` (`t = 1..6` pure-stdlib replay).
 
 2. **Direct Witness + Cover CLI Checks:**
-   - `--check experiments/deep_b_719/agent_g_r3/H3_11_1.json --cover experiments/deep_b_719/agent_g_r3/cover3_11.json`: exit `0`, `cover_size = 63`, `cover_slack = 2`, `ex_bound_direction = "lower"`, `certified_by_cover = true`, `consistent_with_cover = true`.
-   - `--check experiments/deep_b_719/agent_g_r3/H3_11_0.json --cover experiments/deep_b_719/agent_g_r3/cover3_11.json`: exit `0`, `cover_slack = 0`, `certified_by_cover = true`.
+   - `--check H3_11_1.json --cover cover3_11.json`: exit `0`, `cover_size = 63`, `cover_slack = 2`, `ex_bound_direction = "lower"`, `certified_by_cover = true`, `consistent_with_cover = true`.
+   - `--check H3_11_0.json --cover cover3_11.json`: exit `0`, `cover_slack = 0`, `certified_by_cover = true`.
 
 3. **Independent Adversarial CLI / API Suite (`10` test groups + `NaN`/`Infinity` checks):**
    - Confirmed clean exit `1` (no tracebacks) on: missing `--check`/`--self-test`, `--self-test --cover`, duplicate JSON keys, extra JSON keys, boolean/float vertices or `ex_r_n`, string/dict/bytes `edges_r`, duplicate edges, repeated vertices inside an edge, out-of-range vertices, invalid cover (incomplete hitting set, duplicate cover block, wrong block size), and inconsistent `ex_r_n < ex_lower_from_cover` when `cost ≤ ex_r_n`.

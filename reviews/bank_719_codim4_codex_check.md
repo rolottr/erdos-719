@@ -1,24 +1,24 @@
 # Bank 719 · independent codimension-four check
 
-17 December 2026 · Agent C · Lean 4.34.1 · worktree base `33b4d82`
+17 December 2026 · review session · Lean 4.34.1 · worktree base `33b4d82`
 
-**Pass.** The proof in `b6b6ec18e2bfa8707ad33ebcb945ed182024d8c8:experiments/deep_b_719/Codim4Draft.lean` proves the exact repository proposition for every `r ≥ 3`. The unified proof in `experiments/bank_719/lean_prep/CodimFourAndCone.lean` proves that proposition and separately handles the graph endpoint. Neither proof depends on numerical covering tables.
+**Pass.** The proof in `b6b6ec18e2bfa8707ad33ebcb945ed182024d8c8:Codim4Draft.lean` proves the exact repository proposition for every `r ≥ 3`. The unified proof in `CodimFourAndCone.lean` proves that proposition and separately handles the graph endpoint. Neither proof depends on numerical covering tables.
 
 ## Source and statement identity
 
 I read the Git object directly. The extracted file had SHA-256 `513098527c62b2a4505b111185c17802a5210d0eda89a19e766c9186a61afe69`. I used the following commands at the repository root.
 
 ```zsh
-export ELAN_HOME=<workspace>/_tools/elan
+export ELAN_HOME=<toolchain>
 export PATH="$ELAN_HOME/bin:$PATH"
-mkdir /tmp/check_719_e
-git show b6b6ec1:experiments/deep_b_719/Codim4Draft.lean > /tmp/check_719_e/Codim4Draft.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true /tmp/check_719_e/Codim4Draft.lean
+mkdir scratch
+git show b6b6ec1:Codim4Draft.lean > scratch/Codim4Draft.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scratch/Codim4Draft.lean
 ```
 
-The original file exited 0 with no diagnostics. I compared the six declaration texts in Section 0 to `formal/Erdos719/Definitions.lean`. Each complete declaration occurs there verbatim, including binders and bodies. They are `Finset.IsUniform`, `Finset.ContainsCompleteHypergraph`, `Finset.IsCompleteHypergraphDecomposition`, `Hypergraph.extremalNumber`, `Hypergraph.cliqueExtremalNumber` and `Erdos719.erdos_719_codim_four_stmt`. Section 0 copies a subset of the module. Documentation and other declarations differ.
+The original file exited 0 with no diagnostics. I compared the six declaration texts in Section 0 to `Erdos719/Definitions.lean`. Each complete declaration occurs there verbatim, including binders and bodies. They are `Finset.IsUniform`, `Finset.ContainsCompleteHypergraph`, `Finset.IsCompleteHypergraphDecomposition`, `Hypergraph.extremalNumber`, `Hypergraph.cliqueExtremalNumber` and `Erdos719.erdos_719_codim_four_stmt`. Section 0 copies a subset of the module. Documentation and other declarations differ.
 
-For an independent type check, I retained the draft from the Section 1 heading through its end, prefixed it with `import formal.Erdos719.Definitions` and appended the following checks. I also ran them on a copy of the complete standalone draft.
+For an independent type check, I retained the draft from the Section 1 heading through its end, prefixed it with `import Erdos719.Definitions` and appended the following checks. I also ran them on a copy of the complete standalone draft.
 
 ```lean
 #check Erdos719.Codim4.erdos_719_codim_four
@@ -62,4 +62,4 @@ The strict unified run exited 0 with no warnings. Its eleven reports all gave `[
 
 A scan excluding comments found zero uses of `sorry`, `admit`, `native_decide`, `decide +kernel` or new axioms in either proof. The draft mentions the first and third terms in its header. Its ordinary decisions check finite design data and small cardinalities. The unified file limits decisions to fixed examples.
 
-I recommend the unified file for promotion after Stage 1 and the `@infra` merge. It already imports the shared definitions and centralizes the bridge. The imported draft is an independent fallback for the original codimension-four target. If its classification is wanted separately, retain the shared import and omit the mirrored Section 0 to avoid redeclarations. I removed the scratch directory with Python `shutil.rmtree`. No promotion or edits to the other worktrees were made.
+I recommend the unified file for promotion after review and integration. It already imports the shared definitions and centralizes the bridge. The imported draft is an independent fallback for the original codimension-four target. If its classification is wanted separately, retain the shared import and omit the mirrored Section 0 to avoid redeclarations. I removed the scratch directory with Python `shutil.rmtree`. No promotion or edits to the other worktrees were made.

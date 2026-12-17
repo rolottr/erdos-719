@@ -1,13 +1,13 @@
 # Adversarial Mathematical & Interface Review: Erdős #719 Codimension 4 and $n \le 2r - 1$ Generalization
 
-**Reviewer:** `rev-gemini2-719` (zero-history independent adversarial review)  
+**Reviewer:** `review session` (zero-history independent adversarial review)
 **Files Audited:**
-- [claim_719_codim4.md](file:///tmp/bank_review_719_gemini2/claim_719_codim4.md)
-- [719_upstream.lean](file:///tmp/bank_review_719_gemini2/719_upstream.lean)
-- [Hypergraph_Finite.lean](file:///tmp/bank_review_719_gemini2/Hypergraph_Finite.lean)
-- [verify_codim4.py](file:///tmp/bank_review_719_gemini2/verify_codim4.py)
+- claim_719_codim4.md
+- 719_upstream.lean
+- Hypergraph_Finite.lean
+- verify_codim4.py
 
-**Independent Verification Script:** [adv_check_2.py](file:///tmp/bank_review_719_gemini2/adv_check_2.py)
+**Independent Verification Script:** adv_check_2.py
 
 ---
 
@@ -15,8 +15,8 @@
 
 | Target | Overall Verdict | Summary |
 |---|---|---|
-| Codimension 4 ($n = r + 4$, $r \ge 3$) | **`SOUND_FOR_CODIM4`** | Every step of the mathematical proof in [claim_719_codim4.md](file:///tmp/bank_review_719_gemini2/claim_719_codim4.md#L1-L32) is rigorous and survives adversarial stress-testing (including $G = \emptyset$, $t = 0$, $s = 0$, composite $n \ge 9$, Fano at $n = 7$, punctured $\mathbb{F}_3^2$ at $n = 8$, complement duality, and zero minimum slack). Two minor Lean-interface caveats noted below (`erdos_719_codim_four_stmt` is not declared in `719_upstream.lean`; `r = 2, n = 6` lies outside $n \ge 7$). |
-| Generalization ($1 \le k \le r - 1$, $n \le 2r - 1$) | **`SOUND_WITH_BOUNDARY_CAVEAT`** | The theorem itself is **true** for all $r \ge 2$ and all $n \le 2r - 1$, and Steps 1–4 are **sound** for $2 \le k \le r - 1$ once $(k-2)$-disjointness is stated without $\mathbb{N}$-truncated `k - 3`. However, the proof text in [claim_719_codim4.md](file:///tmp/bank_review_719_gemini2/claim_719_codim4.md#L34-L42) has concrete boundary/formalization defects at $k = 1$, $k = 2$ (under $\mathbb{N}$ subtraction), and $n \le r$. |
+| Codimension 4 ($n = r + 4$, $r \ge 3$) | **`SOUND_FOR_CODIM4`** | Every step of the mathematical proof in claim_719_codim4.md is rigorous and survives adversarial stress-testing (including $G = \emptyset$, $t = 0$, $s = 0$, composite $n \ge 9$, Fano at $n = 7$, punctured $\mathbb{F}_3^2$ at $n = 8$, complement duality, and zero minimum slack). Two minor Lean-interface caveats noted below (`erdos_719_codim_four_stmt` is not declared in `719_upstream.lean`; `r = 2, n = 6` lies outside $n \ge 7$). |
+| Generalization ($1 \le k \le r - 1$, $n \le 2r - 1$) | **`SOUND_WITH_BOUNDARY_CAVEAT`** | The theorem itself is **true** for all $r \ge 2$ and all $n \le 2r - 1$, and Steps 1–4 are **sound** for $2 \le k \le r - 1$ once $(k-2)$-disjointness is stated without $\mathbb{N}$-truncated `k - 3`. However, the proof text in claim_719_codim4.md has concrete boundary/formalization defects at $k = 1$, $k = 2$ (under $\mathbb{N}$ subtraction), and $n \le r$. |
 | Python Harness (`verify_codim4.py`) | **`SOUND_WITH_BOUNDARY_CAVEAT`** | Core bitmask DFS and duality checks are sound for valid inputs, but `verify_instance` accepts invalid edges with duplicate vertices (e.g. `[0, 0, 1]`), and its docstring claims an $n \le 8$ direct $K_{r+1}^r$-packing enumeration that is not implemented. |
 
 ---
@@ -42,8 +42,8 @@
 ## 3. Detailed Review of Codimension 4 ($n = r + 4$, $r \ge 3$)
 
 ### 3.1 Lean Proposition & Equivalence (`719_upstream.lean` and `Hypergraph_Finite.lean`)
-1. **Symbol check:** [719_upstream.lean](file:///tmp/bank_review_719_gemini2/719_upstream.lean#L50-L84) declares `Erdos719.erdos_719`, `Erdos719.erdos_719.variants.two`, and `Erdos719.erdos_719.variants.codim_le_two`. There is **no** declaration literally named `Erdos719.erdos_719_codim_four_stmt` in `719_upstream.lean` (note [claim_719_codim4.md](file:///tmp/bank_review_719_gemini2/claim_719_codim4.md#L3) refers to `Erdos719.erdos_719_codim_four_stmt` and also mentions `"The sharper finite ratio calculation later uses computation"`, which does not appear in the excerpt).
-2. **Types, coercions, and degeneracy:** In `719_upstream.lean` and [Hypergraph_Finite.lean](file:///tmp/bank_review_719_gemini2/Hypergraph_Finite.lean#L52-L190):
+1. **Symbol check:** 719_upstream.lean declares `Erdos719.erdos_719`, `Erdos719.erdos_719.variants.two`, and `Erdos719.erdos_719.variants.codim_le_two`. There is **no** declaration literally named `Erdos719.erdos_719_codim_four_stmt` in `719_upstream.lean` (note claim_719_codim4.md refers to `Erdos719.erdos_719_codim_four_stmt` and also mentions `"The sharper finite ratio calculation later uses computation"`, which does not appear in the excerpt).
+2. **Types, coercions, and degeneracy:** In `719_upstream.lean` and Hypergraph_Finite.lean:
    - `H : Finset (Finset (Fin n))`, `H.IsUniform r` (`∀ e ∈ H, e.card = r`), `IsCompleteHypergraphDecomposition r D`, and `Hypergraph.cliqueExtremalNumber n r (r + 1)` use `ℕ` cleanly with **zero** natural-number subtractions and no `ℤ`/`ℝ` coercions.
    - For `H = ∅`, `D = ∅` vacuously satisfies `IsCompleteHypergraphDecomposition` and `0 ≤ cliqueExtremalNumber n r (r + 1)`.
    - For any $K_{r+1}^r$-free `H`, `D = H` has `D.card = H.card ≤ cliqueExtremalNumber n r (r + 1)`. Note that `cliqueExtremalNumber n r (r + 1)` always filters a nonempty powerset because `H = ∅` satisfies `¬ ContainsCompleteHypergraph r (r + 1)` whenever `r + 1 ≥ 1` (`S.powersetCard r` is nonempty when `r ≤ r + 1`).
@@ -85,7 +85,7 @@
 
 ## 4. Detailed Review of the Generalization ($1 \le k \le r - 1$, i.e. $n \le 2r - 1$)
 
-While the target inequality $e(H) - r\nu(H) \le \mathrm{ex}_r(n; K_{r+1}^r)$ **holds for all $r \ge 2$ and all $n \le 2r - 1$**, adversarial inspection of [claim_719_codim4.md](file:///tmp/bank_review_719_gemini2/claim_719_codim4.md#L34-L42) found **three boundary/quantifier defects** in the claimed proof text:
+While the target inequality $e(H) - r\nu(H) \le \mathrm{ex}_r(n; K_{r+1}^r)$ **holds for all $r \ge 2$ and all $n \le 2r - 1$**, adversarial inspection of claim_719_codim4.md found **three boundary/quantifier defects** in the claimed proof text:
 
 1. **Unproved boundary $k = 1$ ($n = r + 1$, e.g. `(r=2, k=1)` at $n=3$, `(r=3, k=1)` at $n=4$):**
    - Step 1 states $(k-1)$-subsets pairwise intersecting in at most $k - 3 = -2$ vertices ("no two share a $(k-2)$-set" with $k - 2 = -1$): both set sizes are negative/undefined.

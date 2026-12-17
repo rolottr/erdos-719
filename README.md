@@ -1,10 +1,29 @@
 # Erdős Problem #719: Lean 4 proofs in bounded ranges
 
-Version 2.4.0-lean4.34 (preview). For every fixed natural degree $d$, the decomposition bound holds for all sufficiently large ranks $r$ and every $n \le r^d$. Eight sharper cubic ranges begin at $r = 20$ and four quartic ranges begin at $r = 2500$. At $r \ge 10^6$ the quartic bound is $8n \le r^4$. Lean and Mathlib are pinned to `v4.34.1`.
+Version 2.5.0-lean4.34 (preview). For every fixed natural degree $d$, the decomposition bound holds for all sufficiently large ranks $r$ and every $n \le r^d$. Eight sharper cubic ranges begin at $r = 20$ and four quartic ranges begin at $r = 2500$. At $r \ge 10^6$ the quartic bound is $8n \le r^4$. Lean and Mathlib are pinned to `v4.34.1`.
 
-Release status — **preliminary: statements checked independently, wording review may follow**.
+Release status — **preliminary: statements checked separately, wording review may follow**.
 
 The full problem is open. This repository does not solve it. Section [What is not claimed](#what-is-not-claimed) lists the limits of version 1, and the version 2 section below lists the limits of version 2.
+
+## Changes in 2.5
+
+Lean verifies that every triple system on ten vertices can be partitioned into at most $\mathrm{ex}_3(10,K_4^{(3)})$ parts, each a single triple or the four triples of a tetrahedron. Together with the smaller cases, this proves the bound for every triple system on at most ten vertices. The unrestricted rank-three problem for larger orders and the full problem remain open.
+
+| Lean name | File | Result |
+|---|---|---|
+| `erdos_719_r3_n10` | `TenTheorem.lean` | Decomposition bound for every triple system on ten vertices |
+| `erdos_719_quasipoly_cone` | `QuasiPoly.lean` | For $m\ge3$, $2^{512m}\le r$, and $n\le\lfloor r/4\rfloor^{m+1}$, the decomposition bound holds |
+| `erdos_719_quasipoly` | `QuasiPoly.lean` | Decomposition bound through $n=\lfloor r/4\rfloor^{q+1}$, where $q=\lfloor(\log_2 r)/512\rfloor$ for $r\ge 2^{1536}$ and $q=0$ below that threshold |
+| `quasiPolyExp_linear_log` | `QuasiPoly.lean` | Arithmetic bound $\lfloor\log_2 r\rfloor\le Cq$ above the threshold |
+| `erdos_719_pure_quasipoly` | `QuasiPoly.lean` | Clique-covering inequality $\tau\le r\nu$ in the same range, a supporting lemma for the decomposition theorem |
+
+The nontrivial quasi-polynomial range starts at $r=2^{1536}$. Its ceiling has logarithm $c(\ln r)^2+O(\ln r)$ with $c=1/(512\ln 2)$. Throughout the nontrivial range below about $10^{1.58\times 10^{78}}$, the earlier polynomial-range theorem gives a larger ceiling. The exponents briefly alternate between strict improvement and ties near the crossover.
+
+In the sources examined on 17 December 2026, we found no earlier ten-vertex result in the unrestricted case. The [Edison research dossier](https://github.com/edisonymy/erdos-lean-research) reports a certificate for every nine-vertex system. [Erdős Problem a Day](https://erdosproblemaday.com/report/719), the [Erdős Problems discussion and proof claims](https://www.erdosproblems.com/forum/thread/719/proof-claims), [DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/719.lean), and [the earlier Lean release](https://github.com/rolottr/erdos-719/tree/f7bc893) cover smaller orders or restricted systems. [Yi Yu's deposit](https://zenodo.org/records/24766617) assumes each triple lies in at most two tetrahedra. A [separate research note](https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/erdos-sauer-research.md) reports a bound at multiplicity three.
+
+The Lean 4.34 preview labelled 2.4.0 corresponds to the mathematical content of main 2.3.x. The historical tag `v2.3.1` identifies the registry submission commit `7be9c36`, one commit before the README recorded 2.3.1. The 2.5 tags identify the release commits on both toolchains.
+
 
 ## Changes in 2.3
 
@@ -38,7 +57,7 @@ The following twelve theorems in `Erdos719/SharperCubic.lean` extend the ranges 
 | `erdos_719_cubic_01071_ge_58` | $r \ge 58$ and $100000\,n \le 1071\,r^3$ ($n \le 0.01071\,r^3$) | Lean | added in 2.3 |
 | `erdos_719_cubic_01235_ge_83` | $r \ge 83$ and $100000\,n \le 1235\,r^3$ ($n \le 0.01235\,r^3$) | Lean | added in 2.3 |
 | `erdos_719_cubic_01482_ge_137` | $r \ge 137$ and $100000\,n \le 1482\,r^3$ ($n \le 0.01482\,r^3$) | Lean | added in 2.3 |
-| `erdos_719_cubic_01500_ge_150` | $r \ge 150$ and $100000\,n \le 1500\,r^3$ ($n \le 0.015\,r^3$) | Lean | new for $150 \le r \le 199$ (v2.0.0 `cubic_0154_ge_200` remains stronger on $200 \le r \le 299$) |
+| `erdos_719_cubic_01500_ge_150` | $r \ge 150$ and $100000\,n \le 1500\,r^3$ ($n \le 0.015\,r^3$) | Lean | new for $150 \le r \le 199$ (v2.0.0 `erdos_719_cubic_0154_ge_200` remains stronger on $200 \le r \le 299$) |
 | `erdos_719_cubic_025_ge_300` | $r \ge 300$ and $1000\,n \le 25\,r^3$ ($n \le 0.025\,r^3$) | Lean | added in 2.3 |
 | `erdos_719_cubic_053_ge_500` | $r \ge 500$ and $1000\,n \le 53\,r^3$ ($n \le 0.053\,r^3$) | Lean | added in 2.3 |
 | `erdos_719_cubic_100_ge_1000` | $r \ge 1000$ and $10\,n \le r^3$ ($n \le 0.10\,r^3$) | Lean | added in 2.3 |
@@ -121,7 +140,7 @@ What is new. The comparison is with the prior work listed in [Prior work](#prior
 
 What version 2 does not claim. Erdős Problem #719 remains open: no result here covers all $(r, n)$. Beyond $n \le 3r$, small cases such as $(3, 10..12)$ in Lean, $(4, 13)$ and $(5, 16)$ remain outside the unconditional Lean theorems. The cubic ranges in version 2.3 begin at $r = 20$. The paper arguments behind the new Lean files are not part of this release, and the Python companions used during their development are not included. The Lean kernel is the check for every row above.
 
-Validation. An independent review compiled the version 2.0/2.1 files from the source commits, ran an axiom sweep over every declaration, and checked each headline statement in the kernel against an independently written statement of #719. It found no soundness problem and asked for the presentation fixes applied above (corollaries labelled as such, covering statements not called #719 theorems, credit for the graph case, the exact $n \le 3r$ coverage). A separate validation of the $(4, 12)$ proof checked its statement in the kernel in the same way and found no soundness problem. The version 2.2 rank-five files are audited by `Audit.lean` and `verify.sh` with standard axioms only. An independent review checked the five rank-five statements and the exception-free coverage theorem.
+Validation. Claude Opus 5.5 compiled the version 2.0/2.1 files from the source commits, ran an axiom sweep over every declaration, and checked each headline statement in the kernel against an independently written statement of #719. It found no soundness problem and asked for the presentation fixes applied above (corollaries labelled as such, covering statements not called #719 theorems, credit for the graph case, the exact $n \le 3r$ coverage). A separate validation of the $(4, 12)$ proof checked its statement in the kernel in the same way and found no soundness problem. The version 2.2 rank-five files are audited by `Audit.lean` and `verify.sh` with standard axioms only. Codex (GPT-6) checked the five rank-five statements and the exception-free coverage theorem.
 
 ## The problem
 
@@ -196,14 +215,14 @@ The results come with three kinds of evidence. They are kept apart here and in t
 2. Python checks. The scripts in `scripts/` use only the Python standard library. Some recompute finite facts from scratch (exhaustive enumeration of packing types, exact rational arithmetic on stored certificates). Others replay stored data from `data/`, which checks the arithmetic of that data and not how the data was found.
 3. External or unreplayed inputs. Covering-number lower bounds from the literature and solver logs (SAT and C++ searches) recorded in `data/`. The notes say where these are used. None of them is needed for a Lean result.
 
-The cases $r = 3$, $n \in \{10, 11, 12\}$ fall between classes 1 and 2. Lean proves them only for the packing sizes listed in the conditional table. The remaining packing sizes, $t(H) \in \{4, 5\}$ at $n = 10$, $4 \le t(H) \le 9$ at $n = 11$ and $4 \le t(H) \le 12$ at $n = 12$, are checked by the Python scripts (`scripts/verify_719_ext_bank.py` for $n = 10$, `scripts/verify_719_quad_bank.py` for $n = 11, 12$), not by Lean. With Lean alone, the unconditional results at $r = 3$ end at $n = 9$.
+At rank three the unconditional Lean range extends through ten vertices. At orders eleven and twelve the conditional table gives the Lean ranges. The Python checker handles the remaining packing sizes, four through nine and four through twelve respectively.
 
 ## What is new and what is a first formalisation
 
-This classification compares our results with the prior work listed below (Chen, Yu, Zeraoulia, issue #72, and the classical graph case). It is not based on a full literature search. All results in the tables are new as Lean proofs, except `erdos_719_codim_le_two` and the graph cases, which Chen formalized first.
+This classification compares our results with the prior work listed below (Chen, Yu, Zeraoulia, issue #72, and the classical graph case). It is not based on a full literature search. Chen previously formalized the codimension-two and graph cases. The ten-vertex comparison is described under Changes in 2.5.
 
-- New results, not claimed by anyone before as far as we know: the quadratic range $8(n - 1) \le (r + 1)(r - 2)$, which for large $r$ goes beyond every order $r + c\,r\log r$ claimed in issue #72, and the cases $(4, 8)$, $(5, 9)$, $(4, 10)$, $(4, 11)$ and $(6, 15)$. The cases $(3, 10)$, $(3, 11)$ and $(3, 12)$ are also new, but they are computer-assisted and only partly checked in Lean (see evidence classes).
-- First Lean formalisations of results claimed informally by others: $n = r + 3$ for $r \ge 3$ (issue #72, case $D \le 3$; Yu for $r \ge 4$; Zeraoulia for $(3, 6)$), $n = r + 4$ for $r = 3$ and for $r \ge 6$ (Zeraoulia; Yu and issue #72), $(3, 8)$ and $(3, 9)$ (Zeraoulia), and most of the range $n \le 2r - 1$ (Yu up to $r + 1 + \lfloor r/2 \rfloor$, issue #72 up to $2r - 2$ or $2r - 3$). Within $n \le 2r - 1$ only the top orders are not covered by those informal claims.
+- New results, not claimed by anyone before as far as we know: the quadratic range $8(n - 1) \le (r + 1)(r - 2)$, which for large $r$ goes beyond every order $r + c\,r\log r$ claimed in issue #72, and the cases $(4, 8)$, $(5, 9)$, $(4, 10)$, $(4, 11)$ and $(6, 15)$. The cases $(3, 11)$ and $(3, 12)$ are also new, but they are computer-assisted and only partly checked in Lean (see evidence classes).
+- First Lean formalisations of results claimed informally by others: $n = r + 3$ for $r \ge 3$ (issue #72, case $D \le 3$; Yu for $r \ge 4$; Zeraoulia for $(3, 6)$), $n = r + 4$ for $r = 3$ and for $r \ge 6$ (Zeraoulia; Yu and issue #72), and most of the range $n \le 2r - 1$ (Yu up to $r + 1 + \lfloor r/2 \rfloor$, issue #72 up to $2r - 2$ or $2r - 3$). Within $n \le 2r - 1$ only the top orders are not covered by those informal claims.
 - The linear ranges $n \le 2r$, $n \le 2r + 1$, $40n \le 127r - 393$, $n \le 3r$ for $r \ge 25$, and $1120n + 19263 \le 4047r$: new as explicit bounds that hold for every $r$ in their range, but for all sufficiently large $r$ they lie inside the informal claim $n \le r + c\,r\log r$ of issue #72, whose threshold is not given explicitly.
 - Already known: $n \le r + 2$ (Chen, in Lean), the graph case $r = 2$ (classical, and Chen in Lean), and the lower bounds on $\mathrm{ex}_3$ (Turán's construction; only the formalisation is ours).
 
@@ -213,7 +232,7 @@ This classification compares our results with the prior work listed below (Chen,
 - Version 1 proved the range $n \le 3r$ in Lean only for $r \ge 25$. Version 2.2 extends it to every $r \ge 2$ with no exception (`Coverage.coverage_three_r_all`, see the version 2 section).
 - Version 1 claimed no cubic range. Version 2.3 proves cubic ranges from $r = 20$ and quartic ranges from $r = 2500$.
 - The graph case $r = 2$ for all $n$ (upstream `erdos_719.variants.two`) was not proved in version 1. Version 2 adds an independent formalisation (`erdos_719_two`). It is classical and was formalized first by Chen (see prior work).
-- The cases $(3, 10)$, $(3, 11)$ and $(3, 12)$ are not Lean-checked in full (see evidence classes).
+- The cases $(3, 11)$ and $(3, 12)$ are not Lean-checked in full (see evidence classes).
 - The notes contain statements beyond the Lean tables (for example the range $n \le r \ln r$ for $r \ge 28$ in the quadratic-cone note, which is a real-variable deduction from the quadratic range). Those are paper proofs only.
 
 ## Prior work
@@ -295,12 +314,14 @@ To check the frozen data: `shasum -a 256 -c data/SHA256SUMS`. To rebuild the not
 
 Authored and maintained by Nicolas Fernando Martini (nmartini.dev@gmail.com). The proofs, Lean formalizations, Python checkers and notes were produced with AI assistance (Gemini 4 Neon and Codex GPT-6.3 Astra) and machine-checked in Lean 4. Claude Opus 5.5 assembled this repository from the development tree and adjusted the notes' metadata and paths. Every result in the theorem tables is checked by the Lean kernel with standard axioms only. No independent human review of the Lean source is recorded. The version 2 Lean files were produced in the same way, with AI assistance, and machine-checked in Lean 4.
 
+Codex produced the ten-vertex proof. A separate Codex (GPT-6) session checked its statement. Earlier reports identify their Codex reviewers as GPT-6.3 Astra. Gemini 4 Neon checked the quasi-polynomial statements and their range.
+
 Review history, as recorded in `reviews/`:
 
 - The cone and codimension results and the extended-cone results each had two blind reviews by Gemini 4, Codex audits of the Lean proofs, and Gemini cross-checks of the notes.
 - The quadratic-cone material had its two blind reviews from one model family (Gemini 4), a Codex audit of the Lean proofs, a Gemini review of the Python checker and a Gemini check of the note.
 - All blind reviews so far come from a single model family.
-- An independent validation of this release by Claude is in progress and is not yet recorded here.
+- Claude Opus 5.5 checked the earlier Lean statements and assembled the earlier release.
 
 ## License
 

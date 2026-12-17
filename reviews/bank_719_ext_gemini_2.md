@@ -1,8 +1,8 @@
-# Independent Adversarial Mathematical Review (`/tmp/bank_review_719r2_b/`)
+# Independent Adversarial Mathematical Review (`scratch`)
 
-**Reviewer:** `rev-gemini2-719b` (zero-history blind review)  
-**Scope:** Strictly files inside `/tmp/bank_review_719r2_b/` (`claim_719_general.md`, `719_definitions.lean`, `verify_general_719.py`, and `code/`).  
-**Independent Verification Scripts:** [adv_check_b.py](file:///tmp/bank_review_719r2_b/adv_check_b.py) (exit `0`, `ALL INDEPENDENT CHECKS COMPLETED SUCCESSFULLY`), [adv_check_extra.py](file:///tmp/bank_review_719r2_b/adv_check_extra.py), and [scratch_pure_check.cpp](file:///tmp/bank_review_719r2_b/scratch_pure_check.cpp).
+**Reviewer:** `review session` (zero-history blind review)
+**Scope:** Strictly files inside `scratch` (`claim_719_general.md`, `719_definitions.lean`, `verify_general_719.py`, and `code/`).
+**Independent Verification Scripts:** adv_check_b.py (exit `0`, `ALL INDEPENDENT CHECKS COMPLETED SUCCESSFULLY`), adv_check_extra.py, and scratch_pure_check.cpp.
 
 ---
 
@@ -46,7 +46,7 @@
 ### Component 2: Constant-Weight Codes & Even-$r$ Tutte–Berge Bonus
 
 1. **Explicit constant-weight codes (`n = 8, 9, 10, 11, 12, 15`, lines 34–54):** **SOUND**
-   - Independently verified from scratch in [adv_check_b.py](file:///tmp/bank_review_719r2_b/adv_check_b.py):
+   - Independently verified from scratch in adv_check_b.py:
      - $n=11, w=5$ ($W$ from 6 cyclic starters mod 11): $|W| = 66$, exact $S(4,5,11)$ covering all $\binom{11}{4} = 330$ 4-sets once; pairwise intersections are strictly $\{1,2,3\}$ (no disjoint blocks!), $\rho = 462/66 = 7$.
      - $n=10, w=4$ ($A$, blocks of $W$ through 10 with 10 dropped): $|A| = 30$, exact $S(3,4,10)$, $\rho = 210/30 = 7$; complements give $w=6, d=30, \rho=7$.
      - $n=10, w=5$ ($W_{10}$, blocks of $W$ avoiding 10): $|W_{10}| = 36$, pairwise intersections $\le 3$ (distance $\ge 4$), $\rho = 252/36 = 7$.
@@ -61,11 +61,11 @@
    - **Caveat 2 ("taking all five-sets omitting some point of the triple as $M$"):** Holds under the distributive reading $\{B \in \binom{[n]}{5} : \exists p \in S, p \notin B\}$ (every 5-set not containing the full triple $S$), whereas omitting a single fixed point $p \in S$ produces $\{T : p \in T\}$ instead.
 
 3. **Even-$r$ Tutte–Berge residual parity inequality (lines 79–83):** **SOUND**
-   - In the residual family $\mathcal Q_2$ after stage 3, every $r$-face has multiplicity $\le 2$, so max degree $\le r+1$ and every component $C_i$ of $\mathcal Q_2 - U$ satisfies $1 \le s_i \le (r+2)\alpha_i$ ($\alpha_i \ge 1$).
+   - In the residual family $\mathcal Q_2$ after grouping step 3, every $r$-face has multiplicity $\le 2$, so max degree $\le r+1$ and every component $C_i$ of $\mathcal Q_2 - U$ satisfies $1 \le s_i \le (r+2)\alpha_i$ ($\alpha_i \ge 1$).
    - Check $6\lceil s_i/2\rceil - 2s_i \le (r+4)\alpha_i$ for even $r$:
      - Even $s_i$: LHS $= s_i \le (r+2)\alpha_i \le (r+4)\alpha_i$ (for all $\alpha_i \ge 0$).
      - Odd $s_i$: $s_i \ge 1 \implies \alpha_i \ge 1$; parity of $(r+2)\alpha_i$ (even since $r$ is even) forces $s_i \le (r+2)\alpha_i - 1$, so LHS $= s_i + 3 \le (r+2)\alpha_i + 2 \le (r+4)\alpha_i$ (equality at $s_i = r+1, \alpha_i = 1$).
-     - Exhaustively verified in [adv_check_b.py](file:///tmp/bank_review_719r2_b/adv_check_b.py) for even $r \in [2..58]$, $\alpha \in [0..59]$, all $s \in [0..(r+2)\alpha]$, plus confirmed failure for odd $r$ at $s_i = r+2, \alpha_i = 1$.
+     - Exhaustively verified in adv_check_b.py for even $r \in [2..58]$, $\alpha \in [0..59]$, all $s \in [0..(r+2)\alpha]$, plus confirmed failure for odd $r$ at $s_i = r+2, \alpha_i = 1$.
    - Summing over components gives final-stage cost $\sum_i \lceil s_i/2\rceil \le \frac{g_2 - |U|}{3} + \frac{r+4}{6} t \le \frac{g_2}{3} + \frac{r+4}{6} t$, saving $\frac{r+5}{6}t - \frac{r+4}{6}t = t/6$ in (1) after (2), raising the $\rho$ threshold by $L/6$.
 
 ---
@@ -79,7 +79,7 @@
    - Incidence counting $2(g_i - |P|) = 2\sum_{A\in P} p_A + 2q_i \le \sum_{A\in P} p_A + e(P, \mathcal Q_i \setminus P) \le [(r+1) + (r+1)(i-1)]|P|$ gives $g_i \le (1 + \frac{i(r+1)}{2})t$.
 
 2. **Threshold table $L=3..7$, $40n \le 127r - 393$ ($r \ge 5$), $n \le 2r+1$ ($r \ge 3$), and $r=3..16$ table (lines 69–91):** **SOUND**
-   - Exact fractional thresholds for $L=3..7$ verified identically in [adv_check_b.py](file:///tmp/bank_review_719r2_b/adv_check_b.py): $(5r-5)/2$, $(17r-25)/6$, $(73r-143)/24$, $(63r-157)/20$, $(127r-393)/40$.
+   - Exact fractional thresholds for $L=3..7$ verified identically in adv_check_b.py: $(5r-5)/2$, $(17r-25)/6$, $(73r-143)/24$, $(63r-157)/20$, $(127r-393)/40$.
    - $L = 7$ requires $7 \le r+2 \iff r \ge 5$, matching line 5 (`40n <= 127r - 393` for $r \ge 5$; at $r=5$, gives $n \le 6$, already covered by $n \le 2r$).
    - $n \le 2r + 1$ for all $r \ge 3$: $r=3$ covered to $n=8$ ($X_8$); $r=4$ to $n=9$ ($A_9$); $r=5$ to $n=12$ ($E$); $r=6$ to $n=15$ ($L=3$ even-$r$ gives $\rho \le 13 \ge 165/13$ for $F_{15}$, and $\rho = n$ covers $n \le 13$ directly); $r \ge 7$ covered by $L=3$ with Graham–Sloane ($\rho = n \le (5r-5)/2 \ge 2r+1$).
    - Every entry in the `r = 3..16` table (`8, 9, 12, 15, 15, 19, 21, 25, 31, 43`) verified exact (and optimal over all $3 \le L \le r+2$ with even-$r$ bonus for $r \ge 7$).
@@ -101,7 +101,7 @@
    - At $(3,10)$ ($C \le 45$): $m + 3t \le 44 \implies g \ge (33t - 109)/2 > 7t$ for $t \ge 6$, leaving $t \le 3$ (Small Packing Lemma) and $t \in \{4,5\}$ (`shapes.py` + `pure.cpp`).
 
 3. **Covers, witnesses, and source audits (`covers.py`, `shapes.py`, `pure.cpp`, `coupled.py`, `anneal.cpp`, `verify.py`):** **SOUND_WITH_CAVEAT**
-   - **Verified directly by [adv_check_b.py](file:///tmp/bank_review_719r2_b/adv_check_b.py):**
+   - **Verified directly by adv_check_b.py:**
      - All 6 `cover*.json` are valid covers of sizes `20, 30, 30, 51, 45, 50`.
      - All 24 witness files (`opt`, `milp`, `sat`, `sa` across the 6 cases) are valid, `opt`/`milp` attain $\Delta = 0$, `sat` attains $t=1, m < c, \Delta > 0$, and `sa` matches `(19,1,2)`, `(29,1,2)`, `(29,1,3)`, `(50,1,4)`, `(44,1,2)`, `(49,1,3)` in lines 99–104.
      - `verify.py` passes all 75 brute-force trials and 31 checks cleanly.
@@ -111,9 +111,9 @@
      - `covers.py` audited line-by-line (including the `(10,5,50)` constraints $11 \le d(a,b) \le 12$ and $4 \le d(T) \le 6$, mathematically valid given $C(9,4,3)=25$ and $C(8,3,2)=11$ from `links(9,4,25)` in `cover5_10.txt`).
      - `coupled.py` audited: `comb(n,r-1)*comb(a,2)+a*b == (pairs-b)*comb(a,2)+b*comb(a+1,2)` holds identically; level floors match `verify.py`.
    - **Unreplayable Lower Bounds & Build/Packaging Caveats:**
-     1. **Non-replayability of lower bounds $C(n,k,k-1) \ge c$:** Neither `verify.py` nor `verify_general_719.py` verifies that $C(n,k,k-1) \ge c$. Without `C >= c`, $\min \Delta = 0$ (and $\min \Delta \ge 0$ in `(3,9)`, `(4,10)`, `(3,10)` if one only had an unverified $c$) cannot be certified by stdlib replay. In this environment (`pysat`, `pynauty`, `highspy` missing), `covers.py` and `coupled.py` cannot run. In [adv_check_extra.py](file:///tmp/bank_review_719r2_b/adv_check_extra.py), we independently proved $C(8,3,2) \ge 11$ and $C(7,4,3) \ge 12$, which by Schönheim averaging proves $C(8,5,4) \ge 20$ and $C(9,6,5) \ge 30$; similarly $C(10,6,5) \ge 50$ follows from $C(9,5,4) \ge 30$, whereas $C(9,5,4) \ge 30$, $C(10,7,6) \ge 45$, and $C(10,5,4) \ge 51$ still depend on the unreplayable `covers.py` SAT logs (`cover*.txt`).
-     2. **Non-replayability / macOS build failure of `pure.cpp`:** `p10_*.txt` inputs are not in `code/`, and `code/pure.cpp` fails to compile under macOS `g++` (`libc++`) due to GNU `libstdc++` extensions `_Find_first` and `_Find_next`. To independently verify the `(3,10), t \le 5` step anyway, we compiled and ran our pure-C++20 port [scratch_pure_check.cpp](file:///tmp/bank_review_719r2_b/scratch_pure_check.cpp) on all `1+3+13+73+575 = 665` independently generated types; all 665 closed with `exact=0` (`visits = 49, 551, 10117, 202743, 3071340`).
-     3. **Missing referenced files & broken paths in `claim_719_general.md`:** Referenced artifacts `coupled.txt` (line 154), `checks.json` (lines 156, 165), and `SHA256SUMS_g_r2` (line 166) are absent from `/tmp/bank_review_719r2_b/`, and relative paths mix `../../code/...`, `code/...`, `experiments/deep_b_719/...`, and `author_r2/...`.
+     1. **Non-replayability of lower bounds $C(n,k,k-1) \ge c$:** Neither `verify.py` nor `verify_general_719.py` verifies that $C(n,k,k-1) \ge c$. Without `C >= c`, $\min \Delta = 0$ (and $\min \Delta \ge 0$ in `(3,9)`, `(4,10)`, `(3,10)` if one only had an unverified $c$) cannot be certified by stdlib replay. In this environment (`pysat`, `pynauty`, `highspy` missing), `covers.py` and `coupled.py` cannot run. In adv_check_extra.py, we independently proved $C(8,3,2) \ge 11$ and $C(7,4,3) \ge 12$, which by Schönheim averaging proves $C(8,5,4) \ge 20$ and $C(9,6,5) \ge 30$; similarly $C(10,6,5) \ge 50$ follows from $C(9,5,4) \ge 30$, whereas $C(9,5,4) \ge 30$, $C(10,7,6) \ge 45$, and $C(10,5,4) \ge 51$ still depend on the unreplayable `covers.py` SAT logs (`cover*.txt`).
+     2. **Non-replayability / macOS build failure of `pure.cpp`:** `p10_*.txt` inputs are not in `code/`, and `code/pure.cpp` fails to compile under macOS `g++` (`libc++`) due to GNU `libstdc++` extensions `_Find_first` and `_Find_next`. To independently verify the `(3,10), t \le 5` step anyway, we compiled and ran our pure-C++20 port scratch_pure_check.cpp on all `1+3+13+73+575 = 665` independently generated types; all 665 closed with `exact=0` (`visits = 49, 551, 10117, 202743, 3071340`).
+     3. **Missing referenced files & broken paths in `claim_719_general.md`:** Referenced artifacts `coupled.txt` (line 154), `checks.json` (lines 156, 165), and `SHA256SUMS_g_r2` (line 166) are absent from `scratch`, and relative paths mix `../../code/...`, `code/...`, `...`, and `author_r2/...`.
 
 4. **Defects in `verify_general_719.py`:** **SOUND_WITH_CAVEAT** (core packing & primal–dual isomorphism logic is **SOUND**; interface/validation has defects)
    - **Defect 1 (Trusted `ex_r_n` / unverified extremal bound):** `verify_instance` accepts any integer `0 <= ex_r_n <= comb(n,r)`. Supplying an inflated `ex_r_n` (e.g. `comb(n,r)`) yields `violates_erdos_719 = False` even on counterexamples, while a deflated `ex_r_n` (e.g. `0`) yields `violates_erdos_719 = True` on valid instances.
@@ -127,4 +127,4 @@
 ### Component 5: `719_definitions.lean`
 
 - `IsUniform`, `ContainsCompleteHypergraph`, `IsCompleteHypergraphDecomposition`, `extremalNumber`, `cliqueExtremalNumber`, and `erdos_719_stmt`, `erdos_719_two_stmt`, `erdos_719_codim_le_two_stmt`, `erdos_719_codim_three_stmt`, `erdos_719_codim_four_stmt` cleanly capture the problem statement, and the 6 kernel unit tests/implications are **SOUND**.
-- **Caveat:** As noted in `claim_719_general.md` line 169, no Lean formalization of the analytic/finite theorems (`n <= 2r`, `n <= 2r+1`, `40n <= 127r - 393`, or the 6 finite cases) is present in `/tmp/bank_review_719r2_b/`.
+- **Caveat:** As noted in `claim_719_general.md` line 169, no Lean formalization of the analytic/finite theorems (`n <= 2r`, `n <= 2r+1`, `40n <= 127r - 393`, or the 6 finite cases) is present in `scratch`.

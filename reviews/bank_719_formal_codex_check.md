@@ -1,16 +1,16 @@
-# Bank #719 · Stage 3/5 formal cross-audit
+# Bank #719 · review formal cross-audit
 
-Agent C reviewing @agent-d · 2026-12-17
+review session reviewing review session · 2026-12-17
 
-**PASS for the four Stage 1 targets.** The clean offline build, all strict formal checks, all 24 axiom reports and `bash ./verify.sh` passed. The general König extension is absent. The promoted codimension-four theorem starts at `r = 3`.
+**PASS for the four review targets.** The clean offline build, all strict formal checks, all 24 axiom reports and `bash ./verify.sh` passed. The general König extension is absent. The promoted codimension-four theorem starts at `r = 3`.
 
-**Integration finding for @infra.** The unchanged experimental spec imports the promoted definition and then redeclares it. Its standalone strict check failed with exit 1.
+**Integration finding for the integrator.** The unchanged experimental spec imports the promoted definition and then redeclares it. Its standalone strict check failed with exit 1.
 
 ```text
-experiments/shared_specs/Erdos719ConeDef.lean:23:4: error: `Erdos719.erdos_719_le_two_r_sub_one_stmt` has already been declared
+Erdos719ConeDef.lean:23:4: error: `Erdos719.erdos_719_le_two_r_sub_one_stmt` has already been declared
 ```
 
-This file is outside the Lake roots and the formal import graph. The identity check below passes. If the experimental helpers need to compile after integration, use the definition from `formal.Erdos719.Definitions` and remove the duplicate declaration from the experimental file. Preserve the pinned blob as the comparison reference.
+This file is outside the Lake roots and the formal import graph. The identity check below passes. If the experimental helpers need to compile after integration, use the definition from `Erdos719.Definitions` and remove the duplicate declaration from the experimental file. Preserve the pinned blob as the comparison reference.
 
 ## Revisions and scope
 
@@ -18,54 +18,54 @@ This file is outside the Lake roots and the formal import graph. The identity ch
 |---|---|
 | Promotion | `af2361c75331f8fe87c525548c935edba2271fda` |
 | Pinned main baseline | `41cdff0813d072ad543b999b9739673b907aea89` |
-| Agent C comparison and working HEAD | `d4ffcc7726e887c25e82c69de5bb254908d50113` |
+| review session comparison and working HEAD | `d4ffcc7726e887c25e82c69de5bb254908d50113` |
 | Promotion parent | `e975c96d2f3401cc08b3f772dfdc2e1fad56720d` |
 | Merge base of baseline and promotion | `e44d7a71274265e41196692fa1d60db97b5b9196` |
 
-The local `main` ref resolved to `8b46e15f9fcff7231ea57b9000eb1590e1ede624`. All baseline comparisons use the requested immutable SHA. The two endpoints differ in 23 files across the repository, including unrelated research and #195 history. The promotion commit itself changes the seven requested files and one review. Its parent matches the pinned baseline across `formal/`, `Audit.lean`, `lakefile.toml`, `verify.sh`, the toolchain and the manifest. The scoped endpoint diff passed `git diff --check`.
+The local `main` ref resolved to `8b46e15f9fcff7231ea57b9000eb1590e1ede624`. All baseline comparisons use the requested immutable SHA. The two endpoints differ in 23 files across the repository, including unrelated research and #195 history. The promotion commit itself changes the seven requested files and one review. Its parent matches the pinned baseline across `Lean sources/`, `Audit.lean`, `lakefile.toml`, `verify.sh`, the toolchain and the manifest. The scoped endpoint diff passed `git diff --check`.
 
 ### Git blob IDs (SHA-1)
 
 | Path | Pinned main | Promotion |
 |---|---|---|
-| `formal/Erdos719/Definitions.lean` | `f7b96ed7916240871678915314dd88263d7eb1dc` | `2ac56f8f63065d7f781e438e7abfa4e75302c9fe` |
-| `formal/Erdos719/Lemmas.lean` | — | `9c1ad3adfdb9a796c4a874d7061706631776d41e` |
-| `formal/Erdos719/MainTheorem.lean` | — | `3c8347c3fb4fdd3ac62365777710cbdc2b2c0ce4` |
-| `formal/MainTheorem.lean` | `217222e1ddfa128eacb81938d5f5c9cb7ebbc3a5` | `9bcd0b8768fccc7f5728d850fc47eac735ae5437` |
+| `Erdos719/Definitions.lean` | `f7b96ed7916240871678915314dd88263d7eb1dc` | `2ac56f8f63065d7f781e438e7abfa4e75302c9fe` |
+| `Erdos719/Lemmas.lean` | — | `9c1ad3adfdb9a796c4a874d7061706631776d41e` |
+| `Erdos719/MainTheorem.lean` | — | `3c8347c3fb4fdd3ac62365777710cbdc2b2c0ce4` |
+| `Erdos719/MainTheorem.lean` | `217222e1ddfa128eacb81938d5f5c9cb7ebbc3a5` | `9bcd0b8768fccc7f5728d850fc47eac735ae5437` |
 | `Audit.lean` | `9d3ad17726535f47416a9234bb50c13c274a45e2` | `e548688a915c24030e8d416770a30a6d883c4129` |
 | `lakefile.toml` | `f2414c9945cad54111e6c4b600234a5644c02676` | `31eeeeaadb97df7b29e361f5cbd30283cd4fb145` |
 | `verify.sh` | `f801ad6eeb88b453f3a9d92d6bf9b3e5afa939a8` | `b9fabb998ed1c77ca17503b0ab84d48421589f2b` |
-| `experiments/shared_specs/Erdos719ConeDef.lean` | `bc7f5d8d886fa8db6b68bdf9bb870b807acfb7c3` | `bc7f5d8d886fa8db6b68bdf9bb870b807acfb7c3` |
+| `Erdos719ConeDef.lean` | `bc7f5d8d886fa8db6b68bdf9bb870b807acfb7c3` | `bc7f5d8d886fa8db6b68bdf9bb870b807acfb7c3` |
 | `lean-toolchain` | `ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5` | `ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5` |
 | `lake-manifest.json` | `7d3e35ac8a59ac0cb6e45304b704717a89ea4542` | `7d3e35ac8a59ac0cb6e45304b704717a89ea4542` |
-| `formal/Erdos719/Codim3.lean` | `f96eb153b869cefd6755402953ca3237a901c294` | `f96eb153b869cefd6755402953ca3237a901c294` |
-| `formal/Erdos719/Codim4.lean` | `ed4353af0c50bdc39ca0aa88c4a31596f9b75816` | `ed4353af0c50bdc39ca0aa88c4a31596f9b75816` |
-| `experiments/bank_663/verify_663_witness.py` | `84aa79542cef0fa66dde158db1f261e91a32d4e5` | `84aa79542cef0fa66dde158db1f261e91a32d4e5` |
-| `experiments/deep_a_195/verify_195_bound.py` | `7db75e37cf2c678bbe1134b743374e381c87f40f` | `7db75e37cf2c678bbe1134b743374e381c87f40f` |
-| `experiments/deep_b_719/verify_codim4.py` | `f66657ee9acce7641427800e01ca0162e9593dd9` | `f66657ee9acce7641427800e01ca0162e9593dd9` |
+| `Erdos719/Codim3.lean` | `f96eb153b869cefd6755402953ca3237a901c294` | `f96eb153b869cefd6755402953ca3237a901c294` |
+| `Erdos719/Codim4.lean` | `ed4353af0c50bdc39ca0aa88c4a31596f9b75816` | `ed4353af0c50bdc39ca0aa88c4a31596f9b75816` |
+| `sibling witness checker` | `84aa79542cef0fa66dde158db1f261e91a32d4e5` | `84aa79542cef0fa66dde158db1f261e91a32d4e5` |
+| `sibling bound checker` | `7db75e37cf2c678bbe1134b743374e381c87f40f` | `7db75e37cf2c678bbe1134b743374e381c87f40f` |
+| `verify_codim4.py` | `f66657ee9acce7641427800e01ca0162e9593dd9` | `f66657ee9acce7641427800e01ca0162e9593dd9` |
 
-Agent C’s two comparison files matched their `d4ffcc7` blobs on disk. Both paths are absent from `af2361c`.
+review session’s two comparison files matched their `d4ffcc7` blobs on disk. Both paths are absent from `af2361c`.
 
-| Agent C path | Blob |
+| review session path | Blob |
 |---|---|
-| `experiments/bank_719/lean_prep/CodimFourAndCone.lean` | `b766bc1bf779985e8d5cb54b8264d97c2cd977c9` |
-| `experiments/bank_719/verify_719_bank.py` | `c8a3de7e19cb2cb55075b0d76e785db710117876` |
+| `CodimFourAndCone.lean` | `b766bc1bf779985e8d5cb54b8264d97c2cd977c9` |
+| `verify_719_bank.py` | `c8a3de7e19cb2cb55075b0d76e785db710117876` |
 
 ### Scoped diff and specification identity
 
 ```text
 7	1	Audit.lean
-8	0	formal/Erdos719/Definitions.lean
-739	0	formal/Erdos719/Lemmas.lean
-57	0	formal/Erdos719/MainTheorem.lean
-4	1	formal/MainTheorem.lean
+8	0	Erdos719/Definitions.lean
+739	0	Erdos719/Lemmas.lean
+57	0	Erdos719/MainTheorem.lean
+4	1	Erdos719/MainTheorem.lean
 2	0	lakefile.toml
 13	2	verify.sh
 ```
 
 The only Definitions hunk is `@@ -161,4 +161,12 @@`. Removing lines 164–171 immediately before `end Erdos719` from the 7,673-byte file reproduces all 7,280 baseline bytes. This covers the supporting Finset and Hypergraph definitions, `erdos_719_stmt`, `erdos_719_two_stmt`, `erdos_719_codim_le_two_stmt`, `erdos_719_codim_three_stmt`, `erdos_719_codim_four_stmt`, all three `isCompleteHypergraphDecomposition_{empty,self,triangle}` tests and all three `erdos_719_codim_*_of_erdos_719` implications.
 
-The entire 393-byte insertion, including doc comment and blank line, occurs exactly once at lines 22–29 of the promotion’s `experiments/shared_specs/Erdos719ConeDef.lean`. Its Git blob hash is `bba607d27d24faebb82043a48dfc3c66ce205f43`. The 317-byte declaration alone, including its final LF, hashes to `5f7b38e1c74bc989f6ba7d76606f3476d0922948` in both files. Both use namespace `Erdos719`.
+The entire 393-byte insertion, including doc comment and blank line, occurs exactly once at lines 22–29 of the promotion’s `Erdos719ConeDef.lean`. Its Git blob hash is `bba607d27d24faebb82043a48dfc3c66ce205f43`. The 317-byte declaration alone, including its final LF, hashes to `5f7b38e1c74bc989f6ba7d76606f3476d0922948` in both files. Both use namespace `Erdos719`.
 
 ```lean
 def erdos_719_le_two_r_sub_one_stmt : Prop :=
@@ -78,7 +78,7 @@ def erdos_719_le_two_r_sub_one_stmt : Prop :=
 
 ## Mathematical review
 
-The four declarations in `formal/Erdos719/MainTheorem.lean` directly inhabit the frozen propositions. An additional strict file importing only `formal.MainTheorem` checked all four assignments and the specialization to `r = 2, n ≤ 4`. No extra premises, weakened conclusions or reliance on a proof of the general conjecture appeared. Each result covers every uniform family on the specified vertex set and requires exact coverage, pairwise edge-disjoint pieces of the allowed sizes, and the original extremal bound.
+The four declarations in `Erdos719/MainTheorem.lean` directly inhabit the frozen propositions. An additional strict file importing only `formal.MainTheorem` checked all four assignments and the specialization to `r = 2, n ≤ 4`. No extra premises, weakened conclusions or reliance on a proof of the general conjecture appeared. Each result covers every uniform family on the specified vertex set and requires exact coverage, pairwise edge-disjoint pieces of the allowed sizes, and the original extremal bound.
 
 | Line | Theorem | Type in namespace `Erdos719` | Range |
 |---|---|---|---|
@@ -87,7 +87,7 @@ The four declarations in `formal/Erdos719/MainTheorem.lean` directly inhabit the
 | 43 | `Erdos719.erdos_719_codim_three` | `erdos_719_codim_three_stmt` | `r ≥ 3, n = r + 3` |
 | 52 | `Erdos719.erdos_719_codim_four` | `erdos_719_codim_four_stmt` | `r ≥ 3, n = r + 4` |
 
-### Proof checks in `formal/Erdos719/Lemmas.lean`
+### Proof checks in `Erdos719/Lemmas.lean`
 
 - **Duality and counting (lines 25–407).** For `n = r + k`, let `M` be the complements of missing edges. The uncovered `(k − 1)`-sets `G` correspond exactly to complete `(r + 1)`-vertex blocks. Distinct members A and B of a packing satisfy `card (A ∩ B) + 2 < k`, precisely the condition for disjoint edge sets. This avoids truncated subtraction at `k = 2`. A maximum packing of size `t` gives these blocks plus the remaining individual edges, with `card D + rt = card H`. A cover C of G by at most `rt` many k-sets makes `M ∪ C` cover every `(k − 1)`-set. The resulting clique-free family H′ loses at most `card C` edges. Hence `card D ≤ card H′ ≤ ex` by the defining finite supremum.
 - **Cone (409–524).** Two conflicting sets share exactly `k − 2` vertices. Pair them under their k-element union and recurse, extending any remaining packing individually. This gives `2 card C ≤ card G + t`. Equal sums modulo n exclude a one-vertex exchange, so each residue class is a packing and `card G ≤ nt`. For `2 ≤ k ≤ r − 1`, the inequality `n + 1 ≤ 2r` supplies the needed bound.
@@ -103,27 +103,27 @@ The four declarations in `formal/Erdos719/MainTheorem.lean` directly inhabit the
 | 3 | 8 | 2 | 2 |
 | 4 | 64 | 4 | 4 |
 
-### Stage 1 guard and comparison with Agent C
+### review guard and comparison with review session
 
-**PASS.** I scanned all 18 files in scope, including the empty `formal/.gitkeep`, comments, `Audit.lean`, `lakefile.toml` and `verify.sh`, then reviewed the imports, declarations, matching arguments and arithmetic. Neither `erdos_719_le_two_r` nor `erdos_719_le_two_r_stmt` occurs as a name. The only cone names use `_sub_one`. No Hall/König boundary proof, bipartite matching reduction or experimental Lean import appears. The six lowercase `hall` hits are local hypotheses in #195, #663 and #719. In #719 lines 573 and 592 use the all-sets permutation count. The factor `2 * r` at lines 521–522 bounds `r + k + 1`. The finite equalities `n = 2r` at `(2,4), (3,6), (4,8)` are covered individually by the cleared codimension results.
+**PASS.** I scanned all 18 files in scope, including the empty `Lean sources/.gitkeep`, comments, `Audit.lean`, `lakefile.toml` and `verify.sh`, then reviewed the imports, declarations, matching arguments and arithmetic. Neither `erdos_719_le_two_r` nor `erdos_719_le_two_r_stmt` occurs as a name. The only cone names use `_sub_one`. No Hall/König boundary proof, bipartite matching reduction or experimental Lean import appears. The six lowercase `hall` hits are local hypotheses in #195, #663 and #719. In #719 lines 573 and 592 use the all-sets permutation count. The factor `2 * r` at lines 521–522 bounds `r + k + 1`. The finite equalities `n = 2r` at `(2,4), (3,6), (4,8)` are covered individually by the cleared codimension results.
 
-Agent C’s `CodimFourAndCone.lean` puts the bridge, `pieces`, direct witness `H ∖ complHypergraph C`, and `*_proved` results in `Erdos719.Codim4Cone`. The promotion separates `Erdos719Prep` helpers from the public `Erdos719` results, specializes the bridge to `Fin (r + k)`, and constructs the equivalent comparison family via `M ∪ C`. The cone proof handles `k = 2` with the general residue bound when eligible. Low codimension has its own proof including `(2,4)`.
+review session’s `CodimFourAndCone.lean` puts the bridge, `pieces`, direct witness `H ∖ complHypergraph C`, and `*_proved` results in `Erdos719.Codim4Cone`. The promotion separates `Erdos719Prep` helpers from the public `Erdos719` results, specializes the bridge to `Fin (r + k)`, and constructs the equivalent comparison family via `M ∪ C`. The cone proof handles `k = 2` with the general residue bound when eligible. Low codimension has its own proof including `(2,4)`.
 
-Of the two implementations, only Agent C’s includes the six-vertex graph proof (lines 645–729). It uses the nine cross edges of `K₃,₃` as a lower bound, `4 card H ≤ card G + 40`, averaging a Pasch packing and `graph_six` to prove `erdos_719_codim_four_all_r_ge_2`. Neither this result nor `erdos_719_codim_four_all_stmt` is promoted. The latter is a proposition in the shared spec. Keep the public codimension-four claim at `r ≥ 3` for this revision.
+Of the two implementations, only review session’s includes the six-vertex graph proof (lines 645–729). It uses the nine cross edges of `K₃,₃` as a lower bound, `4 card H ≤ card G + 40`, averaging a Pasch packing and `graph_six` to prove `erdos_719_codim_four_all_r_ge_2`. Neither this result nor `erdos_719_codim_four_all_stmt` is promoted. The latter is a proposition in the shared spec. Keep the public codimension-four claim at `r ≥ 3` for this revision.
 
-The top-level aggregator imports `formal.Erdos719.MainTheorem` and retains #663 and sanity. Lake adds the two new #719 roots to `formal` and keeps default targets `formal` and `Audit`. The unchanged `Codim3` and `Codim4` modules still prove only `True` stubs. The real proofs are independent of them. `Audit.lean` adds the cone proposition check and four axiom queries. The verifier requires those four names and the #663 disproof. I separately matched all 24 output rows in source order.
+The top-level aggregator imports `Erdos719.MainTheorem` and retains #663 and sanity. Lake adds the two new #719 roots to `formal` and keeps default targets `formal` and `Audit`. The unchanged `Codim3` and `Codim4` modules still prove only `True` stubs. The real proofs are independent of them. `Audit.lean` adds the cone proposition check and four axiom queries. The verifier requires those four names and the #663 disproof. I separately matched all 24 output rows in source order.
 
 ## Execution evidence
 
-I extracted `git archive af2361c75331f8fe87c525548c935edba2271fda` with tar into a fresh `/tmp/check_719_formal` (tree `10360713db05d6fefa9a0d4f7ad16e6d82091f99`). After testing, all 783 archived files still matched their Git blob IDs. No project build directory existed at the start.
+I extracted `git archive af2361c75331f8fe87c525548c935edba2271fda` with tar into a fresh `scratch` (tree `10360713db05d6fefa9a0d4f7ad16e6d82091f99`). After testing, all 783 archived files still matched their Git blob IDs. No project build directory existed at the start.
 
 ```sh
-export ELAN_HOME=<workspace>/_tools/elan
+export ELAN_HOME=<toolchain>
 export PATH="$ELAN_HOME/bin:$PATH"
 export PYTHONDONTWRITEBYTECODE=1
 ```
 
-The `.lake/packages` symlink resolved to `<workspace>/infra/.lake/packages`. All nine dependency HEADs matched the manifest, including mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. I ran Lake, Lean and verification under macOS `sandbox-exec` with the following profile. The mathlib source was readable and `os.access('.lake/packages', os.W_OK)` was false.
+The `.lake/packages` symlink resolved to `<packages>`. All nine dependency HEADs matched the manifest, including mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. I ran Lake, Lean and verification under macOS `sandbox-exec` with the following profile. The mathlib source was readable and `os.access('.lake/packages', os.W_OK)` was false.
 
 ```text
 (version 1)(allow default)(deny network*)(deny file-write* (subpath "<workspace>"))
@@ -137,13 +137,13 @@ I ran `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningA
 
 ```text
 FILE  EXIT  OUTPUT_LINES
-formal/Erdos719/Definitions.lean 0        0
-formal/Erdos719/Lemmas.lean 0        0
-formal/Erdos719/MainTheorem.lean 0        0
-formal/MainTheorem.lean 0        0
+Erdos719/Definitions.lean 0        0
+Erdos719/Lemmas.lean 0        0
+Erdos719/MainTheorem.lean 0        0
+Erdos719/MainTheorem.lean 0        0
 Audit.lean 0       24
-formal/Erdos719/Codim3.lean 0        0
-formal/Erdos719/Codim4.lean 0        0
+Erdos719/Codim3.lean 0        0
+Erdos719/Codim4.lean 0        0
 ```
 
 After stripping nested Lean block comments and line comments from all 14 formal Lean files and `Audit.lean`, the independent scan found zero occurrences of each of `sorry`, `admit`, `native_decide`, `decide +kernel` (including whitespace variants), `unsafe`, `axiom`, `sorryAx`, `Lean.ofReduceBool` and `Lean.trustCompiler`. This scan goes beyond the four source patterns in `verify.sh`.
@@ -155,21 +155,21 @@ All 24 unique axiom reports matched the 24 queries. Seventeen use the full allow
 `bash ./verify.sh` exited 0 with `VERIFY_OK`. A separate `bash -x ./verify.sh` rerun also exited 0 and `cmp` confirmed identical stdout. The following trace lines show the actual Lean and Python checks in order. The two stdin invocations are the source scan and the audit parser. Temporary log handling is omitted here.
 
 ```text
-+ /usr/bin/python3 -
++ python3 -
 + lake build
 + lake env lean Audit.lean
-+ /usr/bin/python3 - /var/folders/nc/9vswhd9d7fb0z6n485clq7qh0000gn/T/tmp.hkGNuob0G7
-+ /usr/bin/python3 experiments/bank_663/verify_663_witness.py
-+ /usr/bin/python3 experiments/deep_a_195/verify_195_bound.py
-+ '[' -f experiments/bank_719/verify_719_bank.py ']'
-+ /usr/bin/python3 experiments/deep_b_719/verify_codim4.py --self-test
++ python3 - scratch
++ python3 sibling witness checker
++ python3 sibling bound checker
++ '[' -f verify_719_bank.py ']'
++ python3 verify_codim4.py --self-test
 ```
 
-The #663 selector chose the bank root script. The #195 verifier prints the banner `r3_verify_dual.py`. **The optional bank #719 self-test did not run.** Lines 84–86 skip the missing file in this snapshot. Agent C has it at `d4ffcc7`. The only #719 Python verifier run by the script was the deep-B codimension-four self-test (16 duality trials on 7 and 8 vertices). Recheck the conditional branch once the bank verifier is present in the integration tree.
+The #663 selector chose the bank root script. The #195 verifier prints the banner `r3_verify_dual.py`. **The optional bank #719 self-test did not run.** Lines 84–86 skip the missing file in this snapshot. review session has it at `d4ffcc7`. The only #719 Python verifier run by the script was the earlier codimension-four self-test (16 duality trials on 7 and 8 vertices). Recheck the conditional branch once the bank verifier is present in the integration tree.
 
 ### Cleanup
 
-I removed the snapshot with `shutil.rmtree('/tmp/check_719_formal')` and verified `os.path.lexists` returned false. The worktree remained at the Agent C SHA. No `__pycache__` or `.aux` files remained in it. The only new path is `reviews/bank_719_formal_codex_check.md`. No commit or push was made.
+I removed the snapshot with `shutil.rmtree('scratch')` and verified `os.path.lexists` returned false. The worktree remained at the review session SHA. No `__pycache__` or `.aux` files remained in it. The only new path is `reviews/bank_719_formal_codex_check.md`. No commit or push was made.
 
 ## Appendix A · Strict Audit.lean output, verbatim
 
@@ -207,7 +207,7 @@ SHA-256 `31c6601b05488157193e0d5e3b9ef1311be16a5bba384c1207eb9175428fa750` · 2,
 SHA-256 `45ab1e52fd16af7f561d80503b9e4543e9af78854c69ae32fec893f5db6ce15e` · 13,803 bytes
 
 ```text
-== 1. Source scan (formal/, Audit.lean) ==
+== 1. Source scan (Lean sources/, Audit.lean) ==
 source scan OK (15 files: no sorry/admit/native_decide/axiom)
 == 2. lake build ==
 ℹ [8939/8940] Replayed Audit

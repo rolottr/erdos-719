@@ -1,14 +1,14 @@
 # Bank #719 · Deliverable #3 formal cross-audit
 
-Agent C reviewing @agent-d’s Stage 3 promotion · 2026-12-17
+review session reviewing review session’s review promotion · 2026-12-17
 
 **PASS for the formal promotion at `b1f6e4f`.** The three frozen statements match the pinned text byte for byte. All six new public results and the earlier theorems check through `formal.MainTheorem`. All ten strict Lean runs, 30 axiom checks, 38 shared-spec checksums and the offline build passed. `bash ./verify.sh` exited 0 with `VERIFY_OK`. I found no proof defect or Deliverable #4 leakage.
 
 Three details matter for interpreting the result.
 
 - **File layout.** The insertion precedes the closing `end Erdos719`. The original 171-line prefix and the closing line are each unchanged. A literal whole-file `new.startswith(old)` test returns false. Removing the single inserted block recovers the complete original blob.
-- **Documentation only.** The inherited crossover comment in `experiments/shared_specs/Erdos719TwoRDef.lean:117–118` overstates strict inclusion at `r = 10`. Both integer bounds give `n ≤ 21` there, since `⌊877/40⌋ = 21`. Inclusion holds from 10, and the first extra integer `2r + 2` fits when `47r ≥ 473`, from 11. The theorem below the comment proves the valid inclusion.
-- **Integration.** The extended Python verifier exists on Agent C and is absent from the promotion. The script’s file guard skipped it. @infra’s combined run after merging both branches remains outstanding.
+- **Documentation only.** The inherited crossover comment in `Erdos719TwoRDef.lean:117–118` overstates strict inclusion at `r = 10`. Both integer bounds give `n ≤ 21` there, since `⌊877/40⌋ = 21`. Inclusion holds from 10, and the first extra integer `2r + 2` fits when `47r ≥ 473`, from 11. The theorem below the comment proves the valid inclusion.
+- **Integration.** The extended Python verifier exists on review session and is absent from the promotion. The script’s file guard skipped it. the integrator’s combined run after merging both branches remains outstanding.
 
 ## Revision and source identity
 
@@ -18,42 +18,42 @@ Three details matter for interpreting the result.
 | Promotion | `b1f6e4ffee5699c2d585038d4a6ea7b01e3bb71c` |
 | Promotion tree | `a08a574a803546d959c5590b1141e05f1b2c5c23` |
 | Promotion parent | `2cd8999564fea163789f4ea88ee00deb2ebbc21c` |
-| Agent C comparison and working HEAD | `7805c68a463180b4a2f5743b4983d0a09f98c393` |
+| review session comparison and working HEAD | `7805c68a463180b4a2f5743b4983d0a09f98c393` |
 | Local `main` when inspected | `b5facc30b5720bdde83be227ff0ab2c6d127f9da` |
 
-I used the pinned baseline throughout. The endpoint diff changes 14 paths, including five earlier experimental files under `experiments/bank_719_ext/`. The promotion itself changes exactly the first nine paths below. Its parent agrees with the baseline on every path in the table. The scoped `git diff --check` passed. I compared the archived bytes of all 933 tracked paths with their Git blob IDs after the runs.
+I used the pinned baseline throughout. The endpoint diff changes 14 paths, including five earlier experimental files under `working files`. The promotion itself changes exactly the first nine paths below. Its parent agrees with the baseline on every path in the table. The scoped `git diff --check` passed. I compared the archived bytes of all 933 tracked paths with their Git blob IDs after the runs.
 
 ### Git blob IDs (SHA-1)
 
 | Path | Pinned baseline | Promotion |
 |---|---|---|
 | `Audit.lean` | `e548688a915c24030e8d416770a30a6d883c4129` | `ff790b27bde02e3191e09ba449745070f183c354` |
-| `experiments/shared_specs/Erdos719TwoRDef.lean` | `cd08435af12f2cd88390d8aaabaaea974b29abf7` | `902407430c65e249f1e0b1a509e76a8d3357a7aa` |
-| `experiments/shared_specs/SHA256SUMS` | `e4eea350be07ea23d8493660c0520fa4858f5c83` | `490e91b63ae2f3decb5d963ada7b80d6ce5a42d0` |
-| `formal/Erdos719/Definitions.lean` | `2ac56f8f63065d7f781e438e7abfa4e75302c9fe` | `156bb31d4c6e1fbdc2567740e9d45804763220dd` |
-| `formal/Erdos719/ExtendedCone.lean` | absent | `cd6289c38ed310a6ea9de975c4872b49d6f0ff62` |
-| `formal/Erdos719/MainTheorem.lean` | `3c8347c3fb4fdd3ac62365777710cbdc2b2c0ce4` | `c400e51e2139e95096b093499169d01c20bd22bd` |
-| `formal/MainTheorem.lean` | `9bcd0b8768fccc7f5728d850fc47eac735ae5437` | `0030319b51501d0b12cfedb3d8deceac254a3d0c` |
+| `Erdos719TwoRDef.lean` | `cd08435af12f2cd88390d8aaabaaea974b29abf7` | `902407430c65e249f1e0b1a509e76a8d3357a7aa` |
+| `working files` | `e4eea350be07ea23d8493660c0520fa4858f5c83` | `490e91b63ae2f3decb5d963ada7b80d6ce5a42d0` |
+| `Erdos719/Definitions.lean` | `2ac56f8f63065d7f781e438e7abfa4e75302c9fe` | `156bb31d4c6e1fbdc2567740e9d45804763220dd` |
+| `Erdos719/ExtendedCone.lean` | absent | `cd6289c38ed310a6ea9de975c4872b49d6f0ff62` |
+| `Erdos719/MainTheorem.lean` | `3c8347c3fb4fdd3ac62365777710cbdc2b2c0ce4` | `c400e51e2139e95096b093499169d01c20bd22bd` |
+| `Erdos719/MainTheorem.lean` | `9bcd0b8768fccc7f5728d850fc47eac735ae5437` | `0030319b51501d0b12cfedb3d8deceac254a3d0c` |
 | `lakefile.toml` | `31eeeeaadb97df7b29e361f5cbd30283cd4fb145` | `5ff20360bac1f0a258bb553e8f177ded0ce17144` |
 | `verify.sh` | `b9fabb998ed1c77ca17503b0ab84d48421589f2b` | `1e919b78476d9f55e67f3089d527294464eda1c2` |
-| `formal/Erdos719/Lemmas.lean` | `9c1ad3adfdb9a796c4a874d7061706631776d41e` | `9c1ad3adfdb9a796c4a874d7061706631776d41e` |
+| `Erdos719/Lemmas.lean` | `9c1ad3adfdb9a796c4a874d7061706631776d41e` | `9c1ad3adfdb9a796c4a874d7061706631776d41e` |
 | `lean-toolchain` | `ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5` | `ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5` |
 | `lake-manifest.json` | `7d3e35ac8a59ac0cb6e45304b704717a89ea4542` | `7d3e35ac8a59ac0cb6e45304b704717a89ea4542` |
-| `experiments/shared_specs/Erdos719ConeDef.lean` | `8ef38d631f0a0d75f6b160d1532bc0406fb5683c` | `8ef38d631f0a0d75f6b160d1532bc0406fb5683c` |
-| `experiments/shared_specs/Erdos719HeavyConeDef.lean` | `7f99209b8fa570f46d5533012019062c7289ef12` | `7f99209b8fa570f46d5533012019062c7289ef12` |
-| `experiments/shared_specs/Erdos719QuadraticDef.lean` | `67d530cd7b8fc11273ddc4de0b773ad774a14df2` | `67d530cd7b8fc11273ddc4de0b773ad774a14df2` |
-| `experiments/deep_b_719/agent_g_r2/orbit15.txt` | `c5c623a6e3d024bfc502f7c16263aa6062c9819b` | `c5c623a6e3d024bfc502f7c16263aa6062c9819b` |
+| `Erdos719ConeDef.lean` | `8ef38d631f0a0d75f6b160d1532bc0406fb5683c` | `8ef38d631f0a0d75f6b160d1532bc0406fb5683c` |
+| `Erdos719HeavyConeDef.lean` | `7f99209b8fa570f46d5533012019062c7289ef12` | `7f99209b8fa570f46d5533012019062c7289ef12` |
+| `Erdos719QuadraticDef.lean` | `67d530cd7b8fc11273ddc4de0b773ad774a14df2` | `67d530cd7b8fc11273ddc4de0b773ad774a14df2` |
+| `orbit15.txt` | `c5c623a6e3d024bfc502f7c16263aa6062c9819b` | `c5c623a6e3d024bfc502f7c16263aa6062c9819b` |
 
-Both comparison files under `experiments/bank_719_ext/` matched their Agent C blobs on disk and were absent from the promotion.
+Both comparison files under `working files` matched their review session blobs on disk and were absent from the promotion.
 
-| Agent C file | Git blob |
+| review session file | Git blob |
 |---|---|
 | `LinearConeProof.lean` | `0fccf16e2de29c458224e19962e3ab19ecb5f0e1` |
 | `verify_719_ext_bank.py` | `9529ffb8e3c20937af321dcab9de541f9b3eb466` |
 
-## Definition integrity and Stage 1 scope
+## Definition integrity and review scope
 
-`git diff 1e7b531 b1f6e4f -- formal/Erdos719/Definitions.lean` has one hunk, 24 insertions and zero deletions. The exact byte test was `new == old[:-13] + block + old[-13:]`. The suffix is `b'end Erdos719\n'`. I obtained `block` from lines 21–44 of the **baseline** `experiments/shared_specs/Erdos719TwoRDef.lean`, including docstrings and blank lines. It occupies lines 172–195 in the promotion. No whitespace normalization or reformatting was involved.
+`git diff 1e7b531 b1f6e4f -- Erdos719/Definitions.lean` has one hunk, 24 insertions and zero deletions. The exact byte test was `new == old[:-13] + block + old[-13:]`. The suffix is `b'end Erdos719\n'`. I obtained `block` from lines 21–44 of the **baseline** `Erdos719TwoRDef.lean`, including docstrings and blank lines. It occupies lines 172–195 in the promotion. No whitespace normalization or reformatting was involved.
 
 | Byte sequence | Bytes | SHA-256 |
 |---|---:|---|
@@ -70,22 +70,22 @@ The entire addition consists of these definitions in `Erdos719`. The byte counts
 | `erdos_719_le_two_r_add_one_stmt` | `3 ≤ r`, `n ≤ 2*r+1` | 317 | identical, `rfl` |
 | `erdos_719_linear_127_40_stmt` | `5 ≤ r`, `40*n ≤ 127*r-393` | 323 | identical, `rfl` |
 
-The new mirror imports only `formal.Erdos719.Definitions`. Its definitions and implication helpers live in `namespace Erdos719.SharedSpecCheck`. Each of the three equality examples explicitly names the promoted right-hand side and closes by `rfl`. This avoids duplicate declarations. The sole `SHA256SUMS` change replaces the TwoR digest `daaa55350caef20c76d80bc7f05477adba53697b432424e227dfccdae30ebb7e` with `b8120d8cc4c63084d199b32fc8ebb53f25ed964a6e2f88f916403136e5897487`. Running `(cd experiments/shared_specs && shasum -a 256 -c SHA256SUMS)` returned 0 with **38/38 OK**.
+The new mirror imports only `Erdos719.Definitions`. Its definitions and implication helpers live in `namespace Erdos719.SharedSpecCheck`. Each of the three equality examples explicitly names the promoted right-hand side and closes by `rfl`. This avoids duplicate declarations. The sole `SHA256SUMS` change replaces the TwoR digest `daaa55350caef20c76d80bc7f05477adba53697b432424e227dfccdae30ebb7e` with `b8120d8cc4c63084d199b32fc8ebb53f25ed964a6e2f88f916403136e5897487`. Running `(cd working files && shasum -a 256 -c SHA256SUMS)` returned 0 with **38/38 OK**.
 
-**Stage 1 guard passed.** I scanned all 19 files including `formal/.gitkeep`, the 15 formal Lean sources, `Audit.lean`, `lakefile.toml` and `verify.sh`, retaining comments and checking whitespace-independent forms. There were zero occurrences of `erdos_719_linear_4047_1120_stmt`, `erdos_719_quadratic_cone_stmt`, `erdos_719_three_r_ge_25_stmt` or `erdos_719_codim_four_all_stmt`. I also checked stems, coefficients `1120`, `19263`, `4047`, the factored and squared quadratic expressions, `8(n-1)`, the `r ≥ 25` and `n ≤ 3r` specialization, imports and public theorem ranges. The only broad “quadratic” hit was the unchanged `Real.quadratic_le_exp_of_nonneg` in `formal/Erdos663/Lemmas.lean:508`. Codimension four still requires `r ≥ 3`.
+**review guard passed.** I scanned all 19 files including `Lean sources/.gitkeep`, the 15 formal Lean sources, `Audit.lean`, `lakefile.toml` and `verify.sh`, retaining comments and checking whitespace-independent forms. There were zero occurrences of `erdos_719_linear_4047_1120_stmt`, `erdos_719_quadratic_cone_stmt`, `erdos_719_three_r_ge_25_stmt` or `erdos_719_codim_four_all_stmt`. I also checked stems, coefficients `1120`, `19263`, `4047`, the factored and squared quadratic expressions, `8(n-1)`, the `r ≥ 25` and `n ≤ 3r` specialization, imports and public theorem ranges. The only broad “quadratic” hit was the unchanged `Real.quadratic_le_exp_of_nonneg` in `a sibling lemma file:508`. Codimension four still requires `r ≥ 3`.
 
-Lake adds only the `formal.Erdos719.ExtendedCone` root. The #719 main module imports it and exports six wrappers. The top-level aggregator already imported the #719 main module, so only its documentation changes. `Audit.lean` adds three proposition checks and six axiom queries. `verify.sh` adds the six required names and a conditional Python self-test. No formal import reaches the experimental specs. The standalone heavy and quadratic checks below exercise experimental files only.
+Lake adds only the `Erdos719.ExtendedCone` root. The #719 main module imports it and exports six wrappers. The top-level aggregator already imported the #719 main module, so only its documentation changes. `Audit.lean` adds three proposition checks and six axiom queries. `verify.sh` adds the six required names and a conditional Python self-test. No formal import reaches the experimental specs. The standalone heavy and quadratic checks below exercise experimental files only.
 
 ## Isolated build and strict checks
 
-I extracted `git archive b1f6e4ffee5699c2d585038d4a6ea7b01e3bb71c` with tar into a fresh `/tmp/check_719_ext_formal`. The only pre-existing Lake entry there was the requested `.lake/packages` symlink to `<workspace>/infra/.lake/packages`. All nine dependency HEADs matched `lake-manifest.json`, including mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. Lake, Lean and the script ran under `sandbox-exec` with the following profile. A read-access probe on Mathlib succeeded and a write-access probe on the package directory returned false.
+I extracted `git archive b1f6e4ffee5699c2d585038d4a6ea7b01e3bb71c` with tar into a fresh `scratch`. The only pre-existing Lake entry there was the requested `.lake/packages` symlink to `<packages>`. All nine dependency HEADs matched `lake-manifest.json`, including mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. Lake, Lean and the script ran under `sandbox-exec` with the following profile. A read-access probe on Mathlib succeeded and a write-access probe on the package directory returned false.
 
 ```text
 (version 1)(allow default)(deny network*)(deny file-write* (subpath "<workspace>"))
 ```
 
 ```sh
-export ELAN_HOME=<workspace>/_tools/elan
+export ELAN_HOME=<toolchain>
 export PATH="$ELAN_HOME/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 TMPDIR="$PWD/.checks/"
 lake build
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true FILE
@@ -95,16 +95,16 @@ Lean 4.34.1, arm64-apple-darwin24.6.0, commit `5045d0056413266e57c625dcd7c365b10
 
 | FILE | Exit | Warnings | Output |
 |---|---:|---:|---|
-| `formal/Erdos719/Definitions.lean` | 0 | 0 | empty |
-| `formal/Erdos719/Lemmas.lean` | 0 | 0 | empty |
-| `formal/Erdos719/ExtendedCone.lean` | 0 | 0 | empty |
-| `formal/Erdos719/MainTheorem.lean` | 0 | 0 | empty |
-| `formal/MainTheorem.lean` | 0 | 0 | empty |
+| `Erdos719/Definitions.lean` | 0 | 0 | empty |
+| `Erdos719/Lemmas.lean` | 0 | 0 | empty |
+| `Erdos719/ExtendedCone.lean` | 0 | 0 | empty |
+| `Erdos719/MainTheorem.lean` | 0 | 0 | empty |
+| `Erdos719/MainTheorem.lean` | 0 | 0 | empty |
 | `Audit.lean` | 0 | 0 | 30 rows |
-| `experiments/shared_specs/Erdos719TwoRDef.lean` | 0 | 0 | empty |
-| `experiments/shared_specs/Erdos719ConeDef.lean` | 0 | 0 | empty |
-| `experiments/shared_specs/Erdos719HeavyConeDef.lean` | 0 | 0 | empty |
-| `experiments/shared_specs/Erdos719QuadraticDef.lean` | 0 | 0 | empty |
+| `Erdos719TwoRDef.lean` | 0 | 0 | empty |
+| `Erdos719ConeDef.lean` | 0 | 0 | empty |
+| `Erdos719HeavyConeDef.lean` | 0 | 0 | empty |
+| `Erdos719QuadraticDef.lean` | 0 | 0 | empty |
 
 **Independent source scan.** I stripped nested Lean block comments and line comments while respecting quoted strings across the 15 formal `.lean` files and `Audit.lean`. Zero hits for `sorry`, `admit`, `native_decide`, `decide +kernel`, `axiom`, `unsafe`, `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`. The scan allowed variable whitespace around `+` and qualified-name dots.
 
@@ -114,7 +114,7 @@ Lean 4.34.1, arm64-apple-darwin24.6.0, commit `5045d0056413266e57c625dcd7c365b10
 
 ## Mathematical review
 
-Line references in this section refer to `formal/Erdos719/ExtendedCone.lean`. I traced the public wrappers in `formal/Erdos719/MainTheorem.lean` through both namespaces and the unchanged decomposition bridge.
+Line references in this section refer to `Erdos719/ExtendedCone.lean`. I traced the public wrappers in `Erdos719/MainTheorem.lean` through both namespaces and the unchanged decomposition bridge.
 
 ### From cliques to a cover
 
@@ -170,26 +170,26 @@ A common conflicting neighbor of packed `A,B` forces `|A ∩ B| = k-3` and `|B \
 
 At multiplicity two, the conflict graph has degree at most `r+1` and its independent sets are packings. Each matched union has at least two preimages. Extending unmatched members gives cost at most `|R| - m/2`. Thus `even_r_residual_cover_bound` yields `6|C₂| ≤ 2|R| + (r+4)t`. Adding peeled triples in `grouped_L3_even_cover_bound` gives `6|C| ≤ 2|G| + (r+4)t`. The residue bound yields `2n+4 ≤ 5r` for even `r ≥ 2`, including `(6,13)` independently of the code.
 
-### The 507-word packing and comparison with Agent C
+### The 507-word packing and comparison with review session
 
-I matched all 17 seven-element seeds to `experiments/deep_b_719/agent_g_r2/orbit15.txt`. Under multipliers `1,3,9` and translations modulo 13 fixing 13 and 14, eleven have orbit size 39 and six have size 13. Complementation gives weight eight. Lean expands `11·3+6 = 39` cyclic starters. `pop15_eq_card` proves the lookup on disjoint chunks of widths 4, 4, 4 and 3. `testBit_rot13` proves the right rotation on bits 0–12, including wraparound and zero shift, preserving the top two bits. `card_inter_shift15` relates the bitwise AND count to the actual intersection.
+I matched all 17 seven-element seeds to `orbit15.txt`. Under multipliers `1,3,9` and translations modulo 13 fixing 13 and 14, eleven have orbit size 39 and six have size 13. Complementation gives weight eight. Lean expands `11·3+6 = 39` cyclic starters. `pop15_eq_card` proves the lookup on disjoint chunks of widths 4, 4, 4 and 3. `testBit_rot13` proves the right rotation on bits 0–12, including wraparound and zero shift, preserving the top two bits. `card_inter_shift15` relates the bitwise AND count to the actual intersection.
 
 `checkAll15` checks length, weight, upper-triangular starter pairs and all 13 shifts except the identical word. Symmetry and relative translation imply the full bound of six. `packing_507_fin15` proves injectivity on the product of starter and shift indices. Averaging gives `|G| ≤ (165/13)t ≤ 13t`. The even L = 3 bound then gives `6|C| ≤ 26t + 10t = 36t`, exactly enough for `r = 6`.
 
-Agent C’s `LinearConeProof.lean` uses primal clique face covers and recursive rates. It also covers `(3,8)` and `(5,12)` and uses L = 4 at `(6,15)`. The promotion works on complements and includes the general König pairing, small packing, Gallai’s even improvement and the even L = 3 proof at `(6,15)`. Both agree on the shared cones. As a separate compatibility test, I compiled the promoted TwoR mirror to a temporary module and fed the pinned Agent C proof to strict Lean over the promoted build. Exit 0, zero warnings. Both of its printed cone theorems use exactly the three allowed axioms. This test ran outside the snapshot’s verification script.
+review session’s `LinearConeProof.lean` uses primal clique face covers and recursive rates. It also covers `(3,8)` and `(5,12)` and uses L = 4 at `(6,15)`. The promotion works on complements and includes the general König pairing, small packing, Gallai’s even improvement and the even L = 3 proof at `(6,15)`. Both agree on the shared cones. As a separate compatibility test, I compiled the promoted TwoR mirror to a temporary module and fed the pinned review session proof to strict Lean over the promoted build. Exit 0, zero warnings. Both of its printed cone theorems use exactly the three allowed axioms. This test ran outside the snapshot’s verification script.
 
 ## End-to-end verification and handoff
 
 `bash ./verify.sh` ran the source scan, `lake build` (including replay of Audit), `lake env lean Audit.lean`, the axiom filter and these Python commands in order.
 
 ```sh
-python3 experiments/bank_663/verify_663_witness.py
-python3 experiments/deep_a_195/verify_195_bound.py
-python3 experiments/bank_719/verify_719_bank.py --self-test
-python3 experiments/deep_b_719/verify_codim4.py --self-test
+python3 sibling witness checker
+python3 sibling bound checker
+python3 verify_719_bank.py --self-test
+python3 verify_codim4.py --self-test
 ```
 
-The #663 selector chose the bank-root file. The original #719 bank self-test ran. The conditional `python3 experiments/bank_719_ext/verify_719_ext_bank.py --self-test` was skipped because the file was absent. @infra should run the combined `bash ./verify.sh` with both branches merged and confirm that this additional self-test executes. **Verdict for the requested promotion is PASS.** This result covers the isolated commit.
+The #663 selector chose the bank-root file. The original #719 bank self-test ran. The conditional `python3 verify_719_ext_bank.py --self-test` was skipped because the file was absent. the integrator should run the combined `bash ./verify.sh` with both branches merged and confirm that this additional self-test executes. **Verdict for the requested promotion is PASS.** This result covers the isolated commit.
 
 ## Appendix A · Public type check, exact stdin
 
@@ -273,7 +273,7 @@ Exit 0. SHA-256 `0881fcc868623c40179f156cb80db6ac3d0215dea3dc5d9ae0c6e8eab703cb4
 Exit 0. Combined stdout and stderr, 273 lines, 15,307 bytes. SHA-256 `b4c1b987787c18e2ace29444eaa1fa88631ed656f00bfe0b08c06b308d6bb604`.
 
 ```text
-== 1. Source scan (formal/, Audit.lean) ==
+== 1. Source scan (Lean sources/, Audit.lean) ==
 source scan OK (16 files: no sorry/admit/native_decide/axiom)
 == 2. lake build ==
 ℹ [8940/8941] Replayed Audit
@@ -550,7 +550,7 @@ VERIFY_OK
 
 ## Cleanup
 
-I compared both transcripts and the stdin text byte for byte with the captured files before removing the snapshot using Python `shutil.rmtree('/tmp/check_719_ext_formal')`. The subsequent `os.path.lexists` check returned `False`. All temporary Lean outputs were inside that tree. Agent C's existing Lake cache was untouched. The only entry in `git status -s` was the requested report.
+I compared both transcripts and the stdin text byte for byte with the captured files before removing the snapshot using Python `shutil.rmtree('scratch')`. The subsequent `os.path.lexists` check returned `False`. All temporary Lean outputs were inside that tree. review session's existing Lake cache was untouched. The only entry in `git status -s` was the requested report.
 
 ```text
 ?? reviews/bank_719_ext_formal_codex_check.md

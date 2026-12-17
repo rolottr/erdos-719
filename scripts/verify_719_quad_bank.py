@@ -797,7 +797,7 @@ def controls():
         raise ArithmeticError(f'Accepted invalid input {override}')
 
     statuses = Counter()
-    with TemporaryDirectory(dir='/tmp') as tmp:
+    with TemporaryDirectory() as tmp:
         path = Path(tmp) / 'instance.json'
         cover = Path(tmp) / 'cover.json'
         command = [sys.executable, '-B', str(Path(__file__).resolve()), '--check', str(path)]

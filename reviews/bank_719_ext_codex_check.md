@@ -1,4 +1,4 @@
-# Erdős 719 · Independent Stage 3 cross-audit
+# Erdős 719 · Independent review cross-audit
 
 **Pass for integration.** I found no statement mismatch, proof gap or additional
 axiom in the pinned source. This checks standalone proofs. The public exports
@@ -6,15 +6,15 @@ and the unified repository audit remain pending.
 
 ## Evidence
 
-I extracted `experiments/bank_719_ext/Erdos719TwoRLemmas.lean` by
+I extracted `Erdos719TwoRLemmas.lean` by
 `git show` from `e2cfa64384ec24b109cd75c7e67fc22e5da4bbda` into a fresh
-`/tmp/check_719_ext_d/`. The source SHA-256 was
+`scratch`. The source SHA-256 was
 `ecf905c8a416a4270a5fec2969bf5d7384448f460472f570c1b413da8f2368ca`.
-I used the shared Elan installation on `wt/agent-c` at `08fac50`
+I used the shared Elan installation on `review session` at `08fac50`
 (descendant of `17c4822`).
 
 * The unmodified file passed `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, exit 0. The 12 original printouts all had precisely the three standard axioms.
-* The text from the first mirrored definition through the third body matched the shared source byte for byte after stripping outer whitespace. I compiled `experiments/shared_specs/Erdos719TwoRDef.lean` with the same flags to a matching module tree under the temporary root, prepended that root to Lake's `LEAN_PATH`, and confirmed its resolution with `lean --deps`. I replaced section 0 with the shared import and checked these assignments without unfolding, coercion lemmas or further hypotheses. The second strict build exited 0.
+* The text from the first mirrored definition through the third body matched the shared source byte for byte after stripping outer whitespace. I compiled `Erdos719TwoRDef.lean` with the same flags to a matching module tree under the temporary root, prepended that root to Lake's `LEAN_PATH`, and confirmed its resolution with `lean --deps`. I replaced section 0 with the shared import and checked these assignments without unfolding, coercion lemmas or further hypotheses. The second strict build exited 0.
 
 ```lean
 example : Erdos719.erdos_719_le_two_r_stmt := Erdos719.Ext.erdos_719_le_two_r
@@ -71,6 +71,6 @@ The matching finish gives 6|C| ≤ 2g+(r+5)t for L = 3. For L = 7 the coefficien
 
 ## Comparison and promotion
 
-I reran `python3 -B experiments/bank_719_ext/check_linear_cone.py`. Direct and fresh modular builds passed, including all 31 public theorem axiom checks. The companion `Erdos719.LinearCone` proof works on primal faces with a reusable rate recurrence. It obtains the same L = 3,7 coefficients and both larger targets. Its small-order split uses the old 2r−1 theorem. It also proves (3,8), (5,12) and (6,15), the last using 507 weight-eight words and **L = 4** (165/13 ≤ 77/6), independently of the parity improvement. The pinned `Erdos719.Ext` proof supplies the uniform König argument including r = 2 and works directly on holes.
+I reran `python3 -B check_linear_cone.py`. Direct and fresh modular builds passed, including all 31 public theorem axiom checks. The companion `Erdos719.LinearCone` proof works on primal faces with a reusable rate recurrence. It obtains the same L = 3,7 coefficients and both larger targets. Its small-order split uses the old 2r−1 theorem. It also proves (3,8), (5,12) and (6,15), the last using 507 weight-eight words and **L = 4** (165/13 ≤ 77/6), independently of the parity improvement. The pinned `Erdos719.Ext` proof supplies the uniform König argument including r = 2 and works directly on holes.
 
 For promotion, place the three specifications once in Definitions and keep common bridges in Lemmas. Use the direct Hall proof and one grouping implementation in ExtendedCone, retaining the L = 4 rate and extra finite cases. Move dependencies on the old MainTheorem below the new public wrappers to avoid an import cycle. Expose the three unqualified-in-`Erdos719` theorem names in MainTheorem, then audit the unified imports, public types and axioms with `bash ./verify.sh`. No protected source or other worktree was changed. The temporary tree was removed with Python and its absence checked.

@@ -1,29 +1,29 @@
-# Cross-Family Audit of Erdős #719 `CodimFourAndCone.lean` & Stage 5 Note (`33b4d82`)
+# Cross-Family Audit of Erdős #719 `CodimFourAndCone.lean` & review Note (`33b4d82`)
 
-- **Reviewer:** `agent-d` (`gemini-4-neon-xhigh`, route `native-swarm`)
-- **Audited commit:** `33b4d827e5d404528f74bf63a4eeeacb473e3aa8` (`wt/agent-c`, Codex `gpt-6.3-astra`)
+- **Reviewer:** `review session` (`gemini-4-neon-xhigh`, archived session)
+- **Audited commit:** `33b4d827e5d404528f74bf63a4eeeacb473e3aa8` (`review session`, Codex `gpt-6.3-astra`)
 - **Audited artifacts:**
-  - `experiments/bank_719/lean_prep/CodimFourAndCone.lean` (631 lines)
-  - `experiments/bank_719/note/erdos719_codim4.tex` (368 lines)
-  - `experiments/bank_719/note/references.bib` (53 lines)
+  - `CodimFourAndCone.lean` (631 lines)
+  - `erdos719_codim4.tex` (368 lines)
+  - `references.bib` (53 lines)
 - **Overall Verdict:** **PASS — MATHEMATICALLY, NUMERICALLY, AND FORMALLY SOUND** (with two expected pre-promotion scope notes below)
 
 ---
 
 ## 1. Lean 4 Kernel Audit (`CodimFourAndCone.lean`)
 
-- **Strict Compilation:** Extracted `33b4d82:experiments/bank_719/lean_prep/CodimFourAndCone.lean` and ran:
+- **Strict Compilation:** Extracted `33b4d82:CodimFourAndCone.lean` and ran:
   ```bash
   lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
   ```
-  Exited `0` with **zero errors and zero warnings**. Imports only `formal.Erdos719.Definitions`.
+  Exited `0` with **zero errors and zero warnings**. Imports only `Erdos719.Definitions`.
 - **Axiom & Hygiene Audit:** Zero `sorry`, zero `admit`, zero `native_decide`, zero `axiom` declarations. All 8 audited declarations (`clique_packing_iff`, `hypergraph_cover_bridge`, `matching_k_cover_bound`, `mod_n_sum_partition_k_bound`, `permutation_averaging`, `erdos_719_cone_proved`, `erdos_719_codim_three_proved`, `erdos_719_codim_four_proved`) depend strictly on `[propext, Classical.choice, Quot.sound]`.
 - **Correctness of Boundary Handling:**
-  - Uses subtraction-free `Packing k P := ∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card + 2 < k`, avoiding the `ℕ`-truncation bug at `k = 2` (`2 - 3 = 0`) flagged by Stage 1 blind reviewers.
+  - Uses subtraction-free `Packing k P := ∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card + 2 < k`, avoiding the `ℕ`-truncation bug at `k = 2` (`2 - 3 = 0`) flagged by review blind reviewers.
   - Handles `k = 1` (`codim_one`, `2 ≤ r`), `k = 2` (`singleton_cover_bound`, `2 ≤ r`), `3 ≤ k ≤ r - 1` (`matching_k_cover_bound` + `mod_n_sum_partition_k_bound`), `(r, n) = (3, 6)` (`oneFactor_facts` + `permutation_averaging`), `(3, 7)` (`fano_facts`), and `(4, 8)` (`affine_facts`).
   - Direct comparison witness `witness r H C = H \ complHypergraph C` (`hypergraph_cover_bridge`) proves `D.card ≤ cliqueExtremalNumber` directly without computing `C(n, k, k - 1)`.
   - Proves exact frozen targets `Erdos719.erdos_719_codim_three_stmt` (`3 ≤ r`) and `Erdos719.erdos_719_codim_four_stmt` (`3 ≤ r`).
-- **Scope Note (No Overclaim):** `erdos_719_cone_proved` quantifies `r + 1 ≤ n → n ≤ 2 * r - 1` (omitting the trivial `n ≤ r` case where `H` is vacuously `K_{r+1}^r`-free and `D = H`), which matches the note's stated range `r + 1 ≤ n ≤ 2r - 1` faithfully. Promotion into `formal/Erdos719/MainTheorem.lean` proves the unrestricted `Erdos719.erdos_719_le_two_r_sub_one_stmt` (`∀ r ≥ 2, ∀ n ≤ 2r - 1`) by splitting `n ≤ r` off directly.
+- **Scope Note (No Overclaim):** `erdos_719_cone_proved` quantifies `r + 1 ≤ n → n ≤ 2 * r - 1` (omitting the trivial `n ≤ r` case where `H` is vacuously `K_{r+1}^r`-free and `D = H`), which matches the note's stated range `r + 1 ≤ n ≤ 2r - 1` faithfully. Promotion into `Erdos719/MainTheorem.lean` proves the unrestricted `Erdos719.erdos_719_le_two_r_sub_one_stmt` (`∀ r ≥ 2, ∀ n ≤ 2r - 1`) by splitting `n ≤ r` off directly.
 
 ---
 
@@ -39,4 +39,4 @@
    - **Fractional comparison (Section 7):** Parker's integral bound via complementation and Wang's fractional pair-packing bound $\nu^*_{\mathrm{pair}} \le 2t$ (with $K_4^3$ attaining $\nu^*_{\mathrm{pair}} = 2$ vs $t = C_4 = 1$) are accurately stated and clearly distinguished from four-set covering.
 3. **Citations & Zero Overclaims (`references.bib`):**
    - Verified all 9 bibliography entries (`EGP66`, `Bo76`, `Ch26` `PALOMAR-2026-12-04-000016`, `Yu26` Zenodo `24766617` / DOI `10.5281/zenodo.24766617`, `Par24` `arXiv:2406.06501`, `Wa26` `arXiv:2609.35836`, `M72` `1337isnot1337/solved-conjectures#72` commit `f52a94a852`, `Bloom`, `DM` PR `#9234`).
-   - Transparently scopes prior art (`r = 3` no priority claim; `k = 4, r \in \{4, 5\}` and Lean 4 formalization beyond `n \le r + 2` novel per dated Dec 17 search; general `k \ge 5, n \ge 2r` open), separates finite computations from the Lean-proved theorem, and states `Lean status` accurately as pre-promotion at commit `33b4d82` (to be updated once `formal/Erdos719/{Lemmas,MainTheorem}.lean` lands on `main`).
+   - Transparently scopes prior art (`r = 3` no priority claim; `k = 4, r \in \{4, 5\}` and Lean 4 formalization beyond `n \le r + 2` novel per dated Dec 17 search; general `k \ge 5, n \ge 2r` open), separates finite computations from the Lean-proved theorem, and states `Lean status` accurately as pre-promotion at commit `33b4d82` (to be updated once `Erdos719/{Lemmas,MainTheorem}.lean` lands on `main`).
