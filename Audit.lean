@@ -120,3 +120,25 @@ example : Prop := Erdos719.erdos_719_three_r_ge_eight_stmt
 
 -- Version 2.2: n ≤ 3r for every r ≥ 2, no exception (Coverage.lean)
 #print axioms Erdos719.Coverage.coverage_three_r_all
+
+-- Cubic and quartic ranges
+#print axioms Erdos719.erdos_719_four_r_ge_ten
+#print axioms Erdos719.erdos_719_cubic_01048_ge_20
+#print axioms Erdos719.erdos_719_cubic_0093_ge_20
+#print axioms Erdos719.erdos_719_cubic_01071_ge_58
+#print axioms Erdos719.erdos_719_cubic_01235_ge_83
+#print axioms Erdos719.erdos_719_cubic_01482_ge_137
+#print axioms Erdos719.erdos_719_cubic_01500_ge_150
+#print axioms Erdos719.erdos_719_quadratic_050_ge_50
+#print axioms Erdos719.erdos_719_quadratic_060_ge_58
+#print axioms Erdos719.erdos_719_quadratic_100_ge_83
+#print axioms Erdos719.erdos_719_quadratic_200_ge_137
+#print axioms Erdos719.erdos_719_cubic_025_ge_300
+#print axioms Erdos719.erdos_719_cubic_053_ge_500
+#print axioms Erdos719.erdos_719_cubic_100_ge_1000
+#print axioms Erdos719.erdos_719_cubic_150_ge_3000
+#print axioms Erdos719.erdos_719_cubic_200_ge_10000
+#print axioms Erdos719.erdos_719_quartic_001_ge_2500
+#print axioms Erdos719.erdos_719_quartic_015_ge_10000
+#print axioms Erdos719.erdos_719_quartic_050_ge_50000
+#print axioms Erdos719.erdos_719_quartic_125_ge_1000000

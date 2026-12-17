@@ -1,10 +1,44 @@
 # Erdős Problem #719: Lean 4 proofs in bounded ranges
 
-Version 2.2.0-lean4.34 (preview). Lean 4 (`v4.34.1`) and Mathlib (`v4.34.1`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers.
+Version 2.3.0-lean4.34 (preview). Lean 4 (`v4.34.1`) and Mathlib (`v4.34.1`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers. Version 2.3 adds eight cubic ranges beginning at $r = 20$ and four quartic ranges beginning at $r = 2500$. At $r \ge 10^6$ the quartic bound is $8n \le r^4$.
 
 Release status — **preliminary: statements checked independently, wording review may follow**.
 
 The full problem is open. This repository does not solve it. Section [What is not claimed](#what-is-not-claimed) lists the limits of version 1, and the version 2 section below lists the limits of version 2.
+
+## Changes in 2.3
+
+The following twelve theorems in `Erdos719/SharperCubic.lean` extend the ranges proved in Lean. All names are in the `Erdos719` namespace.
+
+| Lean name (`Erdos719.*`) | Range of $(r, n)$ in which #719 holds | Evidence | Relation to earlier bounds |
+|---|---|---|---|
+| `erdos_719_cubic_01048_ge_20` | $r \ge 20$ and $100000\,n \le 1048\,r^3$ ($n \le 0.01048\,r^3$) | Lean | new for $r \ge 45$ (for $20 \le r \le 44$, implied by v2.0.0 cone) |
+| `erdos_719_cubic_01071_ge_58` | $r \ge 58$ and $100000\,n \le 1071\,r^3$ ($n \le 0.01071\,r^3$) | Lean | added in 2.3 |
+| `erdos_719_cubic_01235_ge_83` | $r \ge 83$ and $100000\,n \le 1235\,r^3$ ($n \le 0.01235\,r^3$) | Lean | added in 2.3 |
+| `erdos_719_cubic_01482_ge_137` | $r \ge 137$ and $100000\,n \le 1482\,r^3$ ($n \le 0.01482\,r^3$) | Lean | added in 2.3 |
+| `erdos_719_cubic_01500_ge_150` | $r \ge 150$ and $100000\,n \le 1500\,r^3$ ($n \le 0.015\,r^3$) | Lean | new for $150 \le r \le 199$ (v2.0.0 `cubic_0154_ge_200` remains stronger on $200 \le r \le 299$) |
+| `erdos_719_cubic_025_ge_300` | $r \ge 300$ and $1000\,n \le 25\,r^3$ ($n \le 0.025\,r^3$) | Lean | added in 2.3 |
+| `erdos_719_cubic_053_ge_500` | $r \ge 500$ and $1000\,n \le 53\,r^3$ ($n \le 0.053\,r^3$) | Lean | added in 2.3 |
+| `erdos_719_cubic_100_ge_1000` | $r \ge 1000$ and $10\,n \le r^3$ ($n \le 0.10\,r^3$) | Lean | added in 2.3 |
+| `erdos_719_quartic_001_ge_2500` | $r \ge 2500$ and $1000\,n \le r^4$ ($n \le 0.001\,r^4$) | Lean | added in 2.3 |
+| `erdos_719_quartic_015_ge_10000` | $r \ge 10^4$ and $1000\,n \le 15\,r^4$ ($n \le 0.015\,r^4$) | Lean | added in 2.3 |
+| `erdos_719_quartic_050_ge_50000` | $r \ge 5 \times 10^4$ and $20\,n \le r^4$ ($n \le 0.05\,r^4$) | Lean | added in 2.3 |
+| `erdos_719_quartic_125_ge_1000000` | $r \ge 10^6$ and $8\,n \le r^4$ ($n \le 0.125\,r^4$) | Lean | added in 2.3 |
+
+### Corollaries and subsumed ranges
+
+| Lean name (`Erdos719.*`) | Range of $(r, n)$ in which #719 holds | Evidence | Relation to earlier bounds |
+|---|---|---|---|
+| `erdos_719_four_r_ge_ten` | $r \ge 10$ and $n \le 4r$ | Lean | corollary of v2.0.0 `erdos_719_universal_d0_three_cone` |
+| `erdos_719_cubic_0093_ge_20` | $r \ge 20$ and $10000\,n \le 93\,r^3$ | Lean | corollary of `erdos_719_cubic_01048_ge_20` |
+| `erdos_719_quadratic_050_ge_50` | $r \ge 50$ and $2n \le (r+1)^2$ | Lean | corollary of `erdos_719_cubic_01048_ge_20` |
+| `erdos_719_quadratic_060_ge_58` | $r \ge 58$ and $5n \le 3(r+1)^2$ | Lean | corollary of `erdos_719_cubic_01071_ge_58` |
+| `erdos_719_quadratic_100_ge_83` | $r \ge 83$ and $n \le (r+1)^2$ | Lean | corollary of `erdos_719_cubic_01235_ge_83` |
+| `erdos_719_quadratic_200_ge_137` | $r \ge 137$ and $n \le 2(r+1)^2$ | Lean | corollary of `erdos_719_cubic_01482_ge_137` |
+| `erdos_719_cubic_150_ge_3000` | $r \ge 3000$ and $20\,n \le 3\,r^3$ | Lean | subsumed by `erdos_719_quartic_001_ge_2500` (proved directly via cubic keep-or-buy) |
+| `erdos_719_cubic_200_ge_10000` | $r \ge 10^4$ and $5\,n \le r^3$ | Lean | subsumed by `erdos_719_quartic_001_ge_2500` and `erdos_719_quartic_015_ge_10000` (proved directly via cubic keep-or-buy) |
+
+The v2.0.0 cone remains stronger on $4 \le r \le 44$, and `erdos_719_cubic_0154_ge_200` remains stronger on $200 \le r \le 299$. The bound $n \le 4r$ for $r \ge 10$ follows from the v2.0.0 cone. The cases $(8,28)$ through $(8,32)$ and $(9,33)$ through $(9,36)$ remain outside the ranges proved here.
 
 ## Version 2 (preview on Lean v4.34.1)
 
@@ -63,7 +97,7 @@ What is new. The comparison is with the prior work listed in [Prior work](#prior
 - The cases $(4, 12)$, $(5, 13)$, $(5, 14)$, $(5, 15)$, $(6, 14)$, $(6, 16..18)$, $(7, n \le 21)$ beyond $2r + 1$, and $(8, 26..27)$ are new.
 - Not new: the graph case $r = 2$ (Erdős, Goodman and Pósa 1966; Bollobás 1976). Ying Chen formalised it in Lean first ([yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)). Our `erdos_719_two` is an independent formalisation and is not counted as a new result. The two corollaries of the $r \ge 70$ cubic theorem add nothing beyond it.
 
-What version 2 does not claim. Erdős Problem #719 remains open: no result here covers all $(r, n)$. Beyond $n \le 3r$, small cases such as $(3, 10..12)$ in Lean, $(4, 13)$ and $(5, 16)$ remain outside the unconditional Lean theorems. Below $r = 70$ there is no cubic range. The paper arguments behind the new Lean files are not part of this release, and the Python companions used during their development are not included. The Lean kernel is the check for every row above.
+What version 2 does not claim. Erdős Problem #719 remains open: no result here covers all $(r, n)$. Beyond $n \le 3r$, small cases such as $(3, 10..12)$ in Lean, $(4, 13)$ and $(5, 16)$ remain outside the unconditional Lean theorems. The cubic ranges in version 2.3 begin at $r = 20$. The paper arguments behind the new Lean files are not part of this release, and the Python companions used during their development are not included. The Lean kernel is the check for every row above.
 
 Validation. An independent review compiled the version 2.0/2.1 files from the source commits, ran an axiom sweep over every declaration, and checked each headline statement in the kernel against an independently written statement of #719. It found no soundness problem and asked for the presentation fixes applied above (corollaries labelled as such, covering statements not called #719 theorems, credit for the graph case, the exact $n \le 3r$ coverage). A separate validation of the $(4, 12)$ proof checked its statement in the kernel in the same way and found no soundness problem. The version 2.2 rank-five files are audited by `Audit.lean` and `verify.sh` with standard axioms only. An independent review checked the five rank-five statements and the exception-free coverage theorem.
 
@@ -155,7 +189,7 @@ This classification compares our results with the prior work listed below (Chen,
 
 - Erdős Problem #719 is open. No result here covers all $(r, n)$.
 - Version 1 proved the range $n \le 3r$ in Lean only for $r \ge 25$. Version 2.2 extends it to every $r \ge 2$ with no exception (`Coverage.coverage_three_r_all`, see the version 2 section).
-- Version 1 claimed no cubic range. Version 2 proves the cubic ranges listed above, from $r = 70$ on.
+- Version 1 claimed no cubic range. Version 2.3 proves cubic ranges from $r = 20$ and quartic ranges from $r = 2500$.
 - The graph case $r = 2$ for all $n$ (upstream `erdos_719.variants.two`) was not proved in version 1. Version 2 adds an independent formalisation (`erdos_719_two`). It is classical and was formalized first by Chen (see prior work).
 - The cases $(3, 10)$, $(3, 11)$ and $(3, 12)$ are not Lean-checked in full (see evidence classes).
 - The notes contain statements beyond the Lean tables (for example the range $n \le r \ln r$ for $r \ge 28$ in the quadratic-cone note, which is a real-variable deduction from the quadratic range). Those are paper proofs only.

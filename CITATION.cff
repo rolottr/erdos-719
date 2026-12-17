@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Erdős Problem #719: Lean 4 proofs in bounded ranges"
 type: software
-version: 2.2.0-lean4.34
+version: 2.3.0-lean4.34
 date-released: 2026-12-17
 license: Apache-2.0
 repository-code: "https://github.com/rolottr/erdos-719"
@@ -19,7 +19,9 @@ abstract: >-
   10000n <= c r^3 for r >= 70 (c = 81) up to r >= 10^6 (c = 235),
   2n + 3r <= r^2 + 10 (r >= 4), n <= 3r for every r >= 2 (with no exception,
   including r = 5 up to n = 15 and (r, n) = (4, 12)), and the cases r = 6, 7, 8
-  up to n = 18, 21, 27. The full problem remains open.
+  up to n = 18, 21, 27. Version 2.3 adds cubic ranges from r = 20 and quartic
+  ranges from r = 2500, reaching 8n <= r^4 for r >= 1000000. The full problem remains open.
+  Release status is preliminary: statements checked independently, wording review may follow.
 keywords:
   - Erdős problems
   - hypergraphs
