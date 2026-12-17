@@ -2007,7 +2007,7 @@ theorem quasiPolyExp_linear_log :
   simp only [quasiPolyExp,hr,↓reduceIte] at h ⊢
   omega
 
-/-- The covering inequality for the clique family and any maximum face-disjoint packing. -/
+/-- The clique-covering inequality for any maximum face-disjoint packing. The decomposition theorem is `erdos_719_quasipoly`. -/
 theorem erdos_719_pure_quasipoly :
     ∀ r n : ℕ, n ≤ (r / 4) ^ (quasiPolyExp r + 1) →
     ∀ H P : Finset (Finset (Fin n)), P ⊆ cliquesOf n r H → IsFaceDisjoint r P →
