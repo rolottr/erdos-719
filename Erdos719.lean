@@ -10,4 +10,5 @@ import Erdos719.ThreeRGe8
 import Erdos719.GraphCaseR2
 import Erdos719.CubicCone
 import Erdos719.SmallThreeR
+import Erdos719.R4N12
 import Erdos719.Coverage

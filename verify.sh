@@ -126,6 +126,8 @@ required = {
     "Erdos719.SmallThreeR.erdos_719_pure_r7_n21",
     "Erdos719.SmallThreeR.erdos_719_pure_r8_n27",
     "Erdos719.Coverage.coverage_three_r",
+    "Erdos719.erdos_719_r4_n12",
+    "Erdos719.Coverage.coverage_three_r_except_r5",
 }
 missing = sorted(required - {n for n, _ in rows})
 if missing:

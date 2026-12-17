@@ -103,5 +103,9 @@ example : Prop := Erdos719.erdos_719_three_r_ge_eight_stmt
 #print axioms Erdos719.SmallThreeR.erdos_719_pure_r7_n21
 #print axioms Erdos719.SmallThreeR.erdos_719_pure_r8_n27
 
+-- Version 2: (r, n) = (4, 12) (R4N12.lean)
+#print axioms Erdos719.erdos_719_r4_n12
+
 -- Version 2: n ≤ 3r coverage with four exceptions (Coverage.lean)
 #print axioms Erdos719.Coverage.coverage_three_r
+#print axioms Erdos719.Coverage.coverage_three_r_except_r5

@@ -1,13 +1,17 @@
 import Erdos719.MainTheorem
 import Erdos719.SmallThreeR
+import Erdos719.R4N12
 
 /-!
 # Coverage of `n ≤ 3r`
 
 `coverage_three_r`: for every `r ≥ 2` and every `n ≤ 3r`, Erdős Problem #719 holds at `(r, n)`,
-except at the four pairs `(4, 12)`, `(5, 13)`, `(5, 14)`, `(5, 15)`, which no Lean theorem of this
-repository covers. The proof is a case split over the theorems of `MainTheorem.lean` and
-`SmallThreeR.lean`.
+except at the four pairs `(4, 12)`, `(5, 13)`, `(5, 14)`, `(5, 15)`. The proof is a case split over
+the theorems of `MainTheorem.lean` and `SmallThreeR.lean`.
+
+`coverage_three_r_except_r5` adds `erdos_719_r4_n12` (`R4N12.lean`): every `r ≥ 2` and `n ≤ 3r`
+except the three pairs `(5, 13)`, `(5, 14)`, `(5, 15)`, which no Lean theorem of this repository
+covers.
 -/
 
 namespace Erdos719.Coverage
@@ -47,5 +51,13 @@ theorem coverage_three_r (r n : ℕ) (hr : 2 ≤ r) (hn : n ≤ 3 * r)
   · exact Erdos719.SmallThreeR.erdos_719_three_r_ge_six 6 le_rfl n hn
   · exact Erdos719.SmallThreeR.erdos_719_three_r_ge_six 7 (by norm_num) n hn
   · exact Erdos719.erdos_719_three_r_ge_eight r h8 n hn
+
+/-- Every `(r, n)` with `r ≥ 2` and `n ≤ 3r` is covered, except `(5, 13)`, `(5, 14)`, `(5, 15)`. -/
+theorem coverage_three_r_except_r5 (r n : ℕ) (hr : 2 ≤ r) (hn : n ≤ 3 * r)
+    (h5 : ¬ (r = 5 ∧ 13 ≤ n)) : S719 r n := by
+  by_cases h4 : r = 4 ∧ n = 12
+  · obtain ⟨rfl, rfl⟩ := h4
+    exact Erdos719.erdos_719_r4_n12
+  · exact coverage_three_r r n hr hn h4 h5
 
 end Erdos719.Coverage
