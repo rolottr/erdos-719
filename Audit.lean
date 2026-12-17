@@ -1,6 +1,7 @@
 module
 
 public import Solution
+public import Erdos719
 
 /-!
 # Axiom audit
@@ -21,6 +22,8 @@ example : Prop := Erdos719.erdos_719_le_two_r_add_one_stmt
 example : Prop := Erdos719.erdos_719_linear_127_40_stmt
 example : Prop := Erdos719.erdos_719_quadratic_cone_stmt
 example : Prop := Erdos719.erdos_719_three_r_ge_25_stmt
+example : Prop := Erdos719.erdos_719_universal_d0_three_cone_stmt
+example : Prop := Erdos719.erdos_719_three_r_ge_eight_stmt
 
 -- Sanity checks on the definitions and trivial implications
 #print axioms Erdos719.isCompleteHypergraphDecomposition_empty
@@ -65,6 +68,43 @@ example : Prop := Erdos719.erdos_719_three_r_ge_25_stmt
 #print axioms Erdos719.erdos_719_r3_n10_of_t_not_4_5
 #print axioms Erdos719.erdos_719_r3_n11_of_t_not_4_to_9
 #print axioms Erdos719.erdos_719_r3_n12_of_t_not_4_to_12
+
+
+-- Version 2: cone 2n + 3r ≤ r² + 10, n ≤ 3r for r ≥ 8, (6,14), (7, n ≤ 19), r = 2 (MainTheorem.lean)
+#print axioms Erdos719.erdos_719_universal_d0_three_cone
+#print axioms Erdos719.erdos_719_three_r_ge_eight
+#print axioms Erdos719.erdos_719_r6_n14
+#print axioms Erdos719.erdos_719_r7_le_19
+#print axioms Erdos719.erdos_719_two
+#print axioms Erdos719.erdos_719_r2_n5
+#print axioms Erdos719.erdos_719_r2_n6
+
+-- Version 2: cubic range (CubicCone.lean); the last two are corollaries of erdos_719_cubic_0081_ge_70
+#print axioms Erdos719.erdos_719_cubic_0081_ge_70
+#print axioms Erdos719.erdos_719_cubic_0092_ge_80
+#print axioms Erdos719.erdos_719_cubic_0107_ge_100
+#print axioms Erdos719.erdos_719_cubic_0154_ge_200
+#print axioms Erdos719.erdos_719_cubic_0212_ge_1000
+#print axioms Erdos719.erdos_719_cubic_0226_ge_10000
+#print axioms Erdos719.erdos_719_cubic_0235_ge_1000000
+#print axioms Erdos719.erdos_719_quadratic_055_ge_70
+#print axioms Erdos719.erdos_719_r2_log_r_ge_70
+
+-- Version 2: r = 6, 7, 8 and n ≤ 3r for r ≥ 6 (SmallThreeR.lean); the pure_* theorems state the covering inequality τ ≤ r ν, not #719
+#print axioms Erdos719.SmallThreeR.erdos_719_r6_le_18
+#print axioms Erdos719.SmallThreeR.erdos_719_r7_le_21
+#print axioms Erdos719.SmallThreeR.erdos_719_r8_le_27
+#print axioms Erdos719.SmallThreeR.erdos_719_three_r_ge_six
+#print axioms Erdos719.SmallThreeR.erdos_719_pure_r6_n18
+#print axioms Erdos719.SmallThreeR.erdos_719_pure_r7_n21
+#print axioms Erdos719.SmallThreeR.erdos_719_pure_r8_n27
+
+-- Version 2: (r, n) = (4, 12) (R4N12.lean)
+#print axioms Erdos719.erdos_719_r4_n12
+
+-- Version 2: n ≤ 3r for all r ≥ 2 except (4,12), (5,13), (5,14), (5,15) (Coverage.lean)
+#print axioms Erdos719.Coverage.coverage_three_r
+#print axioms Erdos719.Coverage.coverage_three_r_except_r5
 
 -- Explicit finite packings used by the finite closures
 #print axioms Erdos719.QuadFinite.packing_132_fin12

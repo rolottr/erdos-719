@@ -1,6 +1,6 @@
 # Erdős Problem #719: Lean 4 proofs in bounded ranges
 
-Version 1.1.0. Lean 4 (`v4.37.0`) and Mathlib (`v4.37.0`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers.
+Version 2.0.0. Lean 4 (`v4.37.0`) and Mathlib (`v4.37.0`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers. Version 2 adds ranges of cubic order, $n \le 0.0081\,r^3$ for every $r \ge 70$ up to $n \le 0.0235\,r^3$ for every $r \ge 10^6$, the range $2n + 3r \le r^2 + 10$ for $r \ge 4$, $n \le 3r$ for every $r \ge 6$, and the case $(4, 12)$ (see [Changes in version 2](#changes-in-version-2)).
 
 The full problem is open. This repository does not solve it. Section [What is not claimed](#what-is-not-claimed) lists the limits.
 
@@ -16,7 +16,7 @@ Throughout, $t(H)$ is the largest number of copies of $K_{r+1}^r$ in $H$ that pa
 
 ## Theorems
 
-Erdős #719 is proved in the following ranges and cases, and nowhere else. All names are in namespace `Erdos719` and all are exported from `Erdos719/MainTheorem.lean`, except the one marked as being in `Erdos719/CodimFourCone.lean`. Every theorem below depends only on the axioms `propext`, `Classical.choice` and `Quot.sound` (checked by `Audit.lean`).
+Erdős #719 is proved in the following ranges and cases, and nowhere else. The first four tables are version 1. All names in them are in namespace `Erdos719` and all are exported from `Erdos719/MainTheorem.lean`, except the one marked as being in `Erdos719/CodimFourCone.lean`. The table [Added in version 2](#added-in-version-2) lists the theorems of version 2. Every theorem below depends only on the axioms `propext`, `Classical.choice` and `Quot.sound` (checked by `Audit.lean`).
 
 ### Unconditional ranges
 
@@ -67,7 +67,40 @@ Erdős #719 is proved in the following ranges and cases, and nowhere else. All n
 | `cliqueExtremalNumber_11_3_4_ge_102` | $\mathrm{ex}_3(11; K_4^3) \ge 102$ |
 | `cliqueExtremalNumber_12_3_4_ge_136` | $\mathrm{ex}_3(12; K_4^3) \ge 136$ |
 
-Only `erdos_719_codim_le_two` has a counterpart among the upstream formal-conjectures statements (`Erdos719.erdos_719.variants.codim_le_two`, same statement with the quantifiers written as binders). The other rows have no upstream counterpart at the commit above.
+### Added in version 2
+
+Every row is a Lean kernel proof (evidence class 1, see [Evidence classes](#evidence-classes)) with the axioms `propext`, `Classical.choice` and `Quot.sound` only, listed in `Audit.lean` and required by `verify.sh`. No row has a hypothesis on $H$. The numerical certificates of the cubic theorems are checked inside Lean by `decide` and `rfl`. Names without a prefix are in namespace `Erdos719`.
+
+| Lean name | File | Range of $(r, n)$ in which #719 holds | Evidence | New? |
+|---|---|---|---|---|
+| `erdos_719_cubic_0081_ge_70` | `CubicCone.lean` | $r \ge 70$ and $10000\,n \le 81\,r^3$ (that is $n \le 0.0081\,r^3$; at $r = 70$ this is $n \le 2778$) | Lean | new |
+| `erdos_719_cubic_0092_ge_80` | `CubicCone.lean` | $r \ge 80$ and $10000\,n \le 92\,r^3$ | Lean | new |
+| `erdos_719_cubic_0107_ge_100` | `CubicCone.lean` | $r \ge 100$ and $10000\,n \le 107\,r^3$ | Lean | new |
+| `erdos_719_cubic_0154_ge_200` | `CubicCone.lean` | $r \ge 200$ and $10000\,n \le 154\,r^3$ | Lean | new |
+| `erdos_719_cubic_0212_ge_1000` | `CubicCone.lean` | $r \ge 1000$ and $10000\,n \le 212\,r^3$ | Lean | new |
+| `erdos_719_cubic_0226_ge_10000` | `CubicCone.lean` | $r \ge 10^4$ and $10000\,n \le 226\,r^3$ | Lean | new |
+| `erdos_719_cubic_0235_ge_1000000` | `CubicCone.lean` | $r \ge 10^6$ and $10000\,n \le 235\,r^3$ | Lean | new |
+| `erdos_719_quadratic_055_ge_70` | `CubicCone.lean` | $r \ge 70$ and $100\,n \le 55\,(r + 1)^2$ | Lean | corollary of `erdos_719_cubic_0081_ge_70`, weaker than it |
+| `erdos_719_r2_log_r_ge_70` | `CubicCone.lean` | $r \ge 70$ and $n \le 0.0081\,r^2 \ln r$ | Lean | corollary of `erdos_719_cubic_0081_ge_70`, weaker than it (since $\ln r \le r - 1$) |
+| `erdos_719_universal_d0_three_cone` | `MainTheorem.lean` (proof in `ThreeRGe8.lean`) | $r \ge 4$ and $2n + 3r \le r^2 + 10$ (so $n \le 7, 10, 14, 19, 25$ at $r = 4, \dots, 8$) | Lean | new |
+| `erdos_719_three_r_ge_eight` | `MainTheorem.lean` | $r \ge 8$ and $n \le 3r$ (a corollary of the previous row) | Lean | new as an explicit bound for every $r \ge 8$ (see [What is new](#what-is-new-and-what-is-a-first-formalisation)) |
+| `erdos_719_r6_n14` | `MainTheorem.lean` | $(6, 14)$ (an instance of the cone) | Lean | new |
+| `erdos_719_r7_le_19` | `MainTheorem.lean` | $r = 7$ and $n \le 19$ (an instance of the cone) | Lean | new for $16 \le n \le 19$ |
+| `SmallThreeR.erdos_719_r6_le_18` | `SmallThreeR.lean` | $r = 6$ and $n \le 18$ | Lean | new for $n = 16, 17, 18$ |
+| `SmallThreeR.erdos_719_r7_le_21` | `SmallThreeR.lean` | $r = 7$ and $n \le 21$ | Lean | new for $n = 20, 21$ |
+| `SmallThreeR.erdos_719_r8_le_27` | `SmallThreeR.lean` | $r = 8$ and $n \le 27$ | Lean | new for $n = 26, 27$ |
+| `SmallThreeR.erdos_719_three_r_ge_six` | `SmallThreeR.lean` | $r \ge 6$ and $n \le 3r$ (uses the $r \ge 8$ theorem of `ThreeRGe8.lean`) | Lean | new as an explicit bound for every $r \ge 6$ |
+| `erdos_719_two` | `MainTheorem.lean` (proof in `GraphCaseR2.lean`) | $r = 2$, every $n$ | Lean | not new: the classical graph case, first formalised in Lean by Ying Chen (see [Prior work](#prior-work)). Ours is an independent formalisation |
+| `erdos_719_r2_n5`, `erdos_719_r2_n6` | `MainTheorem.lean` | $(2, 5)$, $(2, 6)$ | Lean | instances of `erdos_719_two` |
+| `erdos_719_r4_n12` | `R4N12.lean` | $(4, 12)$ | Lean | new |
+| `Coverage.coverage_three_r` | `Coverage.lean` | every $r \ge 2$ and $n \le 3r$ except $(4, 12)$, $(5, 13)$, $(5, 14)$, $(5, 15)$ | Lean | a case split over the theorems above (except $(4, 12)$) and version 1 |
+| `Coverage.coverage_three_r_except_r5` | `Coverage.lean` | every $r \ge 2$ and $n \le 3r$ except $(5, 13)$, $(5, 14)$, $(5, 15)$ | Lean | the previous row plus `erdos_719_r4_n12` |
+
+Three further theorems of `SmallThreeR.lean` are not statements of #719. `SmallThreeR.erdos_719_pure_r6_n18`, `erdos_719_pure_r7_n21` and `erdos_719_pure_r8_n27` prove the covering inequality $\tau(Q) \le r\,\nu(Q)$ at $(r, N) = (6, 18)$, $(7, 21)$ and $(8, 27)$: for every family $Q$ of $(r + 1)$-subsets of an $N$-point set there are a set $P \subseteq Q$ of members that pairwise share no $r$-subset and a set of at most $r\,|P|$ $r$-subsets that meets every member of $Q$. This inequality is stronger than #719 at that point. A separate Lean lemma (`SmallThreeR.exists_decomp_of_pure_cover_le`) derives #719 for every $n \le N$ from it, which is how the rows for $r = 6, 7, 8$ above are proved. The three covering statements are new as far as we know (evidence class 1).
+
+Coverage of $n \le 3r$. With version 1, the theorems of version 2 prove #719 in Lean for every $r \ge 2$ and every $n \le 3r$ except the three pairs $(5, 13)$, $(5, 14)$ and $(5, 15)$. No Lean theorem of this repository covers those three pairs, and no claim is made for them. `Coverage.coverage_three_r_except_r5` states this coverage as one Lean theorem.
+
+Only `erdos_719_codim_le_two` and `erdos_719_two` have counterparts among the upstream formal-conjectures statements (`Erdos719.erdos_719.variants.codim_le_two` and `Erdos719.erdos_719.variants.two`, the same statements with the quantifiers written as binders). The other rows have no upstream counterpart at the commit above.
 
 ## Registry entry: Challenge and Solution
 
@@ -87,6 +120,17 @@ Five of the unconditional ranges above are set up for the [Palomar registry](htt
 
 The other results in the tables (the single cases, the codimension cases, the even-$r$ range, the conditional results and the lower bounds) stay in this repository and are checked by `verify.sh`, but they are not part of this Comparator configuration.
 
+## Changes in version 2
+
+Version 2.0.0 adds new Lean theorems (table [Added in version 2](#added-in-version-2)). It removes, renames or weakens no theorem of version 1. The registry files `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` are unchanged.
+
+- New files: `Erdos719/ThreeRGe8.lean` (the cone $2n + 3r \le r^2 + 10$, and the helper lemmas shared by the next two files), `Erdos719/GraphCaseR2.lean` (the graph case), `Erdos719/CubicCone.lean` (the cubic ranges), `Erdos719/SmallThreeR.lean` ($r = 6, 7, 8$ and the covering inequality), `Erdos719/R4N12.lean` (the case $(4, 12)$, with its own copies of the lemmas it needs, importing only the definitions), `Erdos719/Coverage.lean` (coverage of $n \le 3r$).
+- `Erdos719/Definitions.lean` gains two statement definitions (`erdos_719_universal_d0_three_cone_stmt`, `erdos_719_three_r_ge_eight_stmt`). Nothing existing in it changed. `Erdos719/MainTheorem.lean` gains the version 2 wrappers.
+- `Audit.lean` and the `required` list of `verify.sh` include every new headline theorem.
+- The new files were developed on Lean and Mathlib `v4.34.1` and independently validated there. For this release they were ported to `v4.37.0`. The port changed proofs only: deprecated lemma names (`Finset.nonempty_iff_ne_empty`, `Finset.singleton_ne_empty`, `Real.exp_nat_mul`, whose replacement takes its arguments in the other order), and one copy of the helper lemmas (`cliquesOf`, `IsFaceDisjoint`, `HitsCliques`, the primal bridge, Graham–Sloane, Caro–Wei, cycle peeling, `universal_d0_three_exclusion` and others) in place of three. The `SmallThreeR` copies of $n \le 3r$ for $r \ge 8$ and of the cone from $r \ge 6$ were removed in favour of `erdos_719_three_r_ge_eight` and `erdos_719_universal_d0_three_cone`, which state the same or more.
+- How the statements were compared: the types printed by `#check` for every new headline theorem agree line for line between the validated `v4.34.1` sources and this release (`erdos_719_r4_n12` needed no proof change). The one difference is in the body of `SmallThreeR.PureCover`, which now names the shared `ThreeRGe8.IsFaceDisjoint` and `ThreeRGe8.HitsCliques` (their definitions are identical to the removed copies). The validation's kernel checks, which assign each theorem to an independently written statement of #719 or of the covering inequality, also pass. The types of all version 1 theorems and `_stmt` propositions are identical to version 1.1.0.
+- Previews of version 2 on Lean `v4.34.1` are tagged `v2.0.0-lean4.34` and `v2.1.0-lean4.34` (branch `v2-lean-4.34`, based on version 1.0.0). This release contains everything in them.
+
 ## Changes in version 1.1.0
 
 Version 1.1.0 ports the Lean project from Lean and Mathlib `v4.34.1` to `v4.37.0` and adds the registry files. No theorem statement changed.
@@ -104,7 +148,7 @@ The companion notes and the archived reviews were written for version 1.0.0 and 
 
 The results come with three kinds of evidence. They are kept apart here and in the notes.
 
-1. Lean kernel proofs. Every row of the tables above. These are the only results of this repository that a reader can accept by running Lean.
+1. Lean kernel proofs. Every row of the tables above, for version 1 and version 2. These are the only results of this repository that a reader can accept by running Lean.
 2. Python checks. The scripts in `scripts/` use only the Python standard library. Some recompute finite facts from scratch (exhaustive enumeration of packing types, exact rational arithmetic on stored certificates). Others replay stored data from `data/`, which checks the arithmetic of that data and not how the data was found.
 3. External or unreplayed inputs. Covering-number lower bounds from the literature and solver logs (SAT and C++ searches) recorded in `data/`. The notes say where these are used. None of them is needed for a Lean result.
 
@@ -118,13 +162,24 @@ This classification compares our results with the prior work listed below (Chen,
 - First Lean formalisations of results claimed informally by others: $n = r + 3$ for $r \ge 3$ (issue #72, case $D \le 3$; Yu for $r \ge 4$; Zeraoulia for $(3, 6)$), $n = r + 4$ for $r = 3$ and for $r \ge 6$ (Zeraoulia; Yu and issue #72), $(3, 8)$ and $(3, 9)$ (Zeraoulia), and most of the range $n \le 2r - 1$ (Yu up to $r + 1 + \lfloor r/2 \rfloor$, issue #72 up to $2r - 2$ or $2r - 3$). Within $n \le 2r - 1$ only the top orders are not covered by those informal claims.
 - The linear ranges $n \le 2r$, $n \le 2r + 1$, $40n \le 127r - 393$, $n \le 3r$ for $r \ge 25$, and $1120n + 19263 \le 4047r$: new as explicit bounds that hold for every $r$ in their range, but for all sufficiently large $r$ they lie inside the informal claim $n \le r + c\,r\log r$ of issue #72, whose threshold is not given explicitly.
 - Already known: $n \le r + 2$ (Chen, in Lean), the graph case $r = 2$ (classical, and Chen in Lean), and the lower bounds on $\mathrm{ex}_3$ (Turán's construction; only the formalisation is ours).
+- `erdos_719_of_packing_le_three` (every $H$ with $t(H) \le 3$): first Lean formalisation of a consequence of Parker's theorem (see prior work). For $(r + 1)$-uniform families with packing number at most 3, Parker proves $\tau \le \lceil (r + 2)/2 \rceil \nu$, which is at most $r\,\nu$ for $r \ge 2$, and deleting such a cover of the copies of $K_{r+1}^r$ in $H$ gives the decomposition.
+
+Version 2 (searches of GitHub, Zenodo and arXiv on 17 December 2026 in addition to the sources below, not a full literature search):
+
+- The cubic ranges are new. They go far beyond every earlier claim we know of for finite orders, the largest of which is $n \le r + c\,r\log r$ for fixed $c < 1/2$ and unspecified large $r$ (issue #72, a paper claim). Since $0.0081\,r^3 \ge r + \tfrac12 r \ln r$ for every $r \ge 70$, they also give a Lean proof of the $n$-form of that claim, with $c = 1/2$, for every $r \ge 70$. They are of a different kind from the asymptotic statements for fixed $r$ and large $n$ in the 1337isnot1337 research note (see prior work), which hold up to an error $o(n^r)$.
+- The range $2n + 3r \le r^2 + 10$ (about $n \le r^2/2$, against about $r^2/8$ for the version 1 quadratic range) is new.
+- $n \le 3r$ for every $r \ge 6$, and so $n \le 3r$ for $6 \le r \le 24$: new as an explicit bound for every $r$ in the range. It lies inside the informal claim of issue #72 only for large $r$ ($3r \le r + c\,r\log r$ needs $\log r > 2/c > 4$), and that claim gives no explicit threshold.
+- The cases $(4, 12)$, $(6, 14)$, $(6, 16..18)$, $(7, 16..21)$ and $(8, 26..27)$ are new.
+- The covering inequality at $(6, 18)$, $(7, 21)$, $(8, 27)$ is new as far as we know.
+- Not new: the graph case `erdos_719_two` (classical, first formalised by Chen; ours is independent), and the two corollaries of the $r \ge 70$ cubic theorem, which add nothing beyond it.
 
 ## What is not claimed
 
 - Erdős Problem #719 is open. No result here covers all $(r, n)$.
-- The range $n \le 3r$ is proved in Lean only for $r \ge 25$. It is not claimed for $5 \le r \le 24$ in this version.
-- No cubic range ($n$ of order $r^3$) is claimed.
-- The graph case $r = 2$ for all $n$ (upstream `erdos_719.variants.two`) is not proved here. It is classical and was formalized by Chen (see prior work).
+- The range $n \le 3r$ is proved in Lean for every $r \ge 6$, and with version 1 and $(4, 12)$ for every $r \ge 2$ except the pairs $(5, 13)$, $(5, 14)$ and $(5, 15)$. Nothing is claimed for those three pairs.
+- The cubic ranges start at $r = 70$. Below $r = 70$ the largest ranges are the cone $2n + 3r \le r^2 + 10$ and the single cases. The registry entry (`Challenge.lean`) still covers only the five version 1 ranges listed in its table, including $n \le 3r$ for $r \ge 25$.
+- The graph case $r = 2$ for all $n$ (upstream `erdos_719.variants.two`) is proved here (`erdos_719_two`), but it is classical and Chen formalised it first (see prior work).
+- The paper arguments behind the version 2 Lean files are not part of this repository, and the notes in `paper/` do not cover them. For version 2 the Lean kernel is the only check offered.
 - The cases $(3, 10)$, $(3, 11)$ and $(3, 12)$ are not Lean-checked in full (see evidence classes).
 - The notes contain statements beyond the Lean tables (for example the range $n \le r \ln r$ for $r \ge 28$ in the quadratic-cone note, which is a real-variable deduction from the quadratic range). Those are paper proofs only.
 
@@ -137,6 +192,9 @@ These are the earlier results the notes cite. They are listed separately from th
 - Yi Yu, *Erdős Problem 719 Holds When Each Edge Lies in ≤ 1 + ⌊r/2⌋ Copies of $K_{r+1}^r$*, Zenodo, 3 December 2026, [doi:10.5281/zenodo.24766617](https://doi.org/10.5281/zenodo.24766617). A paper proof under a bound on edge multiplicity, which gives $n \le r + 1 + \lfloor r/2 \rfloor$. No Lean formalization.
 - Rafik Zeraoulia, *The Erdős–Sauer Clique Decomposition Problem for 3-Graphs: Verification through Nine Vertices and Local Packing Reductions*, Zenodo, 7 September 2026, [doi:10.5281/zenodo.22568303](https://doi.org/10.5281/zenodo.22568303). A paper proof for $r = 3$, $n \le 9$. No Lean formalization. We make no priority claim for $(3, 8)$ or $(3, 9)$.
 - The repository [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures), [issue #72](https://github.com/1337isnot1337/solved-conjectures/issues/72) (opened 20 November 2026) and [`MULTIPLICITY.md`](https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md) (a "partial theorem" dated 12 December 2026). For $r \ge 3$ it claims on paper, without Lean, the bound for every hypergraph in which each edge lies in at most $D$ copies of $K_{r+1}^r$, in three cases: $D \le 3$; $D \le r - r/\lfloor r/2 \rfloor$; and, for any fixed $0 < c < 1/2$ and all sufficiently large $r$, $D \le c\,r \log r$. Since $D \le n - r$, the second case gives $n \le 2r - 2$ for even $r$ and $n \le 2r - 3$ for odd $r \ge 5$, and the third gives $n \le r + c\,r\log r$ for all sufficiently large $r$, with no multiplicity assumption. We did not check these proofs.
+
+- Alex Parker, *New bounds on a generalization of Tuza's conjecture*, [arXiv:2406.06501](https://arxiv.org/abs/2406.06501), Electronic Journal of Combinatorics 32(2) (2025), P2.20, [doi:10.37236/13355](https://doi.org/10.37236/13355). For a $k$-uniform hypergraph it proves the Aharoni–Zerbib bound $\tau^{(k-1)} \le \lceil (k + 1)/2 \rceil\,\nu^{(k-1)}$ when $\nu^{(k-1)} \le 3$. With $k = r + 1$ this is the covering inequality behind #719 for packing number at most 3.
+- The research note [`docs/erdos-sauer-research.md`](https://github.com/1337isnot1337/solved-conjectures/blob/871d52de2db6abdd1beb4fda820bd430a79b359d/docs/erdos-sauer-research.md) in 1337isnot1337/solved-conjectures (commit `871d52de`, 6 December 2026). For fixed $r$ it derives that the largest number of pieces is $\mathrm{ex}_r(n; K_{r+1}^r) + o(n^r)$, from Theorem 1.10 of Basit, McGinnis, Simmons, Sinnwell and Zerbib and Theorem 1.1 of Rödl, Schacht, Siggers and Tokushige. It proves a fractional covering bound $\tau \le \gamma_r\,\nu^*$ with $\gamma_3 = 20/7$ and $\gamma_r = r - 1$ for $r \ge 4$, which gives $D(G) \le \mathrm{ex}_r(n; K_{r+1}^r) - (r - \gamma_r)\nu(G) + o(n^r)$. It proves the exact bound for $r \ge 3$ when every $r$-edge lies in at most two copies of $K_{r+1}^r$ (which holds when $n \le r + 2$). It does not treat explicit ranges such as $n \le 3r$, quadratic or cubic ranges. We did not check its proofs.
 
 The notes also cite B. Jain's SAT proofs for $r = 3$ through eight vertices ([BhavJain07/open-problems-results](https://github.com/BhavJain07/open-problems-results)) and, for covering numbers, Applegate, Rains and Sloane (2003) and the La Jolla Coverings Repository.
 
@@ -170,6 +228,12 @@ The notes were written before this repository was assembled. For this release on
 | `Erdos719/ExcessR3.lean` | Triple excess, $(3, 9)$, lower bounds on $\mathrm{ex}_3$, conditional $(3, 10..12)$ |
 | `Erdos719/MainTheorem.lean` | Public theorems |
 | `Erdos719/CodimFourCone.lean` | Self-contained proof of $n = r + 4$ for $r \ge 2$ and of the cone, importing only the definitions |
+| `Erdos719/ThreeRGe8.lean` | Version 2: the cone $2n + 3r \le r^2 + 10$, $n \le 3r$ for $r \ge 8$, and the helper lemmas shared with the next two files |
+| `Erdos719/CubicCone.lean` | Version 2: the cubic ranges |
+| `Erdos719/SmallThreeR.lean` | Version 2: $r = 6, 7, 8$ up to $n = 18, 21, 27$, the covering inequality at those points, $n \le 3r$ for $r \ge 6$ |
+| `Erdos719/GraphCaseR2.lean` | Version 2: the graph case $r = 2$ |
+| `Erdos719/R4N12.lean` | Version 2: the case $(4, 12)$ |
+| `Erdos719/Coverage.lean` | Version 2: coverage of $n \le 3r$ |
 | `Audit.lean` | `#print axioms` for every public theorem |
 | `scripts/` | Python checkers (standard library only) |
 | `data/` | Certificates, witnesses, search logs and search code used by the checkers and the notes, with `data/SHA256SUMS` |
@@ -195,7 +259,7 @@ lake exe cache get   # download the prebuilt Mathlib for the pinned version
 3. checks that the five Challenge theorems and the five definitions have the same types (and, for the definitions, the same bodies) in `Challenge` and in `Solution`,
 4. runs `lake env lean Audit.lean`, prints the axioms of every public theorem and fails unless they are within `propext`, `Classical.choice` and `Quot.sound`,
 5. runs the Python checkers in `scripts/`,
-6. checks that the three notes are present,
+6. checks that the three notes are present (they describe version 1 only),
 
 and prints `VERIFY_OK` as its last line when everything passes. With Mathlib already downloaded, a run takes a few minutes on a laptop.
 
@@ -212,6 +276,7 @@ Review history, as recorded in `reviews/`:
 - All blind reviews so far come from a single model family.
 - An independent validation of the Lean statements by Claude Opus 5.5 (17 December 2026) compiled every module from scratch, checked the axioms of all declarations, compared the definitions with formal-conjectures and checked non-vacuity on small cases in the kernel. It asked for six wording fixes in this README and the notes, which were made in version 1.0.0. Its report is not part of this repository.
 - Claude Opus 5.5 also made the port to Lean `v4.37.0` in version 1.1.0.
+- Version 2: the new Lean files were produced in the same way, with AI assistance, and machine-checked in Lean 4. An independent validation by Claude Opus 5.5 (17 December 2026) compiled them from their source commits, swept the axioms of every declaration, checked each headline statement in the kernel against an independently written statement of #719 or of the covering inequality, and checked the coverage of $n \le 3r$. It found no soundness problem and asked for six presentation fixes (the audited build, the two corollaries, the covering statements, one copy of the shared helpers, credit for the graph case, the exact coverage), which version 2 applies. A separate validation of the $(4, 12)$ proof checked its statement in the kernel in the same way and found no soundness problem. Claude Opus 5.5 made the port to `v4.37.0` and assembled version 2. Its report is not part of this repository.
 
 ## License
 

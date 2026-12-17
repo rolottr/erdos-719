@@ -8,3 +8,9 @@ public import Erdos719.QuadFinite
 public import Erdos719.ExcessR3
 public import Erdos719.MainTheorem
 public import Erdos719.CodimFourCone
+public import Erdos719.ThreeRGe8
+public import Erdos719.GraphCaseR2
+public import Erdos719.CubicCone
+public import Erdos719.SmallThreeR
+public import Erdos719.R4N12
+public import Erdos719.Coverage

@@ -214,4 +214,21 @@ def erdos_719_three_r_ge_25_stmt : Prop :=
         H.IsCompleteHypergraphDecomposition r D ∧
           D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1)
 
+/-- Universal `d₀ = 3` primal quadratic cone `2 * n + 3 * r ≤ r ^ 2 + 10` (`r ≥ 4`) of
+Erdős Problem 719. -/
+def erdos_719_universal_d0_three_cone_stmt : Prop :=
+  ∀ r : ℕ, 4 ≤ r → ∀ n : ℕ, 2 * n + 3 * r ≤ r ^ 2 + 10 →
+    ∀ H : Finset (Finset (Fin n)), H.IsUniform r →
+      ∃ D : Finset (Finset (Fin n)),
+        H.IsCompleteHypergraphDecomposition r D ∧
+          D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1)
+
+/-- The `n ≤ 3 * r` linear regime for all `r ≥ 8` of Erdős Problem 719 (primal decomposition bound). -/
+def erdos_719_three_r_ge_eight_stmt : Prop :=
+  ∀ r : ℕ, 8 ≤ r → ∀ n : ℕ, n ≤ 3 * r →
+    ∀ H : Finset (Finset (Fin n)), H.IsUniform r →
+      ∃ D : Finset (Finset (Fin n)),
+        H.IsCompleteHypergraphDecomposition r D ∧
+          D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1)
+
 end Erdos719
