@@ -4,6 +4,8 @@ import Erdos719.ExtendedCone
 import Erdos719.QuadraticCone
 import Erdos719.QuadFinite
 import Erdos719.ExcessR3
+import Erdos719.ThreeRGe8
+import Erdos719.GraphCaseR2
 
 /-!
 # Main Theorems — Erdős Problem #719
@@ -136,49 +138,49 @@ theorem erdos_719_linear_4047_1120_ge_24 :
             D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1) :=
   Erdos719.Quad.erdos_719_linear_4047_1120_ge_24
 
-/-- Unconditional pure-kernel closure of Erdős #719 at `(r = 3, n = 8)`. -/
+/-- Unconditional closure of Erdős #719 at `(r = 3, n = 8)`. -/
 theorem erdos_719_r3_n8 (H : Finset (Finset (Fin 8))) (hH : H.IsUniform 3) :
     ∃ D : Finset (Finset (Fin 8)),
       H.IsCompleteHypergraphDecomposition 3 D ∧
         D.card ≤ Hypergraph.cliqueExtremalNumber 8 3 4 :=
   Erdos719.QuadFinite.erdos_719_r3_n8 H hH
 
-/-- Unconditional pure-kernel closure of Erdős #719 at `(r = 3, n = 9)`. -/
+/-- Unconditional closure of Erdős #719 at `(r = 3, n = 9)`. -/
 theorem erdos_719_r3_n9 (H : Finset (Finset (Fin 9))) (hH : H.IsUniform 3) :
     ∃ D : Finset (Finset (Fin 9)),
       H.IsCompleteHypergraphDecomposition 3 D ∧
         D.card ≤ Hypergraph.cliqueExtremalNumber 9 3 4 :=
   Erdos719.ExcessR3.erdos_719_r3_n9 H hH
 
-/-- Unconditional pure-kernel closure of Erdős #719 at `(r = 4, n = 10)`. -/
+/-- Unconditional closure of Erdős #719 at `(r = 4, n = 10)`. -/
 theorem erdos_719_r4_n10 (H : Finset (Finset (Fin 10))) (hH : H.IsUniform 4) :
     ∃ D : Finset (Finset (Fin 10)),
       H.IsCompleteHypergraphDecomposition 4 D ∧
         D.card ≤ Hypergraph.cliqueExtremalNumber 10 4 5 :=
   Erdos719.QuadFinite.erdos_719_r4_n10 H hH
 
-/-- Unconditional pure-kernel closure of Erdős #719 at `(r = 4, n = 11)`. -/
+/-- Unconditional closure of Erdős #719 at `(r = 4, n = 11)`. -/
 theorem erdos_719_r4_n11 (H : Finset (Finset (Fin 11))) (hH : H.IsUniform 4) :
     ∃ D : Finset (Finset (Fin 11)),
       H.IsCompleteHypergraphDecomposition 4 D ∧
         D.card ≤ Hypergraph.cliqueExtremalNumber 11 4 5 :=
   Erdos719.QuadFinite.erdos_719_r4_n11 H hH
 
-/-- Unconditional pure-kernel closure of Erdős #719 at `(r = 5, n = 11)`. -/
+/-- Unconditional closure of Erdős #719 at `(r = 5, n = 11)`. -/
 theorem erdos_719_r5_n11 (H : Finset (Finset (Fin 11))) (hH : H.IsUniform 5) :
     ∃ D : Finset (Finset (Fin 11)),
       H.IsCompleteHypergraphDecomposition 5 D ∧
         D.card ≤ Hypergraph.cliqueExtremalNumber 11 5 6 :=
   Erdos719.QuadFinite.erdos_719_r5_n11 H hH
 
-/-- Unconditional pure-kernel closure of Erdős #719 at `(r = 5, n = 12)`. -/
+/-- Unconditional closure of Erdős #719 at `(r = 5, n = 12)`. -/
 theorem erdos_719_r5_n12 (H : Finset (Finset (Fin 12))) (hH : H.IsUniform 5) :
     ∃ D : Finset (Finset (Fin 12)),
       H.IsCompleteHypergraphDecomposition 5 D ∧
         D.card ≤ Hypergraph.cliqueExtremalNumber 12 5 6 :=
   Erdos719.QuadFinite.erdos_719_r5_n12 H hH
 
-/-- Unconditional pure-kernel closure of Erdős #719 at `(r = 6, n = 12)`. -/
+/-- Unconditional closure of Erdős #719 at `(r = 6, n = 12)`. -/
 theorem erdos_719_r6_n12 (H : Finset (Finset (Fin 12))) (hH : H.IsUniform 6) :
     ∃ D : Finset (Finset (Fin 12)),
       H.IsCompleteHypergraphDecomposition 6 D ∧
@@ -224,5 +226,54 @@ theorem erdos_719_r3_n12_of_t_not_4_to_12 (H : Finset (Finset (Fin 12))) (hH : H
       H.IsCompleteHypergraphDecomposition 3 D ∧
         D.card ≤ Hypergraph.cliqueExtremalNumber 12 3 4 :=
   Erdos719.ExcessR3.erdos_719_r3_n12_of_t_not_4_to_12 H hH ht
+
+/-! ### Version 2: cone `2n + 3r ≤ r² + 10` (`r ≥ 4`), `n ≤ 3r` (`r ≥ 8`), and the graph case (`r = 2`) -/
+
+/-- **Cone `2 * n + 3 * r ≤ r ^ 2 + 10` (`r ≥ 4`):**
+Proves the Erdős #719 decomposition bound through a hitting set on `cliquesOf n r H` and a
+Caro–Wei bound with one dummy edge (`Erdos719/ThreeRGe8.lean`). -/
+theorem erdos_719_universal_d0_three_cone : erdos_719_universal_d0_three_cone_stmt :=
+  Erdos719.ThreeRGe8.erdos_719_universal_d0_three_cone
+
+/-- **Primal Linear Regime `n ≤ 3 * r` (`r ≥ 8`):**
+Direct corollary of `erdos_719_universal_d0_three_cone`. -/
+theorem erdos_719_three_r_ge_eight : erdos_719_three_r_ge_eight_stmt :=
+  Erdos719.ThreeRGe8.erdos_719_three_r_ge_eight
+
+/-- Unconditional closure of Erdős #719 at `(r = 6, n = 14)` (`2*14 + 3*6 = 46 = 6^2 + 10`). -/
+theorem erdos_719_r6_n14 (H : Finset (Finset (Fin 14))) (hH : H.IsUniform 6) :
+    ∃ D : Finset (Finset (Fin 14)),
+      H.IsCompleteHypergraphDecomposition 6 D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber 14 6 7 :=
+  Erdos719.ThreeRGe8.erdos_719_universal_d0_three_cone 6 (by omega) 14 (by omega) H hH
+
+/-- Unconditional closure of Erdős #719 at `r = 7`, all `n ≤ 19` (`2*19 + 3*7 = 59 = 7^2 + 10`). -/
+theorem erdos_719_r7_le_19 (n : ℕ) (hn : n ≤ 19) (H : Finset (Finset (Fin n))) (hH : H.IsUniform 7) :
+    ∃ D : Finset (Finset (Fin n)),
+      H.IsCompleteHypergraphDecomposition 7 D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber n 7 8 :=
+  Erdos719.ThreeRGe8.erdos_719_universal_d0_three_cone 7 (by omega) n (by omega) H hH
+
+/-- **Graph case (`r = 2`, all `n : ℕ`, Erdős–Goodman–Pósa 1966):** a classical theorem, first
+formalised in Lean by Ying Chen (https://github.com/yingchen066/lhd-extremal-graphs-lean); this is an
+independent formalisation.
+Every `2`-uniform hypergraph on `n` vertices decomposes into at most
+`⌊n² / 4⌋ ≤ Hypergraph.cliqueExtremalNumber n 2 3` edge-disjoint edges and triangles. -/
+theorem erdos_719_two : erdos_719_two_stmt :=
+  Erdos719.GraphCaseR2.erdos_719_two
+
+/-- Unconditional closure of Erdős #719 at `(r = 2, n = 5)`. -/
+theorem erdos_719_r2_n5 (H : Finset (Finset (Fin 5))) (hH : H.IsUniform 2) :
+    ∃ D : Finset (Finset (Fin 5)),
+      H.IsCompleteHypergraphDecomposition 2 D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber 5 2 3 :=
+  Erdos719.GraphCaseR2.erdos_719_r2_n5 H hH
+
+/-- Unconditional closure of Erdős #719 at `(r = 2, n = 6)`. -/
+theorem erdos_719_r2_n6 (H : Finset (Finset (Fin 6))) (hH : H.IsUniform 2) :
+    ∃ D : Finset (Finset (Fin 6)),
+      H.IsCompleteHypergraphDecomposition 2 D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber 6 2 3 :=
+  Erdos719.GraphCaseR2.erdos_719_r2_n6 H hH
 
 end Erdos719

@@ -6,3 +6,8 @@ import Erdos719.QuadFinite
 import Erdos719.ExcessR3
 import Erdos719.MainTheorem
 import Erdos719.CodimFourCone
+import Erdos719.ThreeRGe8
+import Erdos719.GraphCaseR2
+import Erdos719.CubicCone
+import Erdos719.SmallThreeR
+import Erdos719.Coverage
