@@ -1,6 +1,8 @@
 # Erdős Problem #719: Lean 4 proofs in bounded ranges
 
-Version 2.0.0. Lean 4 (`v4.37.0`) and Mathlib (`v4.37.0`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers. Version 2 adds ranges of cubic order, $n \le 0.0081\,r^3$ for every $r \ge 70$ up to $n \le 0.0235\,r^3$ for every $r \ge 10^6$, the range $2n + 3r \le r^2 + 10$ for $r \ge 4$, $n \le 3r$ for every $r \ge 6$, and the case $(4, 12)$ (see [Changes in version 2](#changes-in-version-2)).
+Version 2.2.0. Lean 4 (`v4.37.0`) and Mathlib (`v4.37.0`) proofs of Erdős Problem #719 in several bounded ranges of the uniformity $r$ and the number of vertices $n$, with three companion notes and standard-library Python checkers. Version 2 adds ranges of cubic order, $n \le 0.0081\,r^3$ for every $r \ge 70$ up to $n \le 0.0235\,r^3$ for every $r \ge 10^6$, the range $2n + 3r \le r^2 + 10$ for $r \ge 4$, and $n \le 3r$ for every $r \ge 2$ with no exception (see [Changes in 2.2](#changes-in-22) and [Changes in version 2](#changes-in-version-2)).
+
+Release status — **preliminary: statements checked independently, wording review may follow**.
 
 The full problem is open. This repository does not solve it. Section [What is not claimed](#what-is-not-claimed) lists the limits.
 
@@ -93,12 +95,15 @@ Every row is a Lean kernel proof (evidence class 1, see [Evidence classes](#evid
 | `erdos_719_two` | `MainTheorem.lean` (proof in `GraphCaseR2.lean`) | $r = 2$, every $n$ | Lean | not new: the classical graph case, first formalised in Lean by Ying Chen (see [Prior work](#prior-work)). Ours is an independent formalisation |
 | `erdos_719_r2_n5`, `erdos_719_r2_n6` | `MainTheorem.lean` | $(2, 5)$, $(2, 6)$ | Lean | instances of `erdos_719_two` |
 | `erdos_719_r4_n12` | `R4N12.lean` | $(4, 12)$ | Lean | new |
-| `Coverage.coverage_three_r` | `Coverage.lean` | every $r \ge 2$ and $n \le 3r$ except $(4, 12)$, $(5, 13)$, $(5, 14)$, $(5, 15)$ | Lean | a case split over the theorems above (except $(4, 12)$) and version 1 |
+| `erdos_719_r5_le_15` | `R5N15.lean` | $r = 5$ and $n \le 15$ | Lean | new for $n = 13, 14, 15$ |
+| `erdos_719_r5_n13`, `erdos_719_r5_n14`, `erdos_719_r5_n15` | `R5N15.lean` | $(5, 13)$, $(5, 14)$, $(5, 15)$ | Lean | new (instances of `erdos_719_r5_le_15`) |
+| `Coverage.coverage_three_r` | `Coverage.lean` | every $r \ge 2$ and $n \le 3r$ except $(4, 12)$, $(5, 13)$, $(5, 14)$, $(5, 15)$ | Lean | a case split over the theorems above (except $(4, 12)$ and $r = 5, n \ge 13$) and version 1 |
 | `Coverage.coverage_three_r_except_r5` | `Coverage.lean` | every $r \ge 2$ and $n \le 3r$ except $(5, 13)$, $(5, 14)$, $(5, 15)$ | Lean | the previous row plus `erdos_719_r4_n12` |
+| `Coverage.coverage_three_r_all` | `Coverage.lean` | every $r \ge 2$ and $n \le 3r$, with no exception | Lean | the previous row plus `erdos_719_r5_le_15` |
 
-Three further theorems of `SmallThreeR.lean` are not statements of #719. `SmallThreeR.erdos_719_pure_r6_n18`, `erdos_719_pure_r7_n21` and `erdos_719_pure_r8_n27` prove the covering inequality $\tau(Q) \le r\,\nu(Q)$ at $(r, N) = (6, 18)$, $(7, 21)$ and $(8, 27)$: for every family $Q$ of $(r + 1)$-subsets of an $N$-point set there are a set $P \subseteq Q$ of members that pairwise share no $r$-subset and a set of at most $r\,|P|$ $r$-subsets that meets every member of $Q$. This inequality is stronger than #719 at that point. A separate Lean lemma (`SmallThreeR.exists_decomp_of_pure_cover_le`) derives #719 for every $n \le N$ from it, which is how the rows for $r = 6, 7, 8$ above are proved. The three covering statements are new as far as we know (evidence class 1).
+Four further theorems are not statements of #719. `SmallThreeR.erdos_719_pure_r6_n18`, `erdos_719_pure_r7_n21` and `erdos_719_pure_r8_n27` (in `SmallThreeR.lean`) prove the covering inequality $\tau(Q) \le r\,\nu(Q)$ at $(r, N) = (6, 18)$, $(7, 21)$ and $(8, 27)$: for every family $Q$ of $(r + 1)$-subsets of an $N$-point set there are a set $P \subseteq Q$ of members that pairwise share no $r$-subset and a set of at most $r\,|P|$ $r$-subsets that meets every member of $Q$. Likewise, `Erdos719.erdos_719_pure_r5_n15` (in `R5N15.lean`, supported by `R5N15.priceBound_all` and `R5Reduction.coverOfPrices`) proves the covering inequality at $(r, N) = (5, 15)$: if every packing (members pairwise sharing fewer than $5$ points) of a $6$-uniform family $G$ of $6$-subsets of `Fin 15` has at most $t$ members, then there is a family of at most $5t$ five-subsets of `Fin 15` such that every member of $G$ contains one of them. This inequality is stronger than #719 at that point. Separate Lean lemmas (`SmallThreeR.exists_decomp_of_pure_cover_le` and `R5Reduction.rankFiveReduction`) derive #719 for every $n \le N$ from these covering bounds, which is how the rows for $r = 5, 6, 7, 8$ above are proved. These covering statements are new as far as we know (evidence class 1).
 
-Coverage of $n \le 3r$. With version 1, the theorems of version 2 prove #719 in Lean for every $r \ge 2$ and every $n \le 3r$ except the three pairs $(5, 13)$, $(5, 14)$ and $(5, 15)$. No Lean theorem of this repository covers those three pairs, and no claim is made for them. `Coverage.coverage_three_r_except_r5` states this coverage as one Lean theorem.
+Coverage of $n \le 3r$. With version 1 and version 2.2, the theorems of this repository prove #719 in Lean for every $r \ge 2$ and every $n \le 3r$, with no exception. `Coverage.coverage_three_r_all` states this complete coverage as one Lean theorem.
 
 Only `erdos_719_codim_le_two` and `erdos_719_two` have counterparts among the upstream formal-conjectures statements (`Erdos719.erdos_719.variants.codim_le_two` and `Erdos719.erdos_719.variants.two`, the same statements with the quantifiers written as binders). The other rows have no upstream counterpart at the commit above.
 
@@ -119,6 +124,17 @@ Five of the unconditional ranges above are set up for the [Palomar registry](htt
 `Solution.lean` proves each of them by applying the theorem in the last column, whose statement is the same proposition written with `∀`. [Comparator](https://github.com/leanprover/comparator) checks that the Solution declarations have the same types as the Challenge declarations and use only `propext`, `Quot.sound` and `Classical.choice` (`comparator.json`). `formalization.yaml` records the provenance, sources, AI assistance and review history in the [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) v0.4 format.
 
 The other results in the tables (the single cases, the codimension cases, the even-$r$ range, the conditional results and the lower bounds) stay in this repository and are checked by `verify.sh`, but they are not part of this Comparator configuration.
+
+## Changes in 2.2
+
+Version 2.2.0 closes the last three pairs with $n \le 3r$ — $(5, 13)$, $(5, 14)$ and $(5, 15)$ — giving a single Lean theorem for every $r \ge 2$ and $n \le 3r$ with no exception. It removes, renames or weakens no theorem of version 1 or version 2.0.0. The registry files `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` are unchanged.
+
+- New files: `Erdos719/R5Reduction.lean` (the explicit $399$-set packing on `Fin 15`, the finite account check, and the conditional reduction `rankFiveReduction`) and `Erdos719/R5N15.lean` (`R5N15.priceBound_all`, the covering inequality `erdos_719_pure_r5_n15`, and the #719 theorems `erdos_719_r5_le_15`, `erdos_719_r5_n13`, `erdos_719_r5_n14`, `erdos_719_r5_n15`). Finite checks use `decide +kernel` (kernel evaluation, no extra axiom).
+- The two new rank-five project modules contain no `set_option` directives.
+- `Erdos719/Coverage.lean` keeps `coverage_three_r` and `coverage_three_r_except_r5` unchanged and adds `Coverage.coverage_three_r_all` for every $r \ge 2$ and $n \le 3r$ with no exception.
+- `Audit.lean` and the `required` list of `verify.sh` add all seven new audited declarations (`R5N15.priceBound_all`, `erdos_719_pure_r5_n15`, `erdos_719_r5_le_15`, `erdos_719_r5_n13`, `erdos_719_r5_n14`, `erdos_719_r5_n15`, `Coverage.coverage_three_r_all`).
+- Porting to Lean and Mathlib `v4.37.0` required only the `module`, `public import` and `@[expose] public section` headers and one deprecated-lemma rename in `R5N15.lean` (`Finset.union_idempotent` to `Finset.union_self`). The `#check` types of the new headline theorems match the `v4.34.1` source and preview `v2.2.0-lean4.34` line for line, and no earlier public statement changed.
+- The Lean `v4.34.1` preview of this release is tagged `v2.2.0-lean4.34` on branch `v2-lean-4.34`.
 
 ## Changes in version 2
 
@@ -168,15 +184,15 @@ Version 2 (searches of GitHub, Zenodo and arXiv on 17 December 2026 in addition 
 
 - The cubic ranges are new. They go far beyond every earlier claim we know of for finite orders, the largest of which is $n \le r + c\,r\log r$ for fixed $c < 1/2$ and unspecified large $r$ (issue #72, a paper claim). Since $0.0081\,r^3 \ge r + \tfrac12 r \ln r$ for every $r \ge 70$, they also give a Lean proof of the $n$-form of that claim, with $c = 1/2$, for every $r \ge 70$. They are of a different kind from the asymptotic statements for fixed $r$ and large $n$ in the 1337isnot1337 research note (see prior work), which hold up to an error $o(n^r)$.
 - The range $2n + 3r \le r^2 + 10$ (about $n \le r^2/2$, against about $r^2/8$ for the version 1 quadratic range) is new.
-- $n \le 3r$ for every $r \ge 6$, and so $n \le 3r$ for $6 \le r \le 24$: new as an explicit bound for every $r$ in the range. It lies inside the informal claim of issue #72 only for large $r$ ($3r \le r + c\,r\log r$ needs $\log r > 2/c > 4$), and that claim gives no explicit threshold.
-- The cases $(4, 12)$, $(6, 14)$, $(6, 16..18)$, $(7, 16..21)$ and $(8, 26..27)$ are new.
-- The covering inequality at $(6, 18)$, $(7, 21)$, $(8, 27)$ is new as far as we know.
+- $n \le 3r$ for every $r \ge 2$, with no exception (`Coverage.coverage_three_r_all`): new as an explicit bound for every $r \ge 2$. It lies inside the informal claim of issue #72 only for large $r$ ($3r \le r + c\,r\log r$ needs $\log r > 2/c > 4$), and that claim gives no explicit threshold.
+- The cases $(4, 12)$, $(5, 13)$, $(5, 14)$, $(5, 15)$, $(6, 14)$, $(6, 16..18)$, $(7, 16..21)$ and $(8, 26..27)$ are new.
+- The covering inequality at $(5, 15)$, $(6, 18)$, $(7, 21)$, $(8, 27)$ is new as far as we know.
 - Not new: the graph case `erdos_719_two` (classical, first formalised by Chen; ours is independent), and the two corollaries of the $r \ge 70$ cubic theorem, which add nothing beyond it.
 
 ## What is not claimed
 
 - Erdős Problem #719 is open. No result here covers all $(r, n)$.
-- The range $n \le 3r$ is proved in Lean for every $r \ge 6$, and with version 1 and $(4, 12)$ for every $r \ge 2$ except the pairs $(5, 13)$, $(5, 14)$ and $(5, 15)$. Nothing is claimed for those three pairs.
+- The range $n \le 3r$ is proved in Lean for every $r \ge 2$ with no exception (`Coverage.coverage_three_r_all`). Beyond $n \le 3r$, small cases such as $(3, 10..12)$ in Lean, $(4, 13)$ and $(5, 16)$ remain outside the unconditional Lean theorems.
 - The cubic ranges start at $r = 70$. Below $r = 70$ the largest ranges are the cone $2n + 3r \le r^2 + 10$ and the single cases. The registry entry (`Challenge.lean`) still covers only the five version 1 ranges listed in its table, including $n \le 3r$ for $r \ge 25$.
 - The graph case $r = 2$ for all $n$ (upstream `erdos_719.variants.two`) is proved here (`erdos_719_two`), but it is classical and Chen formalised it first (see prior work).
 - The paper arguments behind the version 2 Lean files are not part of this repository, and the notes in `paper/` do not cover them. For version 2 the Lean kernel is the only check offered.
@@ -233,7 +249,9 @@ The notes were written before this repository was assembled. For this release on
 | `Erdos719/SmallThreeR.lean` | Version 2: $r = 6, 7, 8$ up to $n = 18, 21, 27$, the covering inequality at those points, $n \le 3r$ for $r \ge 6$ |
 | `Erdos719/GraphCaseR2.lean` | Version 2: the graph case $r = 2$ |
 | `Erdos719/R4N12.lean` | Version 2: the case $(4, 12)$ |
-| `Erdos719/Coverage.lean` | Version 2: coverage of $n \le 3r$ |
+| `Erdos719/R5Reduction.lean` | Version 2.2: rank-five $399$-set packing on `Fin 15` and conditional reduction `rankFiveReduction` |
+| `Erdos719/R5N15.lean` | Version 2.2: local price estimate `R5N15.priceBound_all`, covering inequality at $(5, 15)$, and $r = 5$, $n \le 15$ |
+| `Erdos719/Coverage.lean` | Version 2 / 2.2: coverage of $n \le 3r$ for every $r \ge 2$ (`coverage_three_r_all`) |
 | `Audit.lean` | `#print axioms` for every public theorem |
 | `scripts/` | Python checkers (standard library only) |
 | `data/` | Certificates, witnesses, search logs and search code used by the checkers and the notes, with `data/SHA256SUMS` |
@@ -277,6 +295,7 @@ Review history, as recorded in `reviews/`:
 - An independent validation of the Lean statements by Claude Opus 5.5 (17 December 2026) compiled every module from scratch, checked the axioms of all declarations, compared the definitions with formal-conjectures and checked non-vacuity on small cases in the kernel. It asked for six wording fixes in this README and the notes, which were made in version 1.0.0. Its report is not part of this repository.
 - Claude Opus 5.5 also made the port to Lean `v4.37.0` in version 1.1.0.
 - Version 2: the new Lean files were produced in the same way, with AI assistance, and machine-checked in Lean 4. An independent validation by Claude Opus 5.5 (17 December 2026) compiled them from their source commits, swept the axioms of every declaration, checked each headline statement in the kernel against an independently written statement of #719 or of the covering inequality, and checked the coverage of $n \le 3r$. It found no soundness problem and asked for six presentation fixes (the audited build, the two corollaries, the covering statements, one copy of the shared helpers, credit for the graph case, the exact coverage), which version 2 applies. A separate validation of the $(4, 12)$ proof checked its statement in the kernel in the same way and found no soundness problem. Claude Opus 5.5 made the port to `v4.37.0` and assembled version 2. Its report is not part of this repository.
+- Version 2.2: `Erdos719/R5Reduction.lean` and `Erdos719/R5N15.lean` were produced in the same way, with AI assistance, and machine-checked in Lean 4 (`v4.34.1` and `v4.37.0`) with `decide +kernel` finite checks and standard axioms only, audited by `Audit.lean` and `verify.sh`. An independent review checked the five rank-five statements and the exception-free coverage theorem.
 
 ## License
 

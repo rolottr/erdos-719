@@ -106,6 +106,17 @@ example : Prop := Erdos719.erdos_719_three_r_ge_eight_stmt
 #print axioms Erdos719.Coverage.coverage_three_r
 #print axioms Erdos719.Coverage.coverage_three_r_except_r5
 
+-- Version 2.2: r = 5 and n ≤ 15 (R5Reduction.lean, R5N15.lean); erdos_719_pure_r5_n15 is the covering inequality
+#print axioms Erdos719.R5N15.priceBound_all
+#print axioms Erdos719.erdos_719_pure_r5_n15
+#print axioms Erdos719.erdos_719_r5_le_15
+#print axioms Erdos719.erdos_719_r5_n13
+#print axioms Erdos719.erdos_719_r5_n14
+#print axioms Erdos719.erdos_719_r5_n15
+
+-- Version 2.2: n ≤ 3r for every r ≥ 2, no exception (Coverage.lean)
+#print axioms Erdos719.Coverage.coverage_three_r_all
+
 -- Explicit finite packings used by the finite closures
 #print axioms Erdos719.QuadFinite.packing_132_fin12
 #print axioms Erdos719.QuadFinite.packing_80_fin12
