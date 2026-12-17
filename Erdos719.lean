@@ -1,5 +1,7 @@
 import Erdos719.Definitions
 import Erdos719.SharperCubic
+import Erdos719.TenTheorem
+import Erdos719.QuasiPoly
 import Erdos719.SuperPoly
 import Erdos719.Lemmas
 import Erdos719.ExtendedCone
