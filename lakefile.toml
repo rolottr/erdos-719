@@ -14,7 +14,7 @@ rev = "v4.37.0"
 
 [[lean_lib]]
 name = "Erdos719"
-roots = ["Erdos719", "Erdos719.R5Reduction", "Erdos719.R5N15", "Erdos719.SharperCubic"]
+roots = ["Erdos719", "Erdos719.R5Reduction", "Erdos719.R5N15", "Erdos719.SharperCubic", "Erdos719.SuperPoly"]
 
 [[lean_lib]]
 name = "Audit"

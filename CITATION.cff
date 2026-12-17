@@ -11,6 +11,8 @@ authors:
     given-names: Nicolas Fernando
     email: nmartini.dev@gmail.com
 abstract: >-
+  For every fixed natural degree d, the decomposition bound holds for all sufficiently
+  large ranks r and every n <= r^d. The repository contains
   Lean 4 (v4.37.0, Mathlib v4.37.0) proofs of Erdős Problem #719 (the
   Erdős–Sauer clique decomposition problem) for r-uniform hypergraphs in the
   ranges n <= 2r + 1 (r >= 3), 40n <= 127r - 393 (r >= 5),
