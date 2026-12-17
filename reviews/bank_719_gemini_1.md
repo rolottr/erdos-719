@@ -1,11 +1,11 @@
 # Adversarial Mathematical Review — Erdős #719 (Codimension 4 & $n \le 2r - 1$)
 
-**Reviewer:** `rev-gemini-719` (independent, zero-history adversarial audit)
+**Reviewer:** `review session` (independent, zero-history adversarial audit)
 **Reviewed files (only):**
-- [`719_upstream.lean`](file:///tmp/bank_review_719_gemini/719_upstream.lean)
-- [`Hypergraph_Finite.lean`](file:///tmp/bank_review_719_gemini/Hypergraph_Finite.lean)
-- [`claim_719_codim4.md`](file:///tmp/bank_review_719_gemini/claim_719_codim4.md)
-- [`verify_codim4.py`](file:///tmp/bank_review_719_gemini/verify_codim4.py)
+- `719_upstream.lean`
+- `Hypergraph_Finite.lean`
+- `claim_719_codim4.md`
+- `verify_codim4.py`
 
 ---
 
@@ -21,7 +21,7 @@
 ## 1. Statement & Duality Fidelity vs `719_upstream.lean` + `Hypergraph_Finite.lean`
 
 ### 1.1 Exact Lean definitions audited
-From [`Hypergraph_Finite.lean`](file:///tmp/bank_review_719_gemini/Hypergraph_Finite.lean):
+From `Hypergraph_Finite.lean`:
 - `Finset.IsUniform H r` (line 52): `∀ e ∈ H, e.card = r`. Simple $r$-uniform hypergraph on `Fin n`; `∅` is vacuously `r`-uniform (`isUniform_empty`).
 - `Finset.ContainsCompleteHypergraph H r (r + 1)` (lines 112–113): `∃ S : Finset (Fin n), S.card = r + 1 ∧ S.powersetCard r ⊆ H`.
   - When `n ≤ r`: no `S : Finset (Fin n)` has `S.card = r + 1`, so `¬ H.ContainsCompleteHypergraph r (r + 1)` is vacuously true for every `H`.
@@ -82,7 +82,7 @@ For $k = n - r \ge 1$ ($n = r + k$):
   For $k = 1, 2$, see Section 3 (critical defect in Claim 2!).
 
 ### 1.4 Upstream target signature mismatch check (`r = 2, n = 6`)
-In [`719_upstream.lean`](file:///tmp/bank_review_719_gemini/719_upstream.lean), `erdos_719` (line 51) and `erdos_719.variants.codim_le_two` (line 77) quantify over `2 ≤ r`. Neither file defines `Erdos719.erdos_719_codim_four_stmt`.
+In `719_upstream.lean`, `erdos_719` (line 51) and `erdos_719.variants.codim_le_two` (line 77) quantify over `2 ≤ r`. Neither file defines `Erdos719.erdos_719_codim_four_stmt`.
 - `claim_719_codim4.md` line 3 proves $n = r + 4 \ge 7$ (i.e. `3 ≤ r`), matching `verify_codim4.py` line 3 (`n = r + 4, r >= 3`) and line 81 (`assert n >= 7`).
 - If the Lean target statement uses `2 ≤ r`, it includes **`r = 2, n = 6`**.
   - The proof in `claim_719_codim4.md` does **not** prove `n = 6`: the maximum pair-disjoint triple packing on $[6]$ has size $d = 4$, so formula (2) only yields $g \le \frac{\binom{6}{3}}{4} t = 5t$, and Step (1) yields $C_4(G) \le 3t$, which fails to beat $(6 - 4)t = 2t$.
@@ -168,7 +168,7 @@ Using the subtraction-free disjointness predicate `|T₁ ∩ T₂| + 2 < k` (equ
 ## 4. Audit of `verify_codim4.py` & Independent Computational Verification
 
 ### 4.1 Audit of `verify_codim4.py`
-- `PYTHONDONTWRITEBYTECODE=1 python3 /tmp/bank_review_719_gemini/verify_codim4.py --self-test` passed (`{"status": "ALL_CHECKS_PASSED", "duality_trials_n7_n8": 16}`).
+- `PYTHONDONTWRITEBYTECODE=1 python3 scratch/verify_codim4.py --self-test` passed (`{"status": "ALL_CHECKS_PASSED", "duality_trials_n7_n8": 16}`).
 - Branch-and-bound pruning (`rem_pairs // 3`) in `exact_pair_disjoint_packing` is mathematically sound.
 - Three minor weaknesses noted in `verify_codim4.py` (none invalidate the math):
   1. Line 47 heuristic sort `bin(masks[i]).count("1")` is a no-op because every triple mask has popcount 3.

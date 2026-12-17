@@ -2,7 +2,6 @@
 set -euo pipefail
 taskset -pc 8-15 "$$"
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-export PATH="$PWD/../../_tools/venv/bin:$PATH"
 export PYTHONPATH="$PWD/libs${PYTHONPATH:+:$PYTHONPATH}"
 python -c 'import pynauty, highspy, pysat; assert __debug__'
 pids=()

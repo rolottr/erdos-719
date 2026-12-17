@@ -1,22 +1,22 @@
 # Bank 719 · Triple excess and the nine-point decomposition
 
-**Pass for the standalone draft.** `erdos_719_r3_n9` proves #719 for every triple system on nine points. The other three final wrappers retain packing hypotheses. At eleven and twelve they also take density hypotheses supplied by the [finite draft](bank_719_quad_finite_codex_check.md). I found no mathematical or kernel blocker. The draft remains outside `formal/`.
+**Pass for the standalone draft.** `erdos_719_r3_n9` proves #719 for every triple system on nine points. The other three final wrappers retain packing hypotheses. At eleven and twelve they also take density hypotheses supplied by the [finite draft](bank_719_quad_finite_codex_check.md). I found no mathematical or kernel blocker. The draft remains outside `Lean sources/`.
 
 ## Reproduction and scope
 
-From `wt/agent-c` at `6b0bd76` I checked that `94550077` and `0a4cdbe` agree on `formal/`, `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`. The scratch path was absent at the start. The commands below reproduce the check, using AWK for the same query expansion I generated with Python. The only overlay matched the Git blob byte for byte, SHA-256 `48718502a0708002b29a954ae377a92701ae1ef650636e2387947506ca1e44eb`.
+From `review session` at `6b0bd76` I checked that `94550077` and `0a4cdbe` agree on `Lean sources/`, `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`. The scratch path was absent at the start. The commands below reproduce the check, using AWK for the same query expansion I generated with Python. The only overlay matched the Git blob byte for byte, SHA-256 `48718502a0708002b29a954ae377a92701ae1ef650636e2387947506ca1e44eb`.
 
 ```zsh
-d=/tmp/check_719_quad_ex
-f=experiments/bank_719_quad/Erdos719ExcessR3.lean
+d=scratch
+f=Erdos719ExcessR3.lean
 mkdir "$d"
 git archive 94550077d877d2b6ef3b26da8bead8bb16787bfb | tar -xf - -C "$d"
 mkdir -p "$d/.lake" "$d/${f:h}"
-ln -s <workspace>/infra/.lake/packages "$d/.lake/packages"
+ln -s <packages> "$d/.lake/packages"
 git show 8fb76dd7374efbdd63322c6e77c5934cd8e85329:$f > "$d/$f"
 cd "$d"
 shasum -a 256 "$f"
-export ELAN_HOME=<workspace>/_tools/elan
+export ELAN_HOME=<toolchain>
 export PATH="$ELAN_HOME/bin:$PATH" GIT_ALLOW_PROTOCOL=file
 lake build formal
 flags=(-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true)
@@ -35,7 +35,7 @@ After stripping nested `/- … -/` blocks and `--` line comments, token-boundary
 
 ## Mathematical checks
 
-I compared the statements with the archived `formal/Erdos719/{Definitions,Lemmas,ExtendedCone}.lean`, the [Round 3 data](../experiments/deep_b_719/agent_g_r3/) and the [research note](../experiments/bank_719_quad/note/erdos719_quadratic_cone.pdf). Line numbers refer to the overlaid draft.
+I compared the statements with the archived `Erdos719/{Definitions,Lemmas,ExtendedCone}.lean`, the review data and the research note. Line numbers refer to the overlaid draft.
 
 **Pair count (46–305).** For \(n\ge4\), let \(m\) count missing triples, \(j_Q\) those in a four-set \(Q\), and \(d_p\) those containing a pair \(p\). Exactly \(g\) four-sets have \(j_Q=0\). The theorem only inspects the triple layer of \(H\), so it needs no uniformity hypothesis. Each missing triple extends in \(n-3\) ways and contains three pairs. Thus \(\sum j_Q=(n-3)m\) and \(\sum d_p=3m\).
 
@@ -58,9 +58,9 @@ The note's (4) retains the full overlap sum before the second estimate.
 | 11 | 63 | 330/330 | 213, 83, 11, 23 | 165 − 63 = 102 |
 | 12 | 84 | 495/495 | 336, 108, 0, 51 | 220 − 84 = 136 |
 
-* At nine and ten the input lists match [Round 2](../experiments/deep_b_719/agent_g_r2/) `cover3_9.json` and `cover3_10.json` in order. XOR with 511 and 1023 takes complements. For masks below \(2^n\), \(n\le12\), three disjoint nibbles give the exact weight. `checkHitting4` tests containment by bitwise AND on every increasing quadruple. Sorting a putative clique yields such a quadruple. Even with repeated masks, removing the decoded family costs at most the list length.
+* At nine and ten the input lists match review `cover3_9.json` and `cover3_10.json` in order. XOR with 511 and 1023 takes complements. For masks below \(2^n\), \(n\le12\), three disjoint nibbles give the exact weight. `checkHitting4` tests containment by bitwise AND on every increasing quadruple. Sorting a putative clique yields such a quadruple. Even with repeated masks, removing the decoded family costs at most the list length.
 * At eleven I parsed all 35 nonzero \((a,b)\) entries of `miss11Tab`. They have distinct keys and exactly 63 set bits, all with \(a<b<c<11\) for bit \(c\). Sorting the resulting triple masks gives exactly the sorted complements of the 63 eight-sets in `cover3_11.json` (full mask 2047). The orders differ. `checkHit11` tests \(abc,abd,acd,bcd\), and `hmem_M` transfers each successful bit to the actual deletion family.
-* At twelve the proof is algebraic. The classes are \(\lfloor x/4\rfloor\) on `Fin 12`. The retained patterns \(111,210,021,102\) give disjoint injective images of sizes \(4^3,24,24,24\). This is precisely Section 6 and Round 3's `verify.py`, with the singleton in the successor class. A four-set either contains a monochromatic triple or has profile \(2+2\) or \(2+1+1\), each admitting a doubled class with a point in its predecessor. These excluded triples number \(3\binom43+3\binom42\cdot4=84\). No lookup table or external covering lower bound enters the proof.
+* At twelve the proof is algebraic. The classes are \(\lfloor x/4\rfloor\) on `Fin 12`. The retained patterns \(111,210,021,102\) give disjoint injective images of sizes \(4^3,24,24,24\). This is precisely Section 6 and review's `verify.py`, with the singleton in the successor class. A four-set either contains a monochromatic triple or has profile \(2+2\) or \(2+1+1\), each admitting a doubled class with a point in its predecessor. These excluded triples number \(3\binom43+3\binom42\cdot4=84\). No lookup table or external covering lower bound enters the proof.
 
 **Density and wrapper hypotheses (1071–1244).** I decoded `Ext.code9Masks` and `code30Fin10`. The 18 and 30 weight-four words have minimum distance four and 72 and 120 distinct triple deletions respectively. The latter exhaust all triples. In `checkCode12`, \(j=i+1+d\) ranges exactly over later indices. The intersection test forbids duplicates. Complementation preserves distance and gives weights five and six. By `permutation_averaging`, `density_r3_n9` and `density_r3_n10` give \(g\le7t\) for **any** packing bound, since \(126/18=210/30=7\).
 
