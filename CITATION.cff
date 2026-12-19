@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Erdős Problem #719: Lean 4 proofs in bounded ranges"
 type: software
-version: 2.5.0
-date-released: 2026-12-17
+version: 2.6.0
+date-released: 2026-12-19
 license: Apache-2.0
 repository-code: "https://github.com/rolottr/erdos-719"
 authors:
@@ -23,7 +23,17 @@ abstract: >-
   including r = 5 up to n = 15 and (r, n) = (4, 12)), and the cases r = 6, 7, 8
   up to n = 18, 21, 27. Version 2.3 adds cubic ranges from r = 20 and quartic
   ranges from r = 2500, reaching 8n <= r^4 for r >= 1000000. The full problem remains open.
-  Release status is preliminary: statements checked separately, wording review may follow.
+  Version 2.6 adds no Lean theorem. It adds a computer-assisted check, which is not a
+  Lean proof: the covering inequality tau <= 3 nu for families of four-sets with
+  packing number at most 6, the packing-number step of a computer-assisted argument
+  for Erdos Problem 719 at rank three through fifteen vertices. This range is claimed
+  in outside repositories and is not claimed as new here.
+  Release status is preliminary: the README lists, version by version, which
+  statements a separate agent session checked. Claude Opus 5.5 checked the version
+  2.0.0 files, Codex (GPT-6) the version 2.2 statements, and Gemini 4 Neon the
+  version 2.3 theorems, in two independent statement and axiom checks of
+  17 December 2026 made on the Lean v4.34.1 sources before the port to v4.37.0.
+  Wording review may follow.
 keywords:
   - Erdős problems
   - hypergraphs

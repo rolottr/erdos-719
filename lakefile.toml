@@ -1,5 +1,5 @@
 name = "erdos_719"
-version = "2.5.0"
+version = "2.6.0"
 defaultTargets = ["Erdos719", "Challenge", "Solution", "ChallengeV2", "SolutionV2", "Audit"]
 
 [leanOptions]
